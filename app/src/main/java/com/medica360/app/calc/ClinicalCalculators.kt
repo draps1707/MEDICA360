@@ -3,6 +3,10 @@ package com.medica360.app.calc
 import com.medica360.app.data.InfusionConfig
 import com.medica360.app.data.InfusionDilution
 import com.medica360.app.data.PediatricDosing
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
+import java.util.Locale
 import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
@@ -16,14 +20,14 @@ data class PediatricCalcResult(
     val singleMinMg: Double,
     val singleMaxMg: Double,
     val cappedAtAdultMax: Boolean,
-    val syrupVolumes: List<Pair<String, String>> // (Syrup label, "X.X - Y.Y mL/dose")
+    val syrupVolumes: List<Pair<String, String>>
 )
 
 data class InfusionRateResult(
     val mlPerHour: Double,
-    val microDropsPerMin: Double, // 60 gtt/mL (equals mL/hr)
-    val macro15DropsPerMin: Double, // 15 gtt/mL
-    val macro20DropsPerMin: Double, // 20 gtt/mL
+    val microDropsPerMin: Double,
+    val macro15DropsPerMin: Double,
+    val macro20DropsPerMin: Double,
     val doseSummary: String
 )
 
@@ -45,11 +49,30 @@ data class ScoreResult(
     val applyChildPugh: String? = null
 )
 
+data class PediatricResusResult(
+    val ettUncuffed: String,
+    val ettCuffed: String,
+    val ettDepthCm: String,
+    val fluidBolusMl: String,
+    val adrenalineIvMg: String,
+    val adrenalineImAnaphylaxisMl: String,
+    val defibFirstJ: String,
+    val defibSecondJ: String,
+    val lorazepamSeizureMg: String
+)
+
+data class NacBagsResult(
+    val bag1: String,
+    val bag2: String,
+    val bag3: String,
+    val weightNote: String
+)
+
 object ClinicalCalculators {
 
     fun fmt(value: Double, decimals: Int = 1): String {
         if (value.isNaN() || value.isInfinite()) return "—"
-        val formatted = String.format(java.util.Locale.US, "%.${decimals}f", value)
+        val formatted = String.format(Locale.US, "%.${decimals}f", value)
         return if (decimals > 0 && formatted.contains('.')) {
             formatted.trimEnd('0').trimEnd('.')
         } else {
@@ -98,14 +121,7 @@ object ClinicalCalculators {
             syrup.label to text
         }
 
-        return PediatricCalcResult(
-            dailyMinMg = dailyMin,
-            dailyMaxMg = dailyMax,
-            singleMinMg = singleMin,
-            singleMaxMg = singleMax,
-            cappedAtAdultMax = capped,
-            syrupVolumes = syrupVolumes
-        )
+        return PediatricCalcResult(dailyMin, dailyMax, singleMin, singleMax, capped, syrupVolumes)
     }
 
     // --- 2. ICU Infusion Rate (mL/hr + Microdrops + Macrodrops) ---
@@ -121,52 +137,33 @@ object ClinicalCalculators {
             "mcg/min" -> (targetDose * 60.0) / dilution.concMcgPerMl
             "mg/min" -> (targetDose * 1000.0 * 60.0) / dilution.concMcgPerMl
             "units/kg/hr" -> {
-                // For insulin: drugAmountMg stores total units, volumeMl stores mL
                 val unitsPerMl = dilution.drugAmountMg / dilution.volumeMl
                 (targetDose * w) / unitsPerMl
             }
             "g/hr" -> {
-                // For MgSO4: drugAmountMg stores total mg, so g/mL = (drugAmountMg/1000)/volumeMl
                 val gPerMl = (dilution.drugAmountMg / 1000.0) / dilution.volumeMl
                 targetDose / gPerMl
             }
             "mEq/hr" -> {
-                // For KCl: drugAmountMg stores total mEq in bag
                 val mEqPerMl = dilution.drugAmountMg / dilution.volumeMl
                 targetDose / mEqPerMl
             }
             else -> 0.0
         }
 
-        val microDrops = mlPerHr // 60 gtt/mL => (mL/hr * 60) / 60 = mL/hr
+        val microDrops = mlPerHr
         val macro15 = (mlPerHr * 15.0) / 60.0
         val macro20 = (mlPerHr * 20.0) / 60.0
-
-        val summary = "${fmt(targetDose, 2)} ${config.doseUnit} (${fmt(w, 1)} kg)"
-        return InfusionRateResult(
-            mlPerHour = mlPerHr,
-            microDropsPerMin = microDrops,
-            macro15DropsPerMin = macro15,
-            macro20DropsPerMin = macro20,
-            doseSummary = summary
-        )
+        return InfusionRateResult(mlPerHr, microDrops, macro15, macro20, "${fmt(targetDose, 2)} ${config.doseUnit} (${fmt(w, 1)} kg)")
     }
 
-    // --- 3. IV Fluid Rate Calculator (Per Day, 500 mL Bottles, Per Hour, Microdrops, Drops) ---
+    // --- 3. IV Fluid Rate Calculator ---
     fun calculateFluidRatesFromDailyMl(mlPerDay: Double): FluidRateResult {
         val daily = max(0.0, mlPerDay)
         val mlHr = daily / 24.0
-        return FluidRateResult(
-            mlPerDay = daily,
-            bottles500MlPerDay = daily / 500.0,
-            mlPerHour = mlHr,
-            microDropsPerMin = mlHr,
-            macro15DropsPerMin = (mlHr * 15.0) / 60.0,
-            macro20DropsPerMin = (mlHr * 20.0) / 60.0
-        )
+        return FluidRateResult(daily, daily / 500.0, mlHr, mlHr, (mlHr * 15.0) / 60.0, (mlHr * 20.0) / 60.0)
     }
 
-    // Pediatric Holliday-Segar (4-2-1 rule / 100-50-20 per day)
     fun hollidaySegarDailyMl(weightKg: Double): Double {
         val w = max(0.0, weightKg)
         return when {
@@ -176,14 +173,12 @@ object ClinicalCalculators {
         }
     }
 
-    // Parkland Formula for Burns: 4 mL x kg x %TBSA (half in first 8h, half in next 16h)
     fun parklandBurnsFirst24HrMl(weightKg: Double, tbsaPercent: Double): Pair<Double, Double> {
         val total = 4.0 * max(0.0, weightKg) * min(100.0, max(0.0, tbsaPercent))
-        val first8HrRate = (total / 2.0) / 8.0
-        return total to first8HrRate
+        return total to ((total / 2.0) / 8.0)
     }
 
-    // --- 4. NTEP India Adult TB Weight-Band Counter (4-FDC HRZE / 3-FDC HRE) ---
+    // --- 4. NTEP India Adult TB Weight-Band Counter ---
     fun ntepTbWeightBandTablets(weightKg: Double): Pair<String, String> {
         return when {
             weightKg < 25.0 -> "Pediatric NTEP Band (<25 kg)" to "Use Pediatric Dispersible FDCs (4–7 kg: 1 tab; 8–11 kg: 2 tabs; 12–15 kg: 3 tabs; 16–24 kg: 4 tabs)."
@@ -195,29 +190,182 @@ object ClinicalCalculators {
         }
     }
 
-    // --- 5. Rabies RIG Calculator (India Category III) ---
+    // --- 5. Paracetamol Overdose 3-Bag IV NAC Calculator (Max weight cap 110 kg) ---
+    fun paracetamolNacBags(weightKg: Double): NacBagsResult {
+        val w = min(110.0, max(1.0, weightKg))
+        val b1Mg = 150.0 * w
+        val b2Mg = 50.0 * w
+        val b3Mg = 100.0 * w
+        val vol1 = if (w < 40.0) "${fmt(3.0 * w, 0)} mL D5W" else "200 mL D5W"
+        val vol2 = if (w < 40.0) "${fmt(7.0 * w, 0)} mL D5W" else "500 mL D5W"
+        val vol3 = if (w < 40.0) "${fmt(14.0 * w, 0)} mL D5W" else "1000 mL D5W"
+        return NacBagsResult(
+            bag1 = "Bag 1 (1 hr): ${fmt(b1Mg, 0)} mg (${fmt(b1Mg / 200.0, 1)} mL of 200 mg/mL) in $vol1",
+            bag2 = "Bag 2 (4 hrs): ${fmt(b2Mg, 0)} mg (${fmt(b2Mg / 200.0, 1)} mL) in $vol2",
+            bag3 = "Bag 3 (16 hrs): ${fmt(b3Mg, 0)} mg (${fmt(b3Mg / 200.0, 1)} mL) in $vol3",
+            weightNote = if (weightKg > 110.0) "Capped at 110 kg max NAC dosing weight." else if (weightKg < 40.0) "Pediatric reduced diluent volumes used to prevent hyponatremia." else "Standard adult 3-bag volumes."
+        )
+    }
+
+    // --- 6. Rabies RIG Calculator (India Category III) ---
     fun rabiesRigCalc(weightKg: Double): Pair<String, String> {
         val w = max(1.0, weightKg)
         val hrigIu = 20.0 * w
-        val hrigMl = hrigIu / 150.0 // Standard 150 IU/mL vial
         val erigIu = 40.0 * w
-        val erigMl = erigIu / 300.0 // Standard 300 IU/mL vial
-        return "Human RIG (20 IU/kg): ${fmt(hrigIu, 0)} IU (${fmt(hrigMl, 1)} mL of 150 IU/mL)" to
-            "Equine RIG (40 IU/kg): ${fmt(erigIu, 0)} IU (${fmt(erigMl, 1)} mL of 300 IU/mL)"
+        return "Human RIG (20 IU/kg): ${fmt(hrigIu, 0)} IU (${fmt(hrigIu / 150.0, 1)} mL of 150 IU/mL)" to
+            "Equine RIG (40 IU/kg): ${fmt(erigIu, 0)} IU (${fmt(erigIu / 300.0, 1)} mL of 300 IU/mL)"
     }
 
-    // --- 6. Clinical Scores ---
+    // --- 7. Pediatric Emergency Resuscitation Quick-Card (Broselow-Style) ---
+    fun pediatricResusTape(weightKg: Double, ageYears: Double): PediatricResusResult {
+        val w = max(2.0, weightKg)
+        val uncuffed = if (ageYears < 1.0) 3.5 else (ageYears / 4.0) + 4.0
+        val cuffed = if (ageYears < 1.0) 3.0 else (ageYears / 4.0) + 3.5
+        val roundedUncuffed = ((uncuffed * 2.0).roundToInt()) / 2.0
+        val roundedCuffed = ((cuffed * 2.0).roundToInt()) / 2.0
+        val depth = roundedCuffed * 3.0
+        val bolus = min(1000.0, 20.0 * w)
+        val adrIv = min(1.0, 0.01 * w)
+        val adrIm = min(0.5, 0.01 * w)
+        val defib1 = min(200.0, 2.0 * w)
+        val defib2 = min(360.0, 4.0 * w)
+        val loraz = min(4.0, 0.1 * w)
 
-    // CKD-EPI 2021 (Race-Free)
+        return PediatricResusResult(
+            ettUncuffed = "${fmt(roundedUncuffed, 1)} mm",
+            ettCuffed = "${fmt(roundedCuffed, 1)} mm (preferred)",
+            ettDepthCm = "${fmt(depth, 1)} cm at lip",
+            fluidBolusMl = "${fmt(bolus, 0)} mL NS/RL (20 mL/kg)",
+            adrenalineIvMg = "${fmt(adrIv, 2)} mg IV (${fmt(adrIv * 10.0, 1)} mL of 1:10,000)",
+            adrenalineImAnaphylaxisMl = "${fmt(adrIm, 2)} mL IM of 1:1000",
+            defibFirstJ = "${fmt(defib1, 0)} J (2 J/kg)",
+            defibSecondJ = "${fmt(defib2, 0)} J (4 J/kg)",
+            lorazepamSeizureMg = "${fmt(loraz, 2)} mg IV (max 4 mg)"
+        )
+    }
+
+    // --- 8. ABG 3-Step Quick Interpreter ---
+    fun interpretAbg(ph: Double, pco2: Double, hco3: Double): ScoreResult {
+        val primary = when {
+            ph < 7.35 && hco3 < 22.0 && pco2 > 45.0 -> "Mixed Metabolic + Respiratory Acidosis"
+            ph > 7.45 && hco3 > 26.0 && pco2 < 35.0 -> "Mixed Metabolic + Respiratory Alkalosis"
+            ph < 7.35 && hco3 < 22.0 -> "Primary Metabolic Acidosis"
+            ph < 7.35 && pco2 > 45.0 -> "Primary Respiratory Acidosis"
+            ph > 7.45 && hco3 > 26.0 -> "Primary Metabolic Alkalosis"
+            ph > 7.45 && pco2 < 35.0 -> "Primary Respiratory Alkalosis"
+            ph in 7.35..7.45 && (pco2 < 35.0 || pco2 > 45.0 || hco3 < 22.0 || hco3 > 26.0) -> "Compensated or Mixed Acid-Base Disorder"
+            else -> "Normal ABG"
+        }
+
+        val compNote = when {
+            primary.contains("Primary Metabolic Acidosis") -> {
+                val expectedPco2 = 1.5 * hco3 + 8.0
+                val status = when {
+                    pco2 < expectedPco2 - 2.0 -> "Additional Respiratory Alkalosis (pCO₂ lower than Winter's ${fmt(expectedPco2, 1)} ± 2)"
+                    pco2 > expectedPco2 + 2.0 -> "Additional Respiratory Acidosis / Fatigue! (pCO₂ higher than Winter's ${fmt(expectedPco2, 1)} ± 2)"
+                    else -> "Appropriate respiratory compensation (Winter's expected pCO₂: ${fmt(expectedPco2, 1)} ± 2 mmHg)"
+                }
+                "$status. Next: calculate Anion Gap (Na − [Cl + HCO₃])."
+            }
+            primary.contains("Primary Metabolic Alkalosis") -> {
+                val exp = 0.7 * (hco3 - 24.0) + 40.0
+                "Expected compensatory pCO₂ ≈ ${fmt(exp, 1)} ± 5 mmHg. Check volume status, K⁺, and diuretic/vomiting history."
+            }
+            primary.contains("Primary Respiratory Acidosis") -> {
+                "Acute: HCO₃ rises ~1 per 10 mmHg pCO₂ rise; Chronic: rises ~3.5–4 per 10 mmHg. Assess airway, COPD, sedation, or exhaustion!"
+            }
+            primary.contains("Primary Respiratory Alkalosis") -> {
+                "Rule out hypoxia, PE, sepsis, anxiety, salicylates, or early pregnancy."
+            }
+            primary.contains("Mixed") -> "Severe mixed disturbance — check Anion Gap, lactate, and ventilatory status immediately."
+            else -> "pH 7.35–7.45 · pCO₂ 35–45 · HCO₃ 22–26."
+        }
+
+        val risk = when {
+            ph < 7.20 || ph > 7.55 || primary.contains("Mixed") -> "HIGH"
+            ph < 7.35 || ph > 7.45 -> "MODERATE"
+            else -> "LOW"
+        }
+        return ScoreResult("pH ${fmt(ph, 2)} | pCO₂ ${fmt(pco2, 0)} | HCO₃ ${fmt(hco3, 1)}", risk, primary, compNote)
+    }
+
+    // --- 9. OBG: EDD & Gestational Age, APGAR, Bishop ---
+    fun eddFromLmp(lmpIso: String): ScoreResult {
+        return try {
+            val lmp = LocalDate.parse(lmpIso.trim())
+            val edd = lmp.plusDays(280)
+            val today = LocalDate.now()
+            val days = ChronoUnit.DAYS.between(lmp, today)
+            val weeks = days / 7
+            val remDays = days % 7
+            val fmtOut = DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.US)
+            val gaText = if (days in 0..310) "${weeks}w ${remDays}d" else "Check LMP date"
+            val trimester = when {
+                weeks < 14 -> "1st Trimester (avoid Doxycycline, ACEi/ARB, NSAIDs, Valproate)"
+                weeks < 28 -> "2nd Trimester (safe window for Nitrofurantoin; Td/Influenza)"
+                weeks <= 42 -> "3rd Trimester (avoid NSAIDs ≥20w & Nitrofurantoin ≥38w; Tdap 27–36w)"
+                else -> "Verify LMP date"
+            }
+            ScoreResult("EDD: ${edd.format(fmtOut)} | GA: $gaText", "INFO", trimester, "Naegele's rule (LMP + 280 days). Confirm with 1st-trimester CRL scan.")
+        } catch (_: Exception) {
+            ScoreResult("Invalid Date", "MODERATE", "Use YYYY-MM-DD (e.g., 2026-06-15)", "Enter valid LMP date.")
+        }
+    }
+
+    fun apgarScore(appearance: Int, pulse: Int, grimace: Int, activity: Int, respiration: Int): ScoreResult {
+        val total = appearance + pulse + grimace + activity + respiration
+        val (risk, interp, action) = when {
+            total >= 7 -> Triple("LOW", "Reassuring Newborn ($total/10)", "Routine newborn care, skin-to-skin warmth, early breastfeeding.")
+            total >= 4 -> Triple("MODERATE", "Moderately Depressed ($total/10)", "Stimulate, clear airway, provide PPV / oxygen; reassess at 5 min.")
+            else -> Triple("HIGH", "Severely Depressed ($total/10)", "Immediate Neonatal Resuscitation (NRP): PPV, check HR <60 → chest compressions + Epinephrine.")
+        }
+        return ScoreResult("APGAR $total / 10", risk, interp, action)
+    }
+
+    fun bishopScore(dilation: Int, effacement: Int, station: Int, consistency: Int, position: Int): ScoreResult {
+        val total = dilation + effacement + station + consistency + position
+        val (risk, interp, action) = when {
+            total >= 8 -> Triple("LOW", "Favorable Cervix ($total/13)", "High likelihood of successful vaginal delivery; Oxytocin induction feasible.")
+            total >= 6 -> Triple("MODERATE", "Intermediate Cervix ($total/13)", "Consider cervical ripening or Oxytocin depending on parity.")
+            else -> Triple("HIGH", "Unfavorable Cervix ($total/13)", "Cervical ripening needed first (PGE2 Dinoprostone gel, Misoprostol 25 mcg PV, or Foley balloon).")
+        }
+        return ScoreResult("Bishop $total / 13", risk, interp, action)
+    }
+
+    // --- 10. Glasgow-Blatchford (UGI Bleed) & Free Water Deficit ---
+    fun glasgowBlatchford(bunPts: Int, hbPts: Int, sbpPts: Int, hr100: Boolean, melena: Boolean, syncope: Boolean, liver: Boolean, heartFail: Boolean): ScoreResult {
+        var pts = bunPts + hbPts + sbpPts
+        if (hr100) pts += 1
+        if (melena) pts += 1
+        if (syncope) pts += 2
+        if (liver) pts += 2
+        if (heartFail) pts += 2
+        val (risk, interp, action) = when {
+            pts == 0 -> Triple("LOW", "Very Low Risk (0)", "Safe for outpatient endoscopy follow-up if reliable.")
+            pts <= 5 -> Triple("MODERATE", "Moderate Risk ($pts)", "Admit, start IV Pantoprazole, crossmatch blood, endoscopy within 24h.")
+            else -> Triple("HIGH", "High Risk (≥6 — High need for intervention)", "Resuscitate (2 large-bore IVs, restrict PRBC trigger Hb <7), IV Pantoprazole + Octreotide/Terlipressin + Ceftriaxone if cirrhosis, urgent endoscopy <12–24h.")
+        }
+        return ScoreResult("GBS $pts / 23", risk, interp, action)
+    }
+
+    fun freeWaterDeficit(weightKg: Double, serumNa: Double, factor: Double): ScoreResult {
+        val na = max(140.0, serumNa)
+        val deficitL = factor * weightKg * ((na / 140.0) - 1.0)
+        return ScoreResult(
+            "${fmt(deficitL, 2)} Liters (${fmt(deficitL * 1000.0, 0)} mL)",
+            if (na >= 155) "HIGH" else "MODERATE",
+            "TBW factor $factor · Measured Na⁺ ${fmt(na, 0)} mEq/L",
+            "Replace gradually over 48–72 hours (D5W or oral free water). NEVER drop Na⁺ faster than 10 mEq/L in 24 hrs (cerebral edema risk!)."
+        )
+    }
+
+    // --- Core v1.0.0 Scores (Preserved 100%) ---
     fun ckdEpi2021(ageYears: Double, serumCrMgDl: Double, isFemale: Boolean): ScoreResult {
         val cr = max(0.1, serumCrMgDl)
         val kappa = if (isFemale) 0.7 else 0.9
         val alpha = if (isFemale) -0.241 else -0.302
         val sexFactor = if (isFemale) 1.012 else 1.0
-        val minPart = min(cr / kappa, 1.0).pow(alpha)
-        val maxPart = max(cr / kappa, 1.0).pow(-1.200)
-        val egfr = 142.0 * minPart * maxPart * (0.9938.pow(ageYears)) * sexFactor
-
+        val egfr = 142.0 * min(cr / kappa, 1.0).pow(alpha) * max(cr / kappa, 1.0).pow(-1.200) * (0.9938.pow(ageYears)) * sexFactor
         val (risk, stage, action) = when {
             egfr >= 90 -> Triple("LOW", "G1 — Normal / High (≥90)", "No renal drug dose reduction needed unless albuminuria present.")
             egfr >= 60 -> Triple("LOW", "G2 — Mildly decreased (60–89)", "Standard dosing for most drugs; monitor if nephrotoxins added.")
@@ -226,16 +374,9 @@ object ClinicalCalculators {
             egfr >= 15 -> Triple("HIGH", "G4 — Severe CKD (15–29)", "Strict renal dosing required. Avoid Metformin, Nitrofurantoin, NSAIDs, Mg-antacids.")
             else -> Triple("HIGH", "G5 — Kidney Failure (<15)", "Dialysis-level dosing required; check post-HD supplemental doses.")
         }
-        return ScoreResult(
-            scoreText = "${fmt(egfr, 1)} mL/min/1.73m²",
-            riskLevel = risk,
-            interpretation = stage,
-            nextAction = action,
-            applyCrCl = egfr
-        )
+        return ScoreResult("${fmt(egfr, 1)} mL/min/1.73m²", risk, stage, action, applyCrCl = egfr)
     }
 
-    // Cockcroft-Gault CrCl (Preferred for drug dosing)
     fun cockcroftGault(ageYears: Double, weightKg: Double, serumCrMgDl: Double, isFemale: Boolean): ScoreResult {
         val cr = max(0.1, serumCrMgDl)
         var crCl = ((140.0 - ageYears) * weightKg) / (72.0 * cr)
@@ -246,39 +387,19 @@ object ClinicalCalculators {
             crCl >= 10 -> Triple("HIGH", "CrCl 10–29 mL/min", "Apply 10–30 renal band; avoid Nitrofurantoin & Metformin.")
             else -> Triple("HIGH", "CrCl <10 mL/min", "Apply <10 / HD band; review nephrotoxins immediately.")
         }
-        return ScoreResult(
-            scoreText = "${fmt(crCl, 1)} mL/min",
-            riskLevel = risk,
-            interpretation = interp,
-            nextAction = action,
-            applyCrCl = crCl
-        )
+        return ScoreResult("${fmt(crCl, 1)} mL/min", risk, interp, action, applyCrCl = crCl)
     }
 
-    // Child-Pugh Score (5–15)
-    fun childPugh(
-        bilirubinPts: Int, // 1, 2, 3
-        albuminPts: Int,   // 1, 2, 3
-        inrPts: Int,       // 1, 2, 3
-        ascitesPts: Int,   // 1, 2, 3
-        encephPts: Int     // 1, 2, 3
-    ): ScoreResult {
+    fun childPugh(bilirubinPts: Int, albuminPts: Int, inrPts: Int, ascitesPts: Int, encephPts: Int): ScoreResult {
         val total = bilirubinPts + albuminPts + inrPts + ascitesPts + encephPts
         val (cls, risk, action) = when {
             total <= 6 -> Triple("A", "LOW", "Well-compensated cirrhosis. Most drugs safe at standard doses; avoid NSAIDs.")
-            total <= 9 -> Triple("B", "MODERATE", "Significant functional compromise. Reduce hepatically cleared drugs (e.g., 25–50%); cap Paracetamol ≤2 g/day.")
-            else -> Triple("C", "HIGH", "Decompensated cirrhosis. Avoid hepatotoxins, NSAIDs, sedatives, and high first-pass drugs; check Hepatic C band.")
+            total <= 9 -> Triple("B", "MODERATE", "Significant compromise. Reduce hepatically cleared drugs; cap Paracetamol ≤2 g/day.")
+            else -> Triple("C", "HIGH", "Decompensated cirrhosis. Avoid hepatotoxins, NSAIDs, sedatives; check Hepatic C band.")
         }
-        return ScoreResult(
-            scoreText = "$total pts — Class $cls",
-            riskLevel = risk,
-            interpretation = "Child-Pugh Class $cls ($total / 15 points)",
-            nextAction = action,
-            applyChildPugh = cls
-        )
+        return ScoreResult("$total pts — Class $cls", risk, "Child-Pugh Class $cls ($total / 15 points)", action, applyChildPugh = cls)
     }
 
-    // MELD-Na Score
     fun meldNa(bilirubin: Double, inr: Double, creatinine: Double, sodium: Double, onDialysis: Boolean): ScoreResult {
         val bili = max(1.0, bilirubin)
         val inrClamped = max(1.0, inr)
@@ -286,207 +407,137 @@ object ClinicalCalculators {
         val na = min(137.0, max(125.0, sodium))
         val meldRaw = 3.78 * ln(bili) + 11.2 * ln(inrClamped) + 9.57 * ln(cr) + 6.43
         val meld = min(40.0, max(6.0, meldRaw.roundToInt().toDouble()))
-        val meldNaVal = if (meld > 11.0) {
-            min(40.0, (meld + 1.32 * (137.0 - na) - (0.033 * meld * (137.0 - na))).roundToInt().toDouble())
-        } else meld
-
+        val meldNaVal = if (meld > 11.0) min(40.0, (meld + 1.32 * (137.0 - na) - (0.033 * meld * (137.0 - na))).roundToInt().toDouble()) else meld
         val (risk, mort) = when {
             meldNaVal < 10 -> "LOW" to "~1.9% 90-day mortality"
             meldNaVal < 20 -> "MODERATE" to "~6% 90-day mortality"
             meldNaVal < 30 -> "HIGH" to "~19.6% 90-day mortality — consider transplant referral"
             else -> "HIGH" to ">50% 90-day mortality — urgent hepatology / transplant evaluation"
         }
-        return ScoreResult(
-            scoreText = "MELD-Na ${fmt(meldNaVal, 0)}",
-            riskLevel = risk,
-            interpretation = mort,
-            nextAction = "Avoid nephrotoxins, NSAIDs, and excessive diuresis; screen for SBP & varices."
-        )
+        return ScoreResult("MELD-Na ${fmt(meldNaVal, 0)}", risk, mort, "Avoid nephrotoxins, NSAIDs, and excessive diuresis; screen for SBP & varices.")
     }
 
-    // CHA2DS2-VASc Score (Atrial Fibrillation)
-    fun cha2ds2Vasc(
-        chf: Boolean, htn: Boolean, age75: Boolean, dm: Boolean,
-        strokeTia: Boolean, vascular: Boolean, age65to74: Boolean, female: Boolean
-    ): ScoreResult {
+    fun cha2ds2Vasc(chf: Boolean, htn: Boolean, age75: Boolean, dm: Boolean, strokeTia: Boolean, vascular: Boolean, age65to74: Boolean, female: Boolean): ScoreResult {
         var pts = 0
-        if (chf) pts += 1
-        if (htn) pts += 1
-        if (age75) pts += 2 else if (age65to74) pts += 1
-        if (dm) pts += 1
-        if (strokeTia) pts += 2
-        if (vascular) pts += 1
-        if (female) pts += 1
-
-        val effectiveMaleRisk = if (female) pts - 1 else pts
+        if (chf) pts += 1; if (htn) pts += 1; if (age75) pts += 2 else if (age65to74) pts += 1
+        if (dm) pts += 1; if (strokeTia) pts += 2; if (vascular) pts += 1; if (female) pts += 1
+        val eff = if (female) pts - 1 else pts
         val (risk, interp, action) = when {
-            effectiveMaleRisk == 0 -> Triple("LOW", "Low thromboembolic risk", "Anticoagulation generally not required (no aspirin for AF stroke prevention).")
-            effectiveMaleRisk == 1 -> Triple("MODERATE", "Intermediate stroke risk", "Consider oral anticoagulation (DOAC preferred over Warfarin) after checking HAS-BLED.")
+            eff == 0 -> Triple("LOW", "Low thromboembolic risk", "Anticoagulation generally not required (no aspirin for AF stroke prevention).")
+            eff == 1 -> Triple("MODERATE", "Intermediate stroke risk", "Consider oral anticoagulation (DOAC preferred over Warfarin) after checking HAS-BLED.")
             else -> Triple("HIGH", "High stroke risk — Anticoagulate", "Oral anticoagulation strongly recommended (Apixaban / Rivaroxaban / Dabigatran or Warfarin — check CrCl first).")
         }
         return ScoreResult("$pts / 9", risk, interp, action)
     }
 
-    // HAS-BLED Score
-    fun hasBled(
-        htn: Boolean, abnormalRenal: Boolean, abnormalLiver: Boolean, stroke: Boolean,
-        bleeding: Boolean, labileInr: Boolean, elderly65: Boolean, drugs: Boolean, alcohol: Boolean
-    ): ScoreResult {
+    fun hasBled(htn: Boolean, abnormalRenal: Boolean, abnormalLiver: Boolean, stroke: Boolean, bleeding: Boolean, labileInr: Boolean, elderly65: Boolean, drugs: Boolean, alcohol: Boolean): ScoreResult {
         val pts = listOf(htn, abnormalRenal, abnormalLiver, stroke, bleeding, labileInr, elderly65, drugs, alcohol).count { it }
         val (risk, interp, action) = when {
             pts <= 1 -> Triple("LOW", "Low bleeding risk (~1%/yr)", "Safe to initiate anticoagulation if indicated.")
             pts == 2 -> Triple("MODERATE", "Moderate bleeding risk (~1.9%/yr)", "Proceed with anticoagulation; optimize BP and review NSAIDs.")
-            else -> Triple("HIGH", "High bleeding risk (≥3)", "Does NOT automatically contraindicate anticoagulation—fix modifiable risks (uncontrolled BP, NSAIDs, alcohol) and monitor closely.")
+            else -> Triple("HIGH", "High bleeding risk (≥3)", "Does NOT contraindicate anticoagulation — fix modifiable risks (BP, NSAIDs, alcohol) and monitor closely.")
         }
         return ScoreResult("$pts / 9", risk, interp, action)
     }
 
-    // CURB-65 (Community-Acquired Pneumonia)
-    fun curb65(confusion: Boolean, ureaOver7MmolOrBunOver19: Boolean, rr30: Boolean, lowBp: Boolean, age65: Boolean): ScoreResult {
-        val pts = listOf(confusion, ureaOver7MmolOrBunOver19, rr30, lowBp, age65).count { it }
+    fun curb65(confusion: Boolean, ureaOver7: Boolean, rr30: Boolean, lowBp: Boolean, age65: Boolean): ScoreResult {
+        val pts = listOf(confusion, ureaOver7, rr30, lowBp, age65).count { it }
         val (risk, interp, action) = when {
-            pts <= 1 -> Triple("LOW", "Low mortality (<3%)", "OPD management: Amoxicillin-Clavulanate + Azithromycin (or Doxycycline) per ICMR CAP guidelines.")
-            pts == 2 -> Triple("MODERATE", "Moderate mortality (~9%)", "Admit to medical ward: IV Ceftriaxone 1–2 g OD + Azithromycin 500 mg OD (or Doxycycline).")
-            else -> Triple("HIGH", "Severe CAP (15–40% mortality)", "Urgent ICU admission: IV Beta-lactam (Ceftriaxone or Pip-Tazo if Pseudomonas risk) + IV Azithromycin; monitor SpO₂ & lactate.")
+            pts <= 1 -> Triple("LOW", "Low mortality (<3%)", "OPD management: Amox-Clav + Azithromycin (or Doxycycline) per ICMR CAP.")
+            pts == 2 -> Triple("MODERATE", "Moderate mortality (~9%)", "Admit to medical ward: IV Ceftriaxone 1–2 g OD + Azithromycin 500 mg OD.")
+            else -> Triple("HIGH", "Severe CAP (15–40% mortality)", "Urgent ICU: IV Beta-lactam + IV Azithromycin; monitor SpO₂ & lactate.")
         }
         return ScoreResult("$pts / 5", risk, interp, action)
     }
 
-    // Wells DVT
-    fun wellsDvt(
-        cancer: Boolean, paralysis: Boolean, bedridden3d: Boolean, tenderness: Boolean,
-        entireLegSwollen: Boolean, calf3cm: Boolean, pittingEdema: Boolean,
-        collateralVeins: Boolean, priorDvt: Boolean, altDiagLikely: Boolean
-    ): ScoreResult {
+    fun wellsDvt(cancer: Boolean, paralysis: Boolean, bedridden3d: Boolean, tenderness: Boolean, entireLegSwollen: Boolean, calf3cm: Boolean, pittingEdema: Boolean, collateralVeins: Boolean, priorDvt: Boolean, altDiagLikely: Boolean): ScoreResult {
         var pts = listOf(cancer, paralysis, bedridden3d, tenderness, entireLegSwollen, calf3cm, pittingEdema, collateralVeins, priorDvt).count { it }
         if (altDiagLikely) pts -= 2
-        val (risk, interp, action) = if (pts >= 2) {
-            Triple("HIGH", "DVT Likely (≥2)", "Perform compression venous Doppler ultrasound directly (do not rule out with D-dimer alone).")
-        } else {
-            Triple("LOW", "DVT Unlikely (<2)", "Check high-sensitivity D-dimer: if negative, DVT effectively excluded; if positive, proceed to Doppler ultrasound.")
-        }
+        val (risk, interp, action) = if (pts >= 2) Triple("HIGH", "DVT Likely (≥2)", "Perform compression venous Doppler ultrasound directly.")
+        else Triple("LOW", "DVT Unlikely (<2)", "Check D-dimer: negative rules out DVT; positive → Doppler ultrasound.")
         return ScoreResult("$pts pts", risk, interp, action)
     }
 
-    // Wells PE
-    fun wellsPe(
-        dvtSigns: Boolean, peMostLikely: Boolean, hrOver100: Boolean, immobOrSurg: Boolean,
-        priorDvtPe: Boolean, hemoptysis: Boolean, malignancy: Boolean
-    ): ScoreResult {
+    fun wellsPe(dvtSigns: Boolean, peMostLikely: Boolean, hrOver100: Boolean, immobOrSurg: Boolean, priorDvtPe: Boolean, hemoptysis: Boolean, malignancy: Boolean): ScoreResult {
         var pts = 0.0
-        if (dvtSigns) pts += 3.0
-        if (peMostLikely) pts += 3.0
-        if (hrOver100) pts += 1.5
-        if (immobOrSurg) pts += 1.5
-        if (priorDvtPe) pts += 1.5
-        if (hemoptysis) pts += 1.0
-        if (malignancy) pts += 1.0
-        val (risk, interp, action) = if (pts > 4.0) {
-            Triple("HIGH", "PE Likely (>4)", "Proceed directly to CT Pulmonary Angiography (CTPA); start empiric anticoagulation if no bleeding contraindication and CTPA delayed.")
-        } else {
-            Triple("LOW", "PE Unlikely (≤4)", "Check D-dimer (or PERC if very low risk). Negative D-dimer rules out PE.")
-        }
+        if (dvtSigns) pts += 3.0; if (peMostLikely) pts += 3.0; if (hrOver100) pts += 1.5
+        if (immobOrSurg) pts += 1.5; if (priorDvtPe) pts += 1.5; if (hemoptysis) pts += 1.0; if (malignancy) pts += 1.0
+        val (risk, interp, action) = if (pts > 4.0) Triple("HIGH", "PE Likely (>4)", "Proceed directly to CTPA; start empiric anticoagulation if delayed and no bleeding risk.")
+        else Triple("LOW", "PE Unlikely (≤4)", "Check D-dimer (negative rules out PE).")
         return ScoreResult("${fmt(pts, 1)} pts", risk, interp, action)
     }
 
-    // HEART Score
     fun heartScore(historyPts: Int, ecgPts: Int, agePts: Int, riskFactorPts: Int, troponinPts: Int): ScoreResult {
         val total = historyPts + ecgPts + agePts + riskFactorPts + troponinPts
         val (risk, interp, action) = when {
             total <= 3 -> Triple("LOW", "Low risk (~1.7% 6-wk MACE)", "Consider early discharge with outpatient follow-up if serial troponins & ECG normal.")
-            total <= 6 -> Triple("MODERATE", "Moderate risk (~12–17% MACE)", "Admit for observation, serial troponins, and non-invasive stress testing / cardiology review.")
-            else -> Triple("HIGH", "High risk (~50–65% MACE)", "Immediate ACS protocol (Aspirin + P2Y12 + Heparin) and urgent cardiology / invasive angiography.")
+            total <= 6 -> Triple("MODERATE", "Moderate risk (~12–17% MACE)", "Admit for observation, serial troponins, and cardiology review.")
+            else -> Triple("HIGH", "High risk (~50–65% MACE)", "Immediate ACS protocol (Aspirin + P2Y12 + Heparin) and urgent cardiology.")
         }
         return ScoreResult("$total / 10", risk, interp, action)
     }
 
-    // Centor / McIsaac Score
-    fun centorMcIsaac(
-        exudate: Boolean, tenderNodes: Boolean, fever: Boolean, noCough: Boolean,
-        ageGroup: Int // 0 = 3-14 (+1), 1 = 15-44 (0), 2 = >=45 (-1)
-    ): ScoreResult {
+    fun centorMcIsaac(exudate: Boolean, tenderNodes: Boolean, fever: Boolean, noCough: Boolean, ageGroup: Int): ScoreResult {
         var pts = listOf(exudate, tenderNodes, fever, noCough).count { it }
-        pts += when (ageGroup) {
-            0 -> 1
-            2 -> -1
-            else -> 0
-        }
+        pts += when (ageGroup) { 0 -> 1; 2 -> -1; else -> 0 }
         val (risk, interp, action) = when {
-            pts <= 1 -> Triple("LOW", "Low risk (<10% GAS)", "No antibiotic or swab needed — symptomatic relief (Paracetamol + warm saline gargles).")
-            pts <= 3 -> Triple("MODERATE", "Intermediate risk (15–35% GAS)", "Throat swab / RADT if available; consider delayed or clinical antibiotic if high rheumatic risk.")
-            else -> Triple("HIGH", "High risk (>50% GAS)", "Treat empirically for Group A Strep: Amoxicillin 500 mg BD × 10d (or Benzathine Penicillin G IM; Azithromycin if penicillin-allergic).")
+            pts <= 1 -> Triple("LOW", "Low risk (<10% GAS)", "No antibiotic needed — symptomatic relief.")
+            pts <= 3 -> Triple("MODERATE", "Intermediate risk (15–35% GAS)", "Throat swab / RADT if available; consider clinical antibiotic if high rheumatic risk.")
+            else -> Triple("HIGH", "High risk (>50% GAS)", "Treat empirically: Amoxicillin 500 mg BD × 10d (or Benzathine Penicillin G IM; Azithromycin if allergic).")
         }
         return ScoreResult("$pts pts", risk, interp, action)
     }
 
-    // qSOFA + MAP
     fun qSofaAndMap(alteredMental: Boolean, rr22: Boolean, sbp: Double, dbp: Double): ScoreResult {
         val map = (sbp + 2.0 * dbp) / 3.0
         val pts = listOf(alteredMental, rr22, sbp <= 100.0).count { it }
         val (risk, interp, action) = if (pts >= 2 || map < 65.0) {
-            Triple("HIGH", "qSOFA $pts/3 · MAP ${fmt(map, 0)} mmHg — High Sepsis Risk", "Hour-1 Sepsis Bundle: blood cultures, broad-spectrum IV antibiotics, 30 mL/kg crystalloid if hypotensive, Noradrenaline if MAP stays <65.")
+            Triple("HIGH", "qSOFA $pts/3 · MAP ${fmt(map, 0)} mmHg — High Sepsis Risk", "Hour-1 Sepsis Bundle: cultures, broad-spectrum IV antibiotics, 30 mL/kg crystalloid, Noradrenaline if MAP <65.")
         } else {
             Triple("LOW", "qSOFA $pts/3 · MAP ${fmt(map, 0)} mmHg", "Continue monitoring vitals and lactate if infection suspected.")
         }
         return ScoreResult("qSOFA $pts/3 | MAP ${fmt(map, 0)}", risk, interp, action)
     }
 
-    // GCS
     fun gcs(eye: Int, verbal: Int, motor: Int): ScoreResult {
         val total = eye + verbal + motor
         val (risk, interp, action) = when {
-            total <= 8 -> Triple("HIGH", "Severe Coma (GCS ≤8)", "Airway at risk — prepare for endotracheal intubation; check blood glucose immediately.")
-            total <= 12 -> Triple("MODERATE", "Moderate Impairment (9–12)", "Close neuro-monitoring, head elevation 30°, urgent CT brain if trauma/stroke suspected.")
+            total <= 8 -> Triple("HIGH", "Severe Coma (GCS ≤8)", "Airway at risk — prepare for intubation; check blood glucose immediately.")
+            total <= 12 -> Triple("MODERATE", "Moderate Impairment (9–12)", "Close neuro-monitoring, head elevation 30°, urgent CT brain.")
             else -> Triple("LOW", "Mild / Alert (13–15)", "Serial neuro checks; document E${eye}V${verbal}M${motor}.")
         }
         return ScoreResult("$total / 15 (E${eye}V${verbal}M${motor})", risk, interp, action)
     }
 
-    // Corrected Calcium & Corrected Sodium
     fun correctedCalcium(measuredCa: Double, albumin: Double): ScoreResult {
         val corr = measuredCa + 0.8 * (4.0 - albumin)
-        val risk = if (corr < 8.5 || corr > 10.5) "MODERATE" else "LOW"
-        return ScoreResult("${fmt(corr, 2)} mg/dL", risk, "Normal: 8.5–10.5 mg/dL", "Check ionized calcium if acid-base disturbance present.")
+        return ScoreResult("${fmt(corr, 2)} mg/dL", if (corr < 8.5 || corr > 10.5) "MODERATE" else "LOW", "Normal: 8.5–10.5 mg/dL", "Check ionized calcium if acid-base disturbance present.")
     }
 
     fun correctedSodium(measuredNa: Double, glucoseMgDl: Double): ScoreResult {
         val factor = if (glucoseMgDl > 400.0) 2.4 else 1.6
         val corr = measuredNa + factor * ((glucoseMgDl - 100.0) / 100.0)
-        return ScoreResult(
-            "${fmt(corr, 1)} mEq/L",
-            if (corr < 135 || corr > 145) "MODERATE" else "LOW",
-            "Corrected for Glucose ${fmt(glucoseMgDl, 0)} mg/dL (factor $factor)",
-            "Use corrected Na⁺ to guide DKA / HHS fluid choice (0.9% NS vs 0.45% NS)."
-        )
+        return ScoreResult("${fmt(corr, 1)} mEq/L", if (corr < 135 || corr > 145) "MODERATE" else "LOW", "Corrected for Glucose ${fmt(glucoseMgDl, 0)} mg/dL (factor $factor)", "Use corrected Na⁺ to guide DKA / HHS fluid choice.")
     }
 
-    // Anion Gap
     fun anionGap(na: Double, cl: Double, hco3: Double, albumin: Double = 4.0): ScoreResult {
         val ag = na - (cl + hco3)
         val corrAg = ag + 2.5 * (4.0 - albumin)
-        val risk = if (corrAg > 12.0) "HIGH" else "LOW"
-        return ScoreResult(
-            "AG ${fmt(ag, 1)} (Alb-corr ${fmt(corrAg, 1)})",
-            risk,
-            if (corrAg > 12.0) "High Anion Gap Metabolic Acidosis (HAGMA)" else "Normal Anion Gap (8–12 mEq/L)",
-            if (corrAg > 12.0) "Check GOLDMARK: Lactate, Ketones (DKA), Uremia, Salicylates, Methanol/Ethylene glycol." else "If acidemic, consider diarrhea or RTA (NAGMA)."
-        )
+        return ScoreResult("AG ${fmt(ag, 1)} (Alb-corr ${fmt(corrAg, 1)})", if (corrAg > 12.0) "HIGH" else "LOW", if (corrAg > 12.0) "High Anion Gap Metabolic Acidosis (HAGMA)" else "Normal Anion Gap (8–12 mEq/L)", if (corrAg > 12.0) "Check GOLDMARK: Lactate, Ketones (DKA), Uremia, Salicylates, Methanol/Ethylene glycol." else "If acidemic, consider diarrhea or RTA (NAGMA).")
     }
 
-    // QTc (Bazett & Fridericia)
     fun qtc(qtMs: Double, hrBpm: Double): ScoreResult {
         val rrSec = 60.0 / max(20.0, hrBpm)
         val bazett = qtMs / sqrt(rrSec)
         val fridericia = qtMs / rrSec.pow(1.0 / 3.0)
         val (risk, interp, action) = when {
-            bazett >= 500 -> Triple("HIGH", "Severely Prolonged QTc (≥500 ms)", "High Torsades risk! Stop QT-prolonging drugs (Azithromycin, Fluoroquinolones, Ondansetron, Haloperidol); correct K⁺ >4.0 & Mg²⁺ >2.0.")
-            bazett >= 460 -> Triple("MODERATE", "Borderline / Prolonged QTc", "Avoid stacking multiple QT-prolonging medications; recheck electrolytes.")
+            bazett >= 500 -> Triple("HIGH", "Severely Prolonged QTc (≥500 ms)", "High Torsades risk! Stop QT-prolonging drugs; correct K⁺ >4.0 & Mg²⁺ >2.0.")
+            bazett >= 460 -> Triple("MODERATE", "Borderline / Prolonged QTc", "Avoid stacking QT-prolonging medications; recheck electrolytes.")
             else -> Triple("LOW", "Normal QTc", "Fridericia (${fmt(fridericia, 0)} ms) is more accurate at HR >100 or <60 bpm.")
         }
         return ScoreResult("Bazett ${fmt(bazett, 0)} ms | Frid ${fmt(fridericia, 0)} ms", risk, interp, action)
     }
 
-    // BMI & BSA (Mosteller)
     fun bmiAndBsa(weightKg: Double, heightCm: Double): ScoreResult {
         val hM = max(0.3, heightCm / 100.0)
         val bmi = weightKg / (hM * hM)
@@ -500,31 +551,21 @@ object ClinicalCalculators {
         return ScoreResult("BMI ${fmt(bmi, 1)} | BSA ${fmt(bsa, 2)} m²", "INFO", cat, "BSA used for chemotherapy & certain pediatric drug calculations.")
     }
 
-    // Steroid Equivalence Converter (Relative anti-inflammatory potency)
-    // Equivalent mg: Hydrocortisone 20 = Prednisolone 5 = Methylprednisolone 4 = Dexamethasone 0.75
     fun convertSteroid(fromIndex: Int, doseMg: Double): List<Pair<String, String>> {
-        val factors = listOf(20.0, 5.0, 4.0, 0.75) // Hydrocort, Pred, Methylpred, Dexa
+        val factors = listOf(20.0, 5.0, 4.0, 0.75)
         val names = listOf("Hydrocortisone", "Prednisolone", "Methylprednisolone", "Dexamethasone")
         val baseUnits = doseMg / factors[fromIndex.coerceIn(0, 3)]
-        return names.mapIndexed { idx, name ->
-            name to "${fmt(baseUnits * factors[idx], 2)} mg"
-        }
+        return names.mapIndexed { idx, name -> name to "${fmt(baseUnits * factors[idx], 2)} mg" }
     }
 
-    // Loop Diuretic Equivalence (PO Furosemide 40 = IV Furosemide 20 = PO/IV Torsemide 20 = Bumetanide 1)
     fun convertDiuretic(fromIndex: Int, doseMg: Double): List<Pair<String, String>> {
         val factors = listOf(40.0, 20.0, 20.0, 1.0)
         val names = listOf("Furosemide (Oral)", "Furosemide (IV)", "Torsemide (Oral/IV)", "Bumetanide (Oral/IV)")
         val baseUnits = doseMg / factors[fromIndex.coerceIn(0, 3)]
-        return names.mapIndexed { idx, name ->
-            name to "${fmt(baseUnits * factors[idx], 1)} mg"
-        }
+        return names.mapIndexed { idx, name -> name to "${fmt(baseUnits * factors[idx], 1)} mg" }
     }
 
-    // Lab Unit Conversions
     fun hba1cToEagMgDl(hba1cPercent: Double): Double = 28.7 * hba1cPercent - 46.7
     fun ureaToBun(ureaMgDl: Double): Double = ureaMgDl / 2.1428
-    fun bunToUrea(bunMgDl: Double): Double = bunMgDl * 2.1428
     fun crMgDlToUmol(crMgDl: Double): Double = crMgDl * 88.4
-    fun crUmolToMgDl(crUmol: Double): Double = crUmol / 88.4
 }

@@ -49,10 +49,12 @@ import com.medica360.app.ui.components.PatientContextStrip
 import com.medica360.app.ui.components.SectionCard
 import com.medica360.app.ui.components.StatusPill
 import com.medica360.app.ui.components.TrustHeaderBadge
+import com.medica360.app.ui.theme.CautionAmber
+import com.medica360.app.ui.theme.CautionAmberBgDark
+import com.medica360.app.ui.theme.CautionAmberBgLight
 import com.medica360.app.ui.theme.DangerRed
 import com.medica360.app.ui.theme.DangerRedBgDark
 import com.medica360.app.ui.theme.DangerRedBgLight
-import kotlin.math.min
 
 @Composable
 fun ProtocolsListScreen(
@@ -64,13 +66,13 @@ fun ProtocolsListScreen(
 ) {
     var query by remember { mutableStateOf("") }
     var selectedCat by remember { mutableStateOf("All") }
-    val cats = listOf("All", "Tropical & Infectious", "ER & Critical Care", "Daily OPD & Ward", "OBG & Pediatrics")
+    val cats = listOf("All", "ER & Critical Care", "Tropical & Infectious", "Daily OPD & Ward", "OBG & Pediatrics")
 
     val filtered = remember(protocols, query, selectedCat) {
         val q = query.trim().lowercase()
         protocols.filter { p ->
             val catOk = selectedCat == "All" || p.category == selectedCat
-            val qOk = q.isBlank() || p.name.lowercase().contains(q) || p.firstLineAdult.lowercase().contains(q)
+            val qOk = q.isBlank() || p.name.lowercase().contains(q) || p.firstLineAdult.lowercase().contains(q) || p.alternativeTreatment.lowercase().contains(q)
             catOk && qOk
         }
     }
@@ -83,7 +85,7 @@ fun ProtocolsListScreen(
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            placeholder = { Text("Search Scrub Typhus, Malaria, Stroke, TB, UTI…", fontSize = 14.sp) },
+            placeholder = { Text("Search Rat Killer, VTach, AF, Scrub Typhus, Stroke, TB…", fontSize = 13.5.sp) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             singleLine = true,
             shape = RoundedCornerShape(12.dp),
@@ -125,7 +127,9 @@ fun ProtocolsListScreen(
                         ) {
                             Text(p.name, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.weight(1f))
                             Spacer(Modifier.width(8.dp))
-                            StatusPill(p.category.substringBefore(" "), "SAFE", isDark)
+                            val pillStatus = if (p.first5Minutes.isNotEmpty()) "AVOID" else "SAFE"
+                            val pillLabel = if (p.first5Minutes.isNotEmpty()) "ER Code" else p.category.substringBefore(" ")
+                            StatusPill(pillLabel, pillStatus, isDark)
                         }
                         Spacer(Modifier.height(3.dp))
                         Text(p.source, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -171,6 +175,28 @@ fun ProtocolDetailScreen(
         TrustHeaderBadge(isVerified = protocol.isVerified, source = protocol.source, isDark = isDark)
         PatientContextStrip(patient = patient, onUpdate = onUpdatePatient)
 
+        // ==================== ER "FIRST 5 MINUTES" ACTION BOX ====================
+        if (protocol.first5Minutes.isNotEmpty()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(11.dp),
+                color = MaterialTheme.colorScheme.primaryContainer,
+                border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.65f))
+            ) {
+                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(
+                        "FIRST 5 MINUTES — IMMEDIATE ACTION",
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    protocol.first5Minutes.forEach { step ->
+                        Text(step, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 18.sp)
+                    }
+                }
+            }
+        }
+
         // RED "DO NOT GIVE / FATAL TRAPS" BANNER
         if (protocol.doNotGive.isNotEmpty()) {
             Surface(
@@ -193,7 +219,7 @@ fun ProtocolDetailScreen(
             }
         }
 
-        // LIVE NTEP TB WEIGHT-BAND COUNTER (Auto-calculates when Weight is set!)
+        // LIVE NTEP TB WEIGHT-BAND COUNTER
         if (protocol.isNtepTb) {
             val w = patient.weightKg
             SectionCard(title = "LIVE NTEP TB WEIGHT-BAND TABLET COUNTER") {
@@ -226,7 +252,35 @@ fun ProtocolDetailScreen(
             }
         }
 
-        // LIVE WEIGHT-CALCULATED PROTOCOL DOSE (e.g. Scrub Typhus, Malaria Artesunate, Anaphylaxis)
+        // LIVE PARACETAMOL OVERDOSE 3-BAG IV NAC CALCULATOR
+        if (protocol.isParacetamolOverdose) {
+            val w = patient.weightKg
+            SectionCard(title = "LIVE 3-BAG IV NAC WEIGHT CALCULATOR") {
+                if (w == null) {
+                    Text(
+                        "Tap the Patient Strip above and enter Weight (kg) to calculate exact mg & mL for Bag 1, Bag 2, and Bag 3.",
+                        fontSize = 12.5.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                } else {
+                    val nac = ClinicalCalculators.paracetamolNacBags(w)
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(9.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer
+                    ) {
+                        Column(modifier = Modifier.padding(11.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(nac.bag1, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                            Text(nac.bag2, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                            Text(nac.bag3, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                            Text(nac.weightNote, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
+        }
+
+        // LIVE WEIGHT-CALCULATED PROTOCOL DOSE
         protocol.pediatricCalc?.let { pc ->
             patient.weightKg?.let { w ->
                 val rawMg = pc.mgPerKgPerDose * w
@@ -259,8 +313,14 @@ fun ProtocolDetailScreen(
             }
         }
 
-        SectionCard(title = "1ST-LINE TREATMENT (ADULT)") {
+        SectionCard(title = "GOLD STANDARD / 1ST-LINE TREATMENT") {
             Text(protocol.firstLineAdult, fontSize = 13.5.sp, lineHeight = 20.sp)
+        }
+
+        if (protocol.alternativeTreatment.isNotBlank()) {
+            SectionCard(title = "ALTERNATIVE / 2ND-LINE TREATMENT") {
+                Text(protocol.alternativeTreatment, fontSize = 13.sp, lineHeight = 19.sp)
+            }
         }
 
         if (protocol.firstLinePediatric.isNotBlank()) {
@@ -285,6 +345,25 @@ fun ProtocolDetailScreen(
             SectionCard(title = "SUPPORTIVE CARE & FOLLOW-UP") {
                 protocol.supportiveCare.forEach { s ->
                     Text("• $s", fontSize = 12.5.sp, modifier = Modifier.padding(vertical = 2.dp))
+                }
+            }
+        }
+
+        if (protocol.dischargeRedFlags.isNotBlank()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(10.dp),
+                color = if (isDark) CautionAmberBgDark else CautionAmberBgLight
+            ) {
+                Column(modifier = Modifier.padding(11.dp)) {
+                    Text(
+                        "DISCHARGE RED FLAGS (RETURN TO ER IF)",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isDark) Color(0xFFFBBF24) else CautionAmber
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(protocol.dischargeRedFlags, fontSize = 12.5.sp)
                 }
             }
         }

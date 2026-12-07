@@ -118,5 +118,21 @@
     "doseAndRoute": "Clean wound: Td if ≥10 yrs since last dose (no TIG). Dirty/crush wound: Td if ≥5 yrs since last dose + TIG 250 IU IM if <3 prior doses or unknown.",
     "site": "Deltoid (Td) + Opposite site (TIG)",
     "notes": "Thorough wound debridement is equally critical."
+  },
+  {
+    "ageGroup": "Needle-Stick Injury (NSI) — HIV PEP (NACO India)",
+    "category": "PEP",
+    "vaccineName": "TLD: Tenofovir (300 mg) + Lamivudine (300 mg) + Dolutegravir (50 mg)",
+    "doseAndRoute": "1 tablet PO OD × 28 DAYS — start ideally within 2 hours (max window 72 hours!)",
+    "site": "Immediate 1st Aid: Wash with soap & running water (NEVER squeeze/suck/bleach!)",
+    "notes": "Test source & exposed HCW (HIV, HBsAg, Anti-HCV) + baseline CBC/Cr/LFT; repeat HIV test at 6 wks, 3 mo, and 6 mo."
+  },
+  {
+    "ageGroup": "Needle-Stick Injury (NSI) — Hepatitis B PEP",
+    "category": "PEP",
+    "vaccineName": "HBIG (0.06 mL/kg IM) + Hep B Vaccine",
+    "doseAndRoute": "Vaccinated & anti-HBs ≥10: NO treatment needed. Unvaccinated/Unknown + HBsAg+ source: HBIG 1 dose STAT + start full 3-dose Hep B series (0, 1, 6 mo) in opposite deltoid!",
+    "site": "Deltoid (Opposite arms for HBIG & Vaccine)",
+    "notes": "Known non-responder (after 2 full series) exposed to HBsAg+ source: give 2 doses of HBIG (Day 0 & 1 month)."
   }
 ]

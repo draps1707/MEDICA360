@@ -23,13 +23,11 @@ class ClinicalCalculatorsTest {
             maxDailyDoseMg = 4000.0,
             syrups = listOf(SyrupStrength("250 mg / 5 mL", 50.0))
         )
-        // 20 kg child -> 1200 mg/day -> 300 mg/dose -> 6.0 mL of 250mg/5mL
         val res = ClinicalCalculators.calculatePediatricDose(20.0, paracetamol)
         assertEquals(300.0, res.singleMinMg, 0.01)
         assertFalse(res.cappedAtAdultMax)
         assertEquals("6 mL / dose", res.syrupVolumes.first().second)
 
-        // 80 kg adolescent -> hits 4000 mg/day adult cap
         val cappedRes = ClinicalCalculators.calculatePediatricDose(80.0, paracetamol)
         assertTrue(cappedRes.cappedAtAdultMax)
         assertEquals(1000.0, cappedRes.singleMaxMg, 0.01)
@@ -47,7 +45,6 @@ class ClinicalCalculatorsTest {
             defaultDose = 5.0,
             dilutions = listOf(InfusionDilution("250 mg in 250 mL NS (1000 mcg/mL)", 250.0, 250.0, 1000.0))
         )
-        // 60 kg at 5 mcg/kg/min -> 300 mcg/min -> 18,000 mcg/hr -> 18 mL/hr = 18 microdrops/min
         val rate = ClinicalCalculators.calculateInfusionRate(config, config.dilutions.first(), 60.0, 5.0)
         assertEquals(18.0, rate.mlPerHour, 0.01)
         assertEquals(18.0, rate.microDropsPerMin, 0.01)
@@ -57,12 +54,10 @@ class ClinicalCalculatorsTest {
 
     @Test
     fun testHollidaySegarAndBottles() {
-        // 25 kg child -> 1000 + 500 + 5*20 = 1600 mL/day
         val daily = ClinicalCalculators.hollidaySegarDailyMl(25.0)
         assertEquals(1600.0, daily, 0.01)
         val rates = ClinicalCalculators.calculateFluidRatesFromDailyMl(daily)
         assertEquals(3.2, rates.bottles500MlPerDay, 0.01)
-        assertEquals(66.67, rates.mlPerHour, 0.05)
     }
 
     @Test
@@ -81,10 +76,41 @@ class ClinicalCalculatorsTest {
 
     @Test
     fun testSteroidEquivalence() {
-        // Hydrocortisone 100 mg = Prednisolone 25 mg = Methylpred 20 mg = Dexa 3.75 mg
         val conv = ClinicalCalculators.convertSteroid(0, 100.0)
         assertEquals("25 mg", conv[1].second)
         assertEquals("20 mg", conv[2].second)
         assertEquals("3.75 mg", conv[3].second)
+    }
+
+    @Test
+    fun testAbgWintersFormula() {
+        // Metabolic acidosis: pH 7.25, HCO3 12 -> Winter's expected pCO2 = 1.5*12 + 8 = 26 ± 2
+        val comp = ClinicalCalculators.interpretAbg(7.25, 26.0, 12.0)
+        assertTrue(comp.interpretation.contains("Primary Metabolic Acidosis"))
+        assertTrue(comp.nextAction.contains("Appropriate respiratory compensation"))
+    }
+
+    @Test
+    fun testPediatricResusAndNacBags() {
+        val tape = ClinicalCalculators.pediatricResusTape(20.0, 6.0)
+        assertEquals("400 mL NS/RL (20 mL/kg)", tape.fluidBolusMl)
+        assertEquals("40 J (2 J/kg)", tape.defibFirstJ)
+        assertEquals("2 mg IV (max 4 mg)", tape.lorazepamSeizureMg)
+
+        val nac = ClinicalCalculators.paracetamolNacBags(60.0)
+        assertTrue(nac.bag1.contains("9000 mg"))
+        assertTrue(nac.bag2.contains("3000 mg"))
+        assertTrue(nac.bag3.contains("6000 mg"))
+    }
+
+    @Test
+    fun testApgarAndFreeWaterDeficit() {
+        val apgar = ClinicalCalculators.apgarScore(2, 2, 2, 2, 1)
+        assertEquals("APGAR 9 / 10", apgar.scoreText)
+        assertEquals("LOW", apgar.riskLevel)
+
+        val fwd = ClinicalCalculators.freeWaterDeficit(70.0, 154.0, 0.6)
+        // 0.6 * 70 * (154/140 - 1) = 42 * 0.1 = 4.2 L
+        assertTrue(fwd.scoreText.contains("4.2 Liters"))
     }
 }

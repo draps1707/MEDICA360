@@ -128,7 +128,14 @@
       "NEVER mix or co-infuse with Calcium-containing solutions (RL, Ca-Gluconate) in neonates.",
       "Does NOT cover Pseudomonas, Enterococcus, MRSA, or Atypicals (add Azithromycin/Doxycycline in CAP)."
     ],
-    "source": "ICMR 2019 / FDA Label"
+    "source": "ICMR 2019 / FDA Label",
+    "mostCommonIndication": "Ward CAP, Enteric Fever, Acute Pyelonephritis, Bacterial Meningitis",
+    "mostCommonMiss": "Forgetting to add atypical cover (Azithromycin/Doxycycline) in CAP, or co-infusing with IV Calcium in neonates.",
+    "shouldNotPrescribeWhen": [
+      "Neonates receiving IV Calcium (RL / Ca-Gluconate) — fatal precipitation",
+      "Hyperbilirubinemic neonates (kernicterus)",
+      "Severe IgE cephalosporin anaphylaxis"
+    ]
   },
   {
     "id": "amox_clav",
@@ -261,7 +268,14 @@
       "Calculate pediatric dose strictly using the AMOXICILLIN component (200 mg or 400 mg per 5 mL).",
       "Do NOT substitute two 375 mg tabs for one 625 mg tab (doubles clavulanate → severe diarrhea)."
     ],
-    "source": "ICMR / WHO eEML / FDA Label"
+    "source": "ICMR / WHO eEML / FDA Label",
+    "mostCommonIndication": "OPD CAP, Acute Otitis Media, Sinusitis, Animal/Human Bites, Skin/Soft Tissue",
+    "mostCommonMiss": "Prescribing two 375 mg tabs instead of one 625 mg tab (doubles clavulanate → severe diarrhea) or failing to dose peds by amoxicillin component.",
+    "shouldNotPrescribeWhen": [
+      "History of Amox-Clav cholestatic jaundice/hepatitis",
+      "Preterm PROM (increased neonatal NEC risk)",
+      "Severe penicillin anaphylaxis"
+    ]
   },
   {
     "id": "azithromycin",
@@ -387,7 +401,14 @@
       "Check QTc before combining with Ondansetron, Fluoroquinolones, or Amiodarone.",
       "IV infusion: Dilute 500 mg in 250–500 mL NS/D5W and infuse over ≥1 hour (never IV bolus)."
     ],
-    "source": "ICMR / FDA Label"
+    "source": "ICMR / FDA Label",
+    "mostCommonIndication": "CAP atypical cover, Scrub Typhus in pregnancy, OPD Enteric Fever",
+    "mostCommonMiss": "Stacking with Ondansetron or Fluoroquinolones without checking QTc, or using monotherapy for CAP in high-resistance areas.",
+    "shouldNotPrescribeWhen": [
+      "Prolonged QTc >480–500 ms or history of Torsades de Pointes",
+      "Cholestatic jaundice / severe Child-Pugh C liver failure",
+      "Myasthenia gravis exacerbation"
+    ]
   },
   {
     "id": "doxycycline",
@@ -501,7 +522,13 @@
       "Drug of choice for Scrub Typhus in non-pregnant adults and children.",
       "IV infusion: Dilute 100 mg in 100–250 mL NS/D5W, infuse over 1–2 hours."
     ],
-    "source": "ICMR / IAP / FDA Label"
+    "source": "ICMR / IAP / FDA Label",
+    "mostCommonIndication": "Scrub Typhus (1st-line), Leptospirosis, Atypical CAP, COPD exacerbation",
+    "mostCommonMiss": "Not advising patient to stay upright 30 min with full glass of water (pill esophagitis) or co-prescribing with Iron/Calcium without 2h gap.",
+    "shouldNotPrescribeWhen": [
+      "Pregnancy (fetal tooth & bone toxicity — give Azithromycin)",
+      "Severe pill-induced esophageal ulceration"
+    ]
   },
   {
     "id": "pip_tazo",
@@ -609,7 +636,12 @@
       "Increased AKI risk when combined with Vancomycin — monitor daily creatinine.",
       "Reconstitute 4.5 g in 20 mL WFI, dilute in 50–100 mL NS/D5W, infuse over 30 min (or 3–4 hr extended infusion in ICU sepsis)."
     ],
-    "source": "ICMR / FDA Label"
+    "source": "ICMR / FDA Label",
+    "mostCommonIndication": "Hospital-acquired pneumonia, Intra-abdominal sepsis, Febrile neutropenia",
+    "mostCommonMiss": "Forgetting daily creatinine checks when combined with Vancomycin (synergistic AKI risk) or forgetting renal dose reduction below CrCl 40.",
+    "shouldNotPrescribeWhen": [
+      "Severe IgE penicillin anaphylaxis"
+    ]
   },
   {
     "id": "meropenem",
@@ -716,7 +748,13 @@
       "NEVER co-prescribe with Sodium Valproate (causes rapid drop in Valproate levels).",
       "Does NOT cover MRSA or Atypicals."
     ],
-    "source": "ICMR / FDA Label"
+    "source": "ICMR / FDA Label",
+    "mostCommonIndication": "ESBL urosepsis, ICU nosocomial sepsis, Bacterial meningitis",
+    "mostCommonMiss": "Co-prescribing with Sodium Valproate (crashes Valproate levels by >70% → breakthrough status epilepticus!).",
+    "shouldNotPrescribeWhen": [
+      "Patients stabilized on Sodium Valproate (unless switched to Levetiracetam)",
+      "Severe carbapenem anaphylaxis"
+    ]
   },
   {
     "id": "nitrofurantoin",
@@ -840,7 +878,15 @@
       "ONLY for lower UTI (cystitis) — NEVER use for pyelonephritis or prostatitis.",
       "Avoid in G6PD deficiency."
     ],
-    "source": "ICMR / IDSA / Beers Criteria"
+    "source": "ICMR / IDSA / Beers Criteria",
+    "mostCommonIndication": "Uncomplicated lower UTI (cystitis) in non-pregnant & 1st/2nd trimester pregnant women",
+    "mostCommonMiss": "Prescribing it for Pyelonephritis (zero renal parenchymal penetration!) or forgetting to check CrCl <30 mL/min.",
+    "shouldNotPrescribeWhen": [
+      "CrCl <30 mL/min (ineffective + toxicity)",
+      "Term pregnancy ≥38 weeks or labor (neonatal hemolysis)",
+      "Pyelonephritis / prostatitis",
+      "G6PD deficiency & infants <1 month"
+    ]
   },
   {
     "id": "fosfomycin",
@@ -920,7 +966,10 @@
     "bedsidePearls": [
       "Lower UTI only — do NOT use for pyelonephritis."
     ],
-    "source": "ICMR / IDSA"
+    "source": "ICMR / IDSA",
+    "mostCommonIndication": "Uncomplicated Cystitis / Pregnancy UTI",
+    "mostCommonMiss": "Dissolve 1 sachet (3 g) in half a glass of cool water and drink at bedtime after emptying the bladder.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "cefixime",
@@ -1026,7 +1075,10 @@
     "lactationNote": "Compatible with breastfeeding.",
     "awareCategory": "Watch",
     "counselingPearl": "Complete full 14 days in Typhoid to prevent relapse.",
-    "source": "ICMR / IAP"
+    "source": "ICMR / IAP",
+    "mostCommonIndication": "Enteric Fever (OPD)",
+    "mostCommonMiss": "Complete full 14 days in Typhoid to prevent relapse.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "cefuroxime",
@@ -1128,7 +1180,10 @@
     "lactationNote": "Compatible with breastfeeding.",
     "awareCategory": "Watch",
     "counselingPearl": "Take oral tablets AFTER food (significantly improves absorption).",
-    "source": "ICMR / FDA Label"
+    "source": "ICMR / FDA Label",
+    "mostCommonIndication": "UTI / Pregnancy Cystitis / Sinusitis",
+    "mostCommonMiss": "Take oral tablets AFTER food (significantly improves absorption).",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "ciprofloxacin",
@@ -1223,7 +1278,10 @@
     ],
     "awareCategory": "Watch",
     "counselingPearl": "Separate from dairy, iron, calcium, and antacids by at least 2 hours.",
-    "source": "ICMR / FDA Label"
+    "source": "ICMR / FDA Label",
+    "mostCommonIndication": "Complicated UTI / Pyelonephritis (if sensitive)",
+    "mostCommonMiss": "Separate from dairy, iron, calcium, and antacids by at least 2 hours.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "metronidazole",
@@ -1330,7 +1388,10 @@
     "lactationNote": "Compatible at standard doses.",
     "awareCategory": "Access",
     "counselingPearl": "Strictly AVOID alcohol during therapy and for 48 hours after (severe Disulfiram reaction).",
-    "source": "WHO eEML / ICMR"
+    "source": "WHO eEML / ICMR",
+    "mostCommonIndication": "Amebic Dysentery / Liver Abscess",
+    "mostCommonMiss": "Strictly AVOID alcohol during therapy and for 48 hours after (severe Disulfiram reaction).",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "artesunate",
@@ -1428,7 +1489,10 @@
       "NEVER use Water for Injection (WFI) alone to dilute reconstituted Artesunate.",
       "Monitor CBC 1–2 weeks post-treatment for delayed post-artesunate hemolysis."
     ],
-    "source": "NVBDCP India / WHO Malaria Guidelines"
+    "source": "NVBDCP India / WHO Malaria Guidelines",
+    "mostCommonIndication": "Severe Malaria (Adults & Children ≥20 kg)",
+    "mostCommonMiss": "Reconstitute 60 mg powder in 1 mL 5% NaHCO3 first, then dilute with 5 mL NS (10 mg/mL) — give slow IV bolus over 1–2 min.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "paracetamol",
@@ -1544,7 +1608,12 @@
     "bedsidePearls": [
       "Antidote for overdose: N-Acetylcysteine (NAC)."
     ],
-    "source": "WHO eEML / FDA Label"
+    "source": "WHO eEML / FDA Label",
+    "mostCommonIndication": "1st-line antipyretic & mild-moderate analgesic (safe in Dengue, CKD, Pregnancy)",
+    "mostCommonMiss": "Forgetting hidden Paracetamol inside combination cold/pain tablets (accidental hepatotoxic double-dosing) or exceeding 2 g/day in cirrhosis.",
+    "shouldNotPrescribeWhen": [
+      "Acute liver failure / severe active alcoholic hepatitis"
+    ]
   },
   {
     "id": "ibuprofen",
@@ -1645,7 +1714,15 @@
       }
     ],
     "counselingPearl": "Always take AFTER food; never take in suspected Dengue fever.",
-    "source": "FDA Label / Beers Criteria"
+    "source": "FDA Label / Beers Criteria",
+    "mostCommonIndication": "Acute musculoskeletal pain, Dysmenorrhea, Migraine",
+    "mostCommonMiss": "Prescribing in suspected Dengue fever (hemorrhage risk) or elderly CKD patients on ACEi/ARB + Diuretic ('triple whammy' AKI).",
+    "shouldNotPrescribeWhen": [
+      "Suspected Dengue or active GI bleed",
+      "CKD (eGFR <45) or Cirrhosis",
+      "Pregnancy ≥20 weeks / 3rd trimester",
+      "Decompensated heart failure"
+    ]
   },
   {
     "id": "pantoprazole",
@@ -1742,7 +1819,10 @@
     "bedsidePearls": [
       "Preferred PPI with Clopidogrel (minimal CYP2C19 inhibition compared to Omeprazole)."
     ],
-    "source": "FDA Label / Beers Criteria"
+    "source": "FDA Label / Beers Criteria",
+    "mostCommonIndication": "GERD / Peptic Ulcer / H. pylori",
+    "mostCommonMiss": "Take on an EMPTY STOMACH 30–60 minutes before breakfast.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "ondansetron",
@@ -1835,7 +1915,10 @@
     "lactationStatus": "SAFE",
     "lactationNote": "Compatible.",
     "counselingPearl": "Give IV slowly over 2–5 minutes; watch QTc if combined with Azithromycin or Fluoroquinolones.",
-    "source": "FDA Label / IAP"
+    "source": "FDA Label / IAP",
+    "mostCommonIndication": "Acute Nausea / Vomiting",
+    "mostCommonMiss": "Give IV slowly over 2–5 minutes; watch QTc if combined with Azithromycin or Fluoroquinolones.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "amlodipine",
@@ -1930,7 +2013,10 @@
       }
     ],
     "counselingPearl": "Can cause dose-dependent ankle edema (especially at 10 mg) — adding an ACEi/ARB reduces edema.",
-    "source": "JNC / ESH / FDA Label"
+    "source": "JNC / ESH / FDA Label",
+    "mostCommonIndication": "Hypertension / Chronic Stable Angina",
+    "mostCommonMiss": "Can cause dose-dependent ankle edema (especially at 10 mg) — adding an ACEi/ARB reduces edema.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "telmisartan",
@@ -2016,7 +2102,14 @@
       }
     ],
     "counselingPearl": "Check serum Creatinine and Potassium 1–2 weeks after starting or increasing dose.",
-    "source": "KDIGO / FDA Label"
+    "source": "KDIGO / FDA Label",
+    "mostCommonIndication": "Hypertension, Diabetic Nephropathy (proteinuria)",
+    "mostCommonMiss": "Forgetting to recheck Serum Creatinine & Potassium 1–2 weeks after starting or combining with NSAIDs/Spironolactone blindly.",
+    "shouldNotPrescribeWhen": [
+      "Pregnancy (BOXED WARNING: fetal renal failure & death)",
+      "Bilateral renal artery stenosis",
+      "Serum K⁺ >5.5 mEq/L"
+    ]
   },
   {
     "id": "labetalol",
@@ -2131,7 +2224,10 @@
     "lactationStatus": "SAFE",
     "lactationNote": "Compatible with breastfeeding.",
     "counselingPearl": "Keep patient supine for 3 hours after IV Labetalol (postural hypotension).",
-    "source": "AHA/ASA Stroke / FOGSI / FDA Label"
+    "source": "AHA/ASA Stroke / FOGSI / FDA Label",
+    "mostCommonIndication": "Pregnancy Hypertension (PO)",
+    "mostCommonMiss": "Keep patient supine for 3 hours after IV Labetalol (postural hypotension).",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "furosemide",
@@ -2224,7 +2320,10 @@
     "lactationStatus": "CAUTION",
     "lactationNote": "May suppress milk production.",
     "counselingPearl": "Monitor serum K⁺ and Mg²⁺; IV Furosemide 20 mg ≈ Oral Furosemide 40 mg.",
-    "source": "AHA HF / AASLD / FDA Label"
+    "source": "AHA HF / AASLD / FDA Label",
+    "mostCommonIndication": "Acute Pulmonary Edema / ADHF",
+    "mostCommonMiss": "Monitor serum K⁺ and Mg²⁺; IV Furosemide 20 mg ≈ Oral Furosemide 40 mg.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "metformin",
@@ -2311,7 +2410,14 @@
       }
     ],
     "counselingPearl": "Take WITH meals (SR tablet reduces GI upset); check Vitamin B12 annually; HOLD before IV contrast if eGFR <45 or in acute sepsis/AKI.",
-    "source": "ADA / RSSDI / KDIGO"
+    "source": "ADA / RSSDI / KDIGO",
+    "mostCommonIndication": "1st-line oral therapy for Type 2 Diabetes Mellitus",
+    "mostCommonMiss": "Forgetting to check eGFR <30, forgetting annual Vitamin B12 screening, or forgetting to HOLD during acute sepsis/AKI/IV contrast.",
+    "shouldNotPrescribeWhen": [
+      "eGFR <30 mL/min (lactic acidosis)",
+      "Acute hypoxic state, septic shock, or decompensated cirrhosis",
+      "Acute metabolic acidosis / DKA"
+    ]
   },
   {
     "id": "apixaban",
@@ -2409,7 +2515,10 @@
       }
     ],
     "counselingPearl": "ABC Dose-Reduction Rule (AF): Reduce to 2.5 mg BD ONLY if ≥2 of: Age ≥80, Body weight ≤60 kg, Creatinine ≥1.5 mg/dL.",
-    "source": "AHA/ACC AF / FDA Label"
+    "source": "AHA/ACC AF / FDA Label",
+    "mostCommonIndication": "Non-Valvular Atrial Fibrillation",
+    "mostCommonMiss": "ABC Dose-Reduction Rule (AF): Reduce to 2.5 mg BD ONLY if ≥2 of: Age ≥80, Body weight ≤60 kg, Creatinine ≥1.5 mg/dL.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "atorvastatin",
@@ -2496,7 +2605,10 @@
     "lactationStatus": "AVOID",
     "lactationNote": "Avoid during breastfeeding.",
     "counselingPearl": "Can be taken any time of day; report unexplained muscle pain or dark urine immediately.",
-    "source": "AHA/ACC / FDA Label"
+    "source": "AHA/ACC / FDA Label",
+    "mostCommonIndication": "ACS / Stroke / Secondary Prevention (High-Intensity)",
+    "mostCommonMiss": "Can be taken any time of day; report unexplained muscle pain or dark urine immediately.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "aspirin",
@@ -2588,7 +2700,10 @@
     "lactationStatus": "SAFE",
     "lactationNote": "Low-dose 75–150 mg compatible.",
     "counselingPearl": "Take after food; NEVER give before ruling out Hemorrhagic Stroke on CT Brain.",
-    "source": "AHA/ACC / FOGSI"
+    "source": "AHA/ACC / FOGSI",
+    "mostCommonIndication": "Acute ACS / STEMI / Ischemic Stroke Loading",
+    "mostCommonMiss": "Take after food; NEVER give before ruling out Hemorrhagic Stroke on CT Brain.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "dobutamine",
@@ -2700,7 +2815,14 @@
     "pregnancyNote": "Use when life-saving in maternal cardiogenic shock.",
     "lactationStatus": "CAUTION",
     "lactationNote": "Short half-life (2 min).",
-    "source": "AHA HF / Surviving Sepsis / FDA Label"
+    "source": "AHA HF / Surviving Sepsis / FDA Label",
+    "mostCommonIndication": "Cardiogenic shock & acute low-output heart failure",
+    "mostCommonMiss": "Starting before correcting hypovolemia (beta-2 vasodilation causes severe hypotension!) or running through same lumen as Sodium Bicarbonate.",
+    "shouldNotPrescribeWhen": [
+      "Uncorrected hypovolemia",
+      "Hypertrophic obstructive cardiomyopathy (HOCM)",
+      "Severe uncontrolled tachyarrhythmia"
+    ]
   },
   {
     "id": "noradrenaline",
@@ -2811,7 +2933,12 @@
     "pregnancyNote": "Life-saving vasopressor in maternal septic shock.",
     "lactationStatus": "CAUTION",
     "lactationNote": "Short half-life.",
-    "source": "Surviving Sepsis Campaign"
+    "source": "Surviving Sepsis Campaign",
+    "mostCommonIndication": "1st-line vasopressor in Septic Shock (target MAP ≥65 mmHg)",
+    "mostCommonMiss": "Not inspecting peripheral IV site every 15 min for blanching/extravasation or stopping infusion abruptly instead of weaning.",
+    "shouldNotPrescribeWhen": [
+      "Uncorrected severe hypovolemia (resuscitate fluids simultaneously)"
+    ]
   },
   {
     "id": "dopamine",
@@ -2921,7 +3048,10 @@
     "pregnancyNote": "Use only if clinically essential.",
     "lactationStatus": "CAUTION",
     "lactationNote": "Short half-life.",
-    "source": "AHA ACLS / Surviving Sepsis"
+    "source": "AHA ACLS / Surviving Sepsis",
+    "mostCommonIndication": "Symptomatic Bradycardia (2nd-line after Atropine) / Shock",
+    "mostCommonMiss": "",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "adrenaline",
@@ -3046,7 +3176,10 @@
     "pregnancyNote": "Life-saving drug of choice in maternal anaphylaxis & arrest.",
     "lactationStatus": "SAFE",
     "lactationNote": "Short half-life.",
-    "source": "AHA ACLS / WAO Anaphylaxis"
+    "source": "AHA ACLS / WAO Anaphylaxis",
+    "mostCommonIndication": "Anaphylaxis (1st-line IM!)",
+    "mostCommonMiss": "",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "ntg",
@@ -3151,7 +3284,10 @@
     "pregnancyNote": "Used in acute pulmonary edema in severe preeclampsia.",
     "lactationStatus": "CAUTION",
     "lactationNote": "Short half-life.",
-    "source": "AHA ACS / ESC HF"
+    "source": "AHA ACS / ESC HF",
+    "mostCommonIndication": "Acute Pulmonary Edema (SCAPE) / Unstable Angina / Hypertensive Emergency",
+    "mostCommonMiss": "",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "mgso4",
@@ -3268,7 +3404,10 @@
     "pregnancyNote": "DRUG OF CHOICE in Eclampsia & Severe Preeclampsia.",
     "lactationStatus": "SAFE",
     "lactationNote": "Compatible with breastfeeding.",
-    "source": "FOGSI / WHO Eclampsia"
+    "source": "FOGSI / WHO Eclampsia",
+    "mostCommonIndication": "Eclampsia / Severe Preeclampsia (Pritchard)",
+    "mostCommonMiss": "",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "kcl",
@@ -3379,7 +3518,13 @@
     "pregnancyNote": "Safe when indicated.",
     "lactationStatus": "SAFE",
     "lactationNote": "Safe.",
-    "source": "ISMP High-Alert / Harrison's"
+    "source": "ISMP High-Alert / Harrison's",
+    "mostCommonIndication": "Moderate-to-severe hypokalemia & DKA potassium maintenance",
+    "mostCommonMiss": "Forgetting to check Magnesium in refractory hypokalemia or exceeding 10 mEq/hr via peripheral IV.",
+    "shouldNotPrescribeWhen": [
+      "NEVER give undiluted IV bolus (instant cardiac arrest!)",
+      "Anuria / severe hyperkalemia / untreated Addison's crisis"
+    ]
   },
   {
     "id": "insulin_regular",
@@ -3491,7 +3636,13 @@
     "pregnancyNote": "Gold-standard glycemic agent in pregnancy.",
     "lactationStatus": "SAFE",
     "lactationNote": "Safe in breastfeeding.",
-    "source": "ADA DKA Guidelines 2024"
+    "source": "ADA DKA Guidelines 2024",
+    "mostCommonIndication": "DKA / HHS IV infusion & Hyperkalemia shift",
+    "mostCommonMiss": "Starting DKA insulin BEFORE checking serum K⁺ ≥3.3 mEq/L, or stopping IV drip without 2-hour SC basal insulin overlap!",
+    "shouldNotPrescribeWhen": [
+      "Serum K⁺ <3.3 mEq/L in DKA (replace K⁺ first!)",
+      "Hypoglycemia"
+    ]
   },
   {
     "id": "hydrocortisone",
@@ -3584,7 +3735,10 @@
     "lactationStatus": "SAFE",
     "lactationNote": "Compatible.",
     "counselingPearl": "20 mg Hydrocortisone = 5 mg Prednisolone = 4 mg Methylprednisolone = 0.75 mg Dexamethasone.",
-    "source": "GINA / Surviving Sepsis"
+    "source": "GINA / Surviving Sepsis",
+    "mostCommonIndication": "Refractory Septic Shock / Adrenal Crisis",
+    "mostCommonMiss": "20 mg Hydrocortisone = 5 mg Prednisolone = 4 mg Methylprednisolone = 0.75 mg Dexamethasone.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "dexamethasone",
@@ -3691,7 +3845,10 @@
     "lactationStatus": "SAFE",
     "lactationNote": "Compatible in short courses.",
     "counselingPearl": "Monitor blood glucose closely (marked hyperglycemia even in non-diabetics).",
-    "source": "WHO / IAP / FOGSI"
+    "source": "WHO / IAP / FOGSI",
+    "mostCommonIndication": "Bacterial Meningitis (before/with 1st antibiotic)",
+    "mostCommonMiss": "Monitor blood glucose closely (marked hyperglycemia even in non-diabetics).",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "salbutamol",
@@ -3784,7 +3941,10 @@
     "lactationStatus": "SAFE",
     "lactationNote": "Safe.",
     "counselingPearl": "Watch for tachycardia, tremors, and mild hypokalemia with repeated nebulizations.",
-    "source": "GINA / GOLD"
+    "source": "GINA / GOLD",
+    "mostCommonIndication": "Acute Asthma / COPD Exacerbation",
+    "mostCommonMiss": "Watch for tachycardia, tremors, and mild hypokalemia with repeated nebulizations.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "lorazepam",
@@ -3879,7 +4039,10 @@
     "lactationNote": "Monitor infant for sedation.",
     "geriatricNote": "Beers Criteria: High fall & delirium risk in elderly — avoid for routine insomnia.",
     "counselingPearl": "Keep airway / bag-valve-mask ready when giving IV Lorazepam.",
-    "source": "AES Status Epilepticus / Beers"
+    "source": "AES Status Epilepticus / Beers",
+    "mostCommonIndication": "Status Epilepticus (1st-line IV)",
+    "mostCommonMiss": "Keep airway / bag-valve-mask ready when giving IV Lorazepam.",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "levetiracetam",
@@ -3979,7 +4142,10 @@
     "lactationStatus": "SAFE",
     "lactationNote": "Compatible with breastfeeding.",
     "counselingPearl": "Minimal drug interactions; watch for behavioral irritability (Vitamin B6 may help).",
-    "source": "AES / ILAE / FDA Label"
+    "source": "AES / ILAE / FDA Label",
+    "mostCommonIndication": "Status Epilepticus (2nd-line IV load)",
+    "mostCommonMiss": "Minimal drug interactions; watch for behavioral irritability (Vitamin B6 may help).",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "atropine",
@@ -4074,7 +4240,10 @@
       "In OP Poisoning: Endpoint is CLEAR LUNGS (no bronchorrhea), NOT dilated pupils!",
       "Avoid Atropine in Mobitz Type II or 3rd-degree AV block with wide QRS (use pacing/dopamine)."
     ],
-    "source": "AHA ACLS / WHO OP Guidelines"
+    "source": "AHA ACLS / WHO OP Guidelines",
+    "mostCommonIndication": "Symptomatic Bradycardia (ACLS)",
+    "mostCommonMiss": "",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "nac",
@@ -4162,7 +4331,10 @@
       "Most effective if started within 8 hours of ingestion, but still beneficial even >24 hours.",
       "If anaphylactoid flushing occurs during Bag 1, slow infusion & give antihistamine — do NOT abandon therapy."
     ],
-    "source": "WHO / Clinical Toxicology"
+    "source": "WHO / Clinical Toxicology",
+    "mostCommonIndication": "Paracetamol Overdose (3-Bag IV Regimen)",
+    "mostCommonMiss": "",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "tranexamic_acid",
@@ -4248,7 +4420,10 @@
     "bedsidePearls": [
       "Avoid in active thromboembolism (DVT/PE) or gross hematuria (clot obstruction of ureters)."
     ],
-    "source": "WHO PPH / CRASH-2 / WOMAN Trial"
+    "source": "WHO PPH / CRASH-2 / WOMAN Trial",
+    "mostCommonIndication": "Postpartum Hemorrhage (PPH) / Major Trauma",
+    "mostCommonMiss": "",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "vitamin_k",
@@ -4341,7 +4516,10 @@
       "Takes 6–12 hours to reverse INR — ALWAYS combine with 4F-PCC (or FFP) in life-threatening bleeding!",
       "Give IV slowly (diluted in 50 mL NS/D5W over 20–30 min) to avoid anaphylactoid reaction."
     ],
-    "source": "AHA/ASA ICH / ACC"
+    "source": "AHA/ASA ICH / ACC",
+    "mostCommonIndication": "Warfarin Major Bleeding / Hemorrhagic Stroke",
+    "mostCommonMiss": "",
+    "shouldNotPrescribeWhen": []
   },
   {
     "id": "levothyroxine",
@@ -4427,6 +4605,4519 @@
     "lactationStatus": "SAFE",
     "lactationNote": "Safe.",
     "counselingPearl": "Take on an EMPTY STOMACH 30–60 min before breakfast with water; separate from Iron, Calcium, and PPIs by ≥4 hours.",
-    "source": "ATA / ITS India"
+    "source": "ATA / ITS India",
+    "mostCommonIndication": "Primary Hypothyroidism (Healthy Adult)",
+    "mostCommonMiss": "Take on an EMPTY STOMACH 30–60 min before breakfast with water; separate from Iron, Calcium, and PPIs by ≥4 hours.",
+    "shouldNotPrescribeWhen": []
+  },
+  {
+    "id": "amiodarone",
+    "name": "Amiodarone",
+    "drugClass": "Class III Antiarrhythmic",
+    "category": "ICU Infusion",
+    "indianBrands": [
+      "Cordarone",
+      "Tachyra",
+      "Amiodar"
+    ],
+    "indianStrengths": [
+      "Inj 150 mg/3 mL",
+      "Tab 100 mg",
+      "Tab 200 mg"
+    ],
+    "isInfusion": true,
+    "mostCommonIndication": "Stable V-Tach with pulse, Pulseless VT/VF arrest, AF with RVR in HF",
+    "mostCommonMiss": "Diluting in Normal Saline instead of D5W (precipitates!) or forgetting baseline Thyroid, LFT, and Chest X-ray before chronic oral use.",
+    "shouldNotPrescribeWhen": [
+      "Severe sinus node dysfunction / 2nd- or 3rd-degree AV block without pacemaker",
+      "Cardiogenic shock / severe bradycardia",
+      "Iodine allergy or thyroid storm"
+    ],
+    "indications": [
+      {
+        "indication": "Stable VT / AF with RVR (IV Load)",
+        "adultDose": "150 mg IV in 100 mL D5W over 10 min → 1 mg/min × 6h → 0.5 mg/min × 18h",
+        "route": "IV",
+        "duration": "24h",
+        "maxDaily": "2.2 g/24h"
+      },
+      {
+        "indication": "Pulseless VT / VF Arrest (ACLS)",
+        "adultDose": "300 mg IV/IO rapid push → 150 mg repeat once",
+        "route": "IV",
+        "duration": "ACLS",
+        "maxDaily": "450 mg"
+      },
+      {
+        "indication": "Oral Maintenance",
+        "adultDose": "200 mg PO OD–BD (after loading)",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "400 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": {
+      "whenToGive": "Stable monomorphic VT with pulse, refractory AF with RVR (especially in HFrEF), post-ROSC VT/VF suppression.",
+      "whereToGive": "Central line preferred for concentrations >2 mg/mL (causes severe peripheral phlebitis!). Always dilute in D5W.",
+      "ampouleInfo": "Standard Indian ampoule: 150 mg / 3 mL (50 mg/mL).",
+      "doseUnit": "mg/min",
+      "doseMin": 0.5,
+      "doseMax": 1.0,
+      "defaultDose": 1.0,
+      "dilutions": [
+        {
+          "label": "Standard Maintenance: 900 mg in 500 mL D5W (1.8 mg/mL)",
+          "drugAmountMg": 900.0,
+          "volumeMl": 500.0,
+          "concMcgPerMl": 1800.0
+        },
+        {
+          "label": "Syringe Pump (Central Line): 300 mg in 50 mL D5W (6 mg/mL)",
+          "drugAmountMg": 300.0,
+          "volumeMl": 50.0,
+          "concMcgPerMl": 6000.0
+        }
+      ],
+      "monitoring": [
+        "Dilute ONLY in D5W (precipitates in NS!).",
+        "Watch for hypotension during rapid loading, bradycardia, and QTc prolongation.",
+        "Chronic oral use: monitor TSH, LFTs q6mo, and pulmonary toxicity."
+      ]
+    },
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Avoid in pregnancy (fetal hypothyroidism/bradycardia) unless life-threatening arrhythmia.",
+    "lactationStatus": "AVOID",
+    "lactationNote": "Avoid in breastfeeding.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "",
+    "bedsidePearls": [],
+    "source": "AHA ACLS / ESC"
+  },
+  {
+    "id": "adenosine",
+    "name": "Adenosine",
+    "drugClass": "Class V Antiarrhythmic (AV Nodal Blocker)",
+    "category": "Emergency / Antidote",
+    "indianBrands": [
+      "Adenocor",
+      "Adreno"
+    ],
+    "indianStrengths": [
+      "Inj 6 mg/2 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Regular Narrow-Complex SVT (AVNRT / AVRT)",
+    "mostCommonMiss": "Giving it slowly through a distal hand vein (half-life is <10 seconds — won't reach the heart!). Must give rapid push + 20 mL NS flush via antecubital vein!",
+    "shouldNotPrescribeWhen": [
+      "Irregular wide-complex tachycardia / Pre-excited AF (WPW — can trigger VF!)",
+      "2nd/3rd degree AV block",
+      "Severe active asthma/bronchospasm"
+    ],
+    "indications": [
+      {
+        "indication": "Stable Regular SVT",
+        "adultDose": "6 mg rapid IV push (1–2 sec) + 20 mL NS flush → if no conversion in 2 min, give 12 mg rapid IV push (repeat 12 mg once)",
+        "route": "IV",
+        "duration": "Stat",
+        "maxDaily": "30 mg"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "0.1 mg/kg rapid IV push (max 6 mg) → 0.2 mg/kg (max 12 mg)",
+      "mgPerKgPerDayMin": 0.1,
+      "mgPerKgPerDayMax": 0.2,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 12,
+      "maxDailyDoseMg": 18,
+      "syrups": []
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Drug of choice for SVT in pregnancy (ultra-short half-life).",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Safe.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Warn patient they will feel a scary 5-second chest tightness/flushing ('sense of impending doom') — it passes immediately.",
+    "bedsidePearls": [],
+    "source": "AHA ACLS"
+  },
+  {
+    "id": "vancomycin",
+    "name": "Vancomycin",
+    "drugClass": "Glycopeptide (MRSA Cover)",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Vancocin",
+      "Vancogen",
+      "Forstaf"
+    ],
+    "indianStrengths": [
+      "Inj 500 mg",
+      "Inj 1 g"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "MRSA sepsis, Meningitis (with Ceftriaxone), Catheter-related bloodstream infection",
+    "mostCommonMiss": "Infusing faster than 1 hour ('Red Man Syndrome' flushing/hypotension) or combining with Pip-Tazo without daily creatinine checks.",
+    "shouldNotPrescribeWhen": [
+      "Severe vancomycin anaphylaxis"
+    ],
+    "indications": [
+      {
+        "indication": "MRSA Sepsis / Meningitis / Pneumonia",
+        "adultDose": "15–20 mg/kg IV q8–12h (Load 25–30 mg/kg in ICU sepsis)",
+        "route": "IV",
+        "duration": "7–14 days",
+        "maxDaily": "4 g/day"
+      },
+      {
+        "indication": "Severe C. difficile Colitis (ORAL ONLY)",
+        "adultDose": "125 mg PO q6h × 10 days (IV does NOT reach gut lumen!)",
+        "route": "PO",
+        "duration": "10 days",
+        "maxDaily": "500 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "40–60 mg/kg/day IV divided q6–8h",
+      "mgPerKgPerDayMin": 40,
+      "mgPerKgPerDayMax": 60,
+      "dosesPerDay": 4,
+      "maxSingleDoseMg": 1000,
+      "maxDailyDoseMg": 4000,
+      "syrups": []
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "15–20 mg/kg IV q12h."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "CAUTION",
+        "guidance": "15 mg/kg IV q24h; check trough levels."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "15 mg/kg IV q24–48h; dose by trough."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "Load 15–20 mg/kg, then 500–750 mg post-HD."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Safe when MRSA cover is required.",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Minimal oral absorption by infant.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "Watch",
+    "counselingPearl": "Always infuse IV slowly over ≥1–2 hours (max 10 mg/min) to prevent Red Man Syndrome.",
+    "bedsidePearls": [],
+    "source": "ICMR / IDSA"
+  },
+  {
+    "id": "linezolid",
+    "name": "Linezolid",
+    "drugClass": "Oxazolidinone (Oral/IV MRSA & MDR-TB)",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Lizolid",
+      "Linospan",
+      "Alzolid"
+    ],
+    "indianStrengths": [
+      "Tab 600 mg",
+      "Inj 600 mg/300 mL",
+      "Syp 100 mg/5 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "MRSA pneumonia / Skin infection (oral step-down), MDR-TB (BPaL)",
+    "mostCommonMiss": "Forgetting weekly CBC after 14 days (thrombocytopenia/myelosuppression!) or co-prescribing with SSRIs (Serotonin Syndrome!).",
+    "shouldNotPrescribeWhen": [
+      "Concurrent MAOIs or uncontrolled SSRI/SNRI use (Serotonin Syndrome)",
+      "Uncontrolled hypertension / pheochromocytoma"
+    ],
+    "indications": [
+      {
+        "indication": "MRSA Pneumonia / Complicated Skin Infection",
+        "adultDose": "600 mg PO or IV q12h",
+        "route": "PO/IV",
+        "duration": "10–14 days",
+        "maxDaily": "1200 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "30 mg/kg/day divided q8h (<12 yrs) or 600 mg q12h (≥12 yrs)",
+      "mgPerKgPerDayMin": 30,
+      "mgPerKgPerDayMax": 30,
+      "dosesPerDay": 3,
+      "maxSingleDoseMg": 600,
+      "maxDailyDoseMg": 1200,
+      "syrups": [
+        {
+          "label": "100 mg / 5 mL",
+          "mgPerMl": 20.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required (huge advantage over Vancomycin in AKI!)."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required (huge advantage over Vancomycin in AKI!)."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required (huge advantage over Vancomycin in AKI!)."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required (huge advantage over Vancomycin in AKI!)."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if Vancomycin unsuitable.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "100% oral bioavailability — switch IV 600 mg q12h directly to PO 600 mg BD!",
+    "awareCategory": "Reserve",
+    "counselingPearl": "Check CBC weekly if >2 weeks; avoid excess tyramine foods & SSRIs.",
+    "bedsidePearls": [],
+    "source": "ICMR / NTEP / FDA Label"
+  },
+  {
+    "id": "amikacin",
+    "name": "Amikacin",
+    "drugClass": "Aminoglycoside",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Mikacin",
+      "Amicin"
+    ],
+    "indianStrengths": [
+      "Inj 100 mg",
+      "Inj 250 mg",
+      "Inj 500 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Gram-negative sepsis, Complicated UTI, MDR-TB injectable",
+    "mostCommonMiss": "Using >5–7 days without checking serum creatinine (nephrotoxicity) or hearing (ototoxicity), or using multiple daily doses when once-daily is safer.",
+    "shouldNotPrescribeWhen": [
+      "Myasthenia gravis (neuromuscular blockade)",
+      "Pregnancy (fetal 8th nerve deafness)",
+      "Severe baseline AKI unless no alternative"
+    ],
+    "indications": [
+      {
+        "indication": "Gram-Negative Sepsis / Complicated UTI",
+        "adultDose": "15 mg/kg IV/IM once daily (extended-interval dosing)",
+        "route": "IV/IM",
+        "duration": "3–7 days",
+        "maxDaily": "1.5 g/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "15 mg/kg/day IV/IM once daily",
+      "mgPerKgPerDayMin": 15,
+      "mgPerKgPerDayMax": 15,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 1000,
+      "maxDailyDoseMg": 1500,
+      "syrups": []
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "15 mg/kg q24h."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "CAUTION",
+        "guidance": "15 mg/kg q36h (or 7.5 mg/kg q24h)."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "7.5 mg/kg q24–48h — monitor Cr strictly."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "AVOID",
+        "guidance": "Avoid if possible; 7.5 mg/kg q48–72h post-HD."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Avoid in pregnancy (fetal ototoxicity).",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Poor oral absorption by infant.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "Access",
+    "counselingPearl": "Infuse IV over 30–60 min; monitor daily urine output & serum creatinine.",
+    "bedsidePearls": [],
+    "source": "ICMR / WHO eEML"
+  },
+  {
+    "id": "gentamicin",
+    "name": "Gentamicin",
+    "drugClass": "Aminoglycoside",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Garamycin",
+      "Genticyn"
+    ],
+    "indianStrengths": [
+      "Inj 80 mg/2 mL",
+      "Inj 20 mg/2 mL (Ped)"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Neonatal sepsis (with Ampicillin), Infective Endocarditis synergy, Complicated UTI",
+    "mostCommonMiss": "Forgetting to check renal function before repeat doses or using in Myasthenia Gravis.",
+    "shouldNotPrescribeWhen": [
+      "Myasthenia gravis",
+      "Severe aminoglycoside hypersensitivity"
+    ],
+    "indications": [
+      {
+        "indication": "Gram-Negative Sepsis / UTI",
+        "adultDose": "5 mg/kg IV once daily (Endocarditis synergy: 3 mg/kg/day)",
+        "route": "IV/IM",
+        "duration": "3–7 days",
+        "maxDaily": "500 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "5–7.5 mg/kg/day IV once daily (Neonates: 4–5 mg/kg q24–48h)",
+      "mgPerKgPerDayMin": 5,
+      "mgPerKgPerDayMax": 7.5,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 300,
+      "maxDailyDoseMg": 500,
+      "syrups": []
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "5 mg/kg q24h."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "CAUTION",
+        "guidance": "5 mg/kg q36h."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "5 mg/kg q48h."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "AVOID",
+        "guidance": "2 mg/kg load, then 1–2 mg/kg post-HD."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only for life-threatening maternal sepsis/chorioamnionitis.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "Access",
+    "counselingPearl": "",
+    "bedsidePearls": [],
+    "source": "WHO eEML / ICMR"
+  },
+  {
+    "id": "clindamycin",
+    "name": "Clindamycin",
+    "drugClass": "Lincosamide",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Dalacin-C",
+      "Clincin"
+    ],
+    "indianStrengths": [
+      "Cap 300 mg",
+      "Inj 300 mg/2 mL",
+      "Inj 600 mg/4 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Necrotizing fasciitis (toxin suppression), Aspiration pneumonia, MRSA skin infection (penicillin-allergic)",
+    "mostCommonMiss": "Forgetting its high risk of Clostridioides difficile colitis — stop immediately if watery diarrhea develops!",
+    "shouldNotPrescribeWhen": [
+      "History of antibiotic-associated / C. difficile colitis"
+    ],
+    "indications": [
+      {
+        "indication": "Cellulitis / Dental Abscess / MRSA Skin",
+        "adultDose": "300–450 mg PO q6–8h",
+        "route": "PO",
+        "duration": "5–7 days",
+        "maxDaily": "1800 mg/day"
+      },
+      {
+        "indication": "Necrotizing Fasciitis / Severe Anaerobic Infection",
+        "adultDose": "600–900 mg IV q8h (with Beta-lactam)",
+        "route": "IV",
+        "duration": "7–14 days",
+        "maxDaily": "2700 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "20–40 mg/kg/day PO/IV divided q8h",
+      "mgPerKgPerDayMin": 20,
+      "mgPerKgPerDayMax": 40,
+      "dosesPerDay": 3,
+      "maxSingleDoseMg": 600,
+      "maxDailyDoseMg": 1800,
+      "syrups": []
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "Standard."
+      },
+      {
+        "childPugh": "B",
+        "status": "CAUTION",
+        "guidance": "Monitor LFTs."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Reduce dose by 50% or extend interval."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Safe in pregnancy.",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible; watch infant for loose stools.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "Access",
+    "counselingPearl": "Take capsules with full glass of water; report severe diarrhea immediately.",
+    "bedsidePearls": [],
+    "source": "ICMR / IDSA"
+  },
+  {
+    "id": "levofloxacin",
+    "name": "Levofloxacin",
+    "drugClass": "Respiratory Fluoroquinolone",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Levoflox",
+      "Glevo",
+      "Loxof"
+    ],
+    "indianStrengths": [
+      "Tab 500 mg",
+      "Tab 750 mg",
+      "Inj 500 mg/100 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "CAP (beta-lactam allergic), MDR-TB, Liver-safe ATT bridge in ATT hepatitis",
+    "mostCommonMiss": "Using empirically for CAP before ruling out Tuberculosis (masks TB and creates fluoroquinolone-resistant MDR-TB!).",
+    "shouldNotPrescribeWhen": [
+      "Pregnancy & routine pediatric use",
+      "Myasthenia gravis",
+      "Prolonged QTc / prior tendon rupture"
+    ],
+    "indications": [
+      {
+        "indication": "CAP / Acute Pyelonephritis",
+        "adultDose": "750 mg PO/IV OD × 5 days",
+        "route": "PO/IV",
+        "duration": "5 days",
+        "maxDaily": "750 mg/day"
+      },
+      {
+        "indication": "Liver-Safe ATT Bridge / MDR-TB",
+        "adultDose": "750–1000 mg PO OD",
+        "route": "PO",
+        "duration": "Per NTEP",
+        "maxDaily": "1000 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "750 mg q24h (or 500 mg q24h)."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "CAUTION",
+        "guidance": "750 mg q48h (or 500 mg load then 250 mg q24h)."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "750 mg load then 500 mg q48h."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "750 mg load then 500 mg q48h (not dialyzed)."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Avoid in pregnancy.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "FDA Boxed Warning: Tendon rupture (esp. with steroids), delirium, dysglycemia, aortic aneurysm.",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "Watch",
+    "counselingPearl": "Separate from Iron, Calcium, Sucralfate, and Antacids by ≥2 hours.",
+    "bedsidePearls": [],
+    "source": "ICMR / NTEP"
+  },
+  {
+    "id": "cefpodoxime",
+    "name": "Cefpodoxime Proxetil",
+    "drugClass": "Oral 3rd-Gen Cephalosporin",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Cepodem",
+      "Gudcef",
+      "Monocef-O"
+    ],
+    "indianStrengths": [
+      "Tab 200 mg",
+      "Syp 50 mg/5 mL",
+      "Syp 100 mg/5 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Oral step-down from IV Ceftriaxone (CAP, UTI, Sinusitis, Pediatric AOM)",
+    "mostCommonMiss": "Taking on an empty stomach (absorption is much better WITH food!).",
+    "shouldNotPrescribeWhen": [
+      "Severe cephalosporin anaphylaxis"
+    ],
+    "indications": [
+      {
+        "indication": "CAP Step-Down / Sinusitis / UTI",
+        "adultDose": "200 mg PO BD",
+        "route": "PO",
+        "duration": "5–7 days",
+        "maxDaily": "400 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "10 mg/kg/day PO divided BD",
+      "mgPerKgPerDayMin": 10,
+      "mgPerKgPerDayMax": 10,
+      "dosesPerDay": 2,
+      "maxSingleDoseMg": 200,
+      "maxDailyDoseMg": 400,
+      "syrups": [
+        {
+          "label": "50 mg / 5 mL",
+          "mgPerMl": 10.0
+        },
+        {
+          "label": "100 mg / 5 mL",
+          "mgPerMl": 20.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "200 mg BD."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "200 mg BD."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "200 mg q24h."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "200 mg 3×/week after HD."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Safe in pregnancy.",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "Watch",
+    "counselingPearl": "Take WITH food to maximize oral absorption.",
+    "bedsidePearls": [],
+    "source": "ICMR / IAP"
+  },
+  {
+    "id": "cefotaxime",
+    "name": "Cefotaxime",
+    "drugClass": "3rd-Gen Cephalosporin (Safe in Neonates)",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Taxim",
+      "Omnatax"
+    ],
+    "indianStrengths": [
+      "Inj 250 mg",
+      "Inj 500 mg",
+      "Inj 1 g"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Neonatal Sepsis/Meningitis (preferred over Ceftriaxone!), SBP in Cirrhosis",
+    "mostCommonMiss": "Forgetting it needs q8h dosing (unlike Ceftriaxone's OD dosing).",
+    "shouldNotPrescribeWhen": [
+      "Severe cephalosporin anaphylaxis"
+    ],
+    "indications": [
+      {
+        "indication": "Spontaneous Bacterial Peritonitis (SBP)",
+        "adultDose": "2 g IV q8h × 5 days (+ IV Albumin!)",
+        "route": "IV",
+        "duration": "5 days",
+        "maxDaily": "6 g/day"
+      },
+      {
+        "indication": "Ward Sepsis / Meningitis",
+        "adultDose": "1–2 g IV q6–8h",
+        "route": "IV",
+        "duration": "7–14 days",
+        "maxDaily": "12 g/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "100–150 mg/kg/day IV divided q8h (Meningitis: 200 mg/kg/day q6h; SAFE with IV Calcium in neonates!)",
+      "mgPerKgPerDayMin": 100,
+      "mgPerKgPerDayMax": 150,
+      "dosesPerDay": 3,
+      "maxSingleDoseMg": 2000,
+      "maxDailyDoseMg": 6000,
+      "syrups": []
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Standard q8h."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "Standard q8h."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "Extend to q12h."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "Reduce dose by 50% or q24h (give post-HD)."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Safe in pregnancy.",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "Watch",
+    "counselingPearl": "",
+    "bedsidePearls": [],
+    "source": "AASLD SBP / IAP"
+  },
+  {
+    "id": "cotrimoxazole",
+    "name": "Co-trimoxazole (TMP-SMX)",
+    "drugClass": "Sulfonamide + Trimethoprim",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Septran DS",
+      "Bactrim DS"
+    ],
+    "indianStrengths": [
+      "Tab DS (160/800 mg)",
+      "Syp (40/200 mg per 5 mL)"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "PCP pneumonia prophylaxis/treatment (HIV), MRSA boils, Stenotrophomonas",
+    "mostCommonMiss": "Forgetting it causes hyperkalemia (trimethoprim blocks ENaC like Amiloride!) and pseudo-elevation of serum creatinine!",
+    "shouldNotPrescribeWhen": [
+      "G6PD deficiency (hemolysis)",
+      "1st trimester & term pregnancy",
+      "Severe Sulfa allergy / SJS history",
+      "Infants <2 months"
+    ],
+    "indications": [
+      {
+        "indication": "MRSA Skin / Uncomplicated UTI",
+        "adultDose": "1 DS tab (160/800 mg) PO BD",
+        "route": "PO",
+        "duration": "5–7 days",
+        "maxDaily": "2 DS tabs/day"
+      },
+      {
+        "indication": "PCP Prophylaxis (CD4 <200)",
+        "adultDose": "1 DS tab PO OD",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "1 DS/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "8–10 mg/kg/day (TMP component) divided BD",
+      "mgPerKgPerDayMin": 8,
+      "mgPerKgPerDayMax": 10,
+      "dosesPerDay": 2,
+      "maxSingleDoseMg": 160,
+      "maxDailyDoseMg": 320,
+      "syrups": [
+        {
+          "label": "40 mg TMP / 5 mL",
+          "mgPerMl": 8.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Standard dosing."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "Monitor K⁺."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "Reduce dose by 50%; high hyperkalemia risk!"
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "AVOID",
+        "guidance": "Avoid unless PCP; monitor K⁺ strictly."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Avoid in 1st trimester (folate antagonist) & term (kernicterus).",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "Access",
+    "counselingPearl": "Drink plenty of water; stop immediately if any rash/mouth ulcers appear (SJS warning).",
+    "bedsidePearls": [],
+    "source": "NACO / WHO eEML"
+  },
+  {
+    "id": "rifaximin",
+    "name": "Rifaximin",
+    "drugClass": "Non-Absorbable Gut Antibiotic",
+    "category": "GI",
+    "indianBrands": [
+      "Rifagut",
+      "Rcifax",
+      "Sibofix"
+    ],
+    "indianStrengths": [
+      "Tab 400 mg",
+      "Tab 550 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Hepatic Encephalopathy prophylaxis (with Lactulose), Traveler's diarrhea",
+    "mostCommonMiss": "Using it alone for Hepatic Encephalopathy without Lactulose (always combine with Lactulose titrated to 2–3 soft stools/day!).",
+    "shouldNotPrescribeWhen": [
+      "Invasive bloody diarrhea with fever (Campylobacter/Shigella)"
+    ],
+    "indications": [
+      {
+        "indication": "Hepatic Encephalopathy (Secondary Prophylaxis)",
+        "adultDose": "550 mg PO BD",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "1100 mg/day"
+      },
+      {
+        "indication": "Non-Invasive Traveler's Diarrhea / IBS-D",
+        "adultDose": "400–550 mg PO TDS",
+        "route": "PO",
+        "duration": "3–14 days",
+        "maxDaily": "1650 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Minimal systemic absorption (<0.4%) — safe in CKD."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "Minimal systemic absorption (<0.4%) — safe in CKD."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "Minimal systemic absorption (<0.4%) — safe in CKD."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "Minimal systemic absorption (<0.4%) — safe in CKD."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "Safe across Child-Pugh A, B, and C (gut-restricted)."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "Safe across Child-Pugh A, B, and C (gut-restricted)."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Limited data; minimal systemic absorption.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "",
+    "bedsidePearls": [],
+    "source": "AASLD / FDA Label"
+  },
+  {
+    "id": "acyclovir",
+    "name": "Acyclovir",
+    "drugClass": "Antiviral (HSV / VZV)",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Acivir",
+      "Zovirax",
+      "Ocuvir"
+    ],
+    "indianStrengths": [
+      "Tab 400 mg",
+      "Tab 800 mg",
+      "Inj 250 mg",
+      "Inj 500 mg",
+      "Syp 400 mg/5 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Herpes Zoster (Shingles), Varicella, HSV Encephalitis (IV)",
+    "mostCommonMiss": "Giving IV Acyclovir without aggressive IV hydration (causes crystal nephropathy / AKI!).",
+    "shouldNotPrescribeWhen": [
+      "Severe Acyclovir allergy"
+    ],
+    "indications": [
+      {
+        "indication": "Herpes Zoster / Adult Chickenpox (start <72h)",
+        "adultDose": "800 mg PO 5×/day × 7 days",
+        "route": "PO",
+        "duration": "7 days",
+        "maxDaily": "4000 mg/day"
+      },
+      {
+        "indication": "HSV Encephalitis (Emergency IV)",
+        "adultDose": "10 mg/kg IV q8h over 1 hr + vigorous hydration",
+        "route": "IV",
+        "duration": "14–21 days",
+        "maxDaily": "30 mg/kg/day"
+      },
+      {
+        "indication": "Genital Herpes (1st episode)",
+        "adultDose": "400 mg PO TDS × 7–10 days",
+        "route": "PO",
+        "duration": "7–10 days",
+        "maxDaily": "1200 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "Varicella: 80 mg/kg/day PO divided QID × 5d (max 3200 mg/day)",
+      "mgPerKgPerDayMin": 80,
+      "mgPerKgPerDayMax": 80,
+      "dosesPerDay": 4,
+      "maxSingleDoseMg": 800,
+      "maxDailyDoseMg": 3200,
+      "syrups": [
+        {
+          "label": "400 mg / 5 mL",
+          "mgPerMl": 80.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Standard dosing."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "CAUTION",
+        "guidance": "IV: 10 mg/kg q12h. PO Zoster: 800 mg q8h."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "IV: 10 mg/kg q24h. PO Zoster: 800 mg q8h."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "IV: 5 mg/kg q24h (post-HD). PO Zoster: 800 mg q12h."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Safe in pregnancy (recommended for maternal varicella/HSV).",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Hydrate well (2–3 L/day) to protect kidneys; start within 72 hours of rash onset.",
+    "bedsidePearls": [],
+    "source": "CDC / FDA Label"
+  },
+  {
+    "id": "oseltamivir",
+    "name": "Oseltamivir",
+    "drugClass": "Neuraminidase Inhibitor (Influenza / H1N1)",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Fluvir",
+      "Antiflu",
+      "Tamiflu"
+    ],
+    "indianStrengths": [
+      "Cap 75 mg",
+      "Syp 12 mg/mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Influenza A/B (H1N1) in high-risk, pregnant, elderly, or hospitalized patients",
+    "mostCommonMiss": "Waiting for RT-PCR confirmation before starting in sick/pregnant patients (works best within 48h of symptom onset).",
+    "shouldNotPrescribeWhen": [
+      "Severe hypersensitivity"
+    ],
+    "indications": [
+      {
+        "indication": "Influenza Treatment (Adult)",
+        "adultDose": "75 mg PO BD × 5 days",
+        "route": "PO",
+        "duration": "5 days",
+        "maxDaily": "150 mg/day"
+      },
+      {
+        "indication": "Post-Exposure Prophylaxis",
+        "adultDose": "75 mg PO OD × 7–10 days",
+        "route": "PO",
+        "duration": "7–10 days",
+        "maxDaily": "75 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "≤15 kg: 30 mg BD | 16–23 kg: 45 mg BD | 24–40 kg: 60 mg BD | >40 kg: 75 mg BD × 5d",
+      "mgPerKgPerDayMin": 6,
+      "mgPerKgPerDayMax": 6,
+      "dosesPerDay": 2,
+      "maxSingleDoseMg": 75,
+      "maxDailyDoseMg": 150,
+      "syrups": [
+        {
+          "label": "12 mg / mL",
+          "mgPerMl": 12.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "75 mg BD."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "CAUTION",
+        "guidance": "30 mg BD."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "30 mg OD."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "30 mg after each HD session."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Strongly recommended in pregnant women with Influenza/H1N1!",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take WITH food to prevent nausea/vomiting.",
+    "bedsidePearls": [],
+    "source": "MoHFW India / CDC"
+  },
+  {
+    "id": "fluconazole",
+    "name": "Fluconazole",
+    "drugClass": "Triazole Antifungal",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Forcan",
+      "Zocon",
+      "Fluka"
+    ],
+    "indianStrengths": [
+      "Tab 150 mg",
+      "Tab 200 mg",
+      "Inj 200 mg/100 mL",
+      "Syp 50 mg/5 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Vulvovaginal candidiasis, Oral/Esophageal thrush, Candida UTI",
+    "mostCommonMiss": "Forgetting strong CYP2C9/3A4 inhibition (spikes Warfarin INR, Phenytoin, & Statins) and QTc prolongation!",
+    "shouldNotPrescribeWhen": [
+      "Pregnancy (especially chronic high doses ≥400 mg/day — teratogenic)",
+      "QTc >500 ms"
+    ],
+    "indications": [
+      {
+        "indication": "Vulvovaginal Candidiasis",
+        "adultDose": "150 mg PO single dose",
+        "route": "PO",
+        "duration": "Single dose",
+        "maxDaily": "150 mg"
+      },
+      {
+        "indication": "Oral / Esophageal Candidiasis",
+        "adultDose": "200 mg Day 1, then 100–200 mg PO OD × 7–14d",
+        "route": "PO",
+        "duration": "7–14 days",
+        "maxDaily": "400 mg/day"
+      },
+      {
+        "indication": "Candidemia / Invasive (Non-neutropenic)",
+        "adultDose": "800 mg IV load, then 400 mg IV/PO OD",
+        "route": "IV/PO",
+        "duration": "14d post-clear",
+        "maxDaily": "800 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "3–6 mg/kg/day PO/IV OD (Invasive: 12 mg/kg/day)",
+      "mgPerKgPerDayMin": 3,
+      "mgPerKgPerDayMax": 6,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 400,
+      "maxDailyDoseMg": 400,
+      "syrups": [
+        {
+          "label": "50 mg / 5 mL",
+          "mgPerMl": 10.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "100% dose."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "CAUTION",
+        "guidance": "50% daily dose after full loading dose."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "50% daily dose."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "Full dose 3×/week after HD."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Use topical Clotrimazole pessary in pregnancy instead!",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible.",
+    "geriatricNote": "",
+    "safeSwaps": [
+      {
+        "context": "Pregnancy Vaginal Candidiasis",
+        "insteadGive": "Topical Clotrimazole",
+        "targetDrugId": "",
+        "reason": "Zero systemic teratogenic risk."
+      }
+    ],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "",
+    "bedsidePearls": [],
+    "source": "IDSA / CDC"
+  },
+  {
+    "id": "albendazole",
+    "name": "Albendazole",
+    "drugClass": "Benzimidazole Anthelmintic",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Zentel",
+      "Bandy",
+      "Noworm"
+    ],
+    "indianStrengths": [
+      "Tab 400 mg",
+      "Syp 200 mg/5 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Routine Deworming (Roundworm/Hookworm/Pinworm), Neurocysticercosis",
+    "mostCommonMiss": "Not taking with a fatty meal when treating tissue parasites (NCC/Hydatid), or forgetting to give Steroids BEFORE Albendazole in Neurocysticercosis!",
+    "shouldNotPrescribeWhen": [
+      "1st trimester pregnancy",
+      "Ocular cysticercosis (causes retinal destruction!)"
+    ],
+    "indications": [
+      {
+        "indication": "Intestinal Helminths / Deworming",
+        "adultDose": "400 mg PO single dose (Pinworm: repeat in 2 wks)",
+        "route": "PO",
+        "duration": "Single dose",
+        "maxDaily": "400 mg"
+      },
+      {
+        "indication": "Neurocysticercosis (with Steroids!)",
+        "adultDose": "15 mg/kg/day PO divided BD × 8–14 days",
+        "route": "PO",
+        "duration": "8–14 days",
+        "maxDaily": "800 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "1–2 years: 200 mg single dose | ≥2 years: 400 mg single dose",
+      "mgPerKgPerDayMin": 15,
+      "mgPerKgPerDayMax": 15,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 400,
+      "maxDailyDoseMg": 400,
+      "syrups": [
+        {
+          "label": "200 mg / 5 mL",
+          "mgPerMl": 40.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Avoid in 1st trimester (WHO allows single 400 mg in 2nd/3rd trimester if endemic hookworm anemia).",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Chew tablet at night; take WITH fatty meal for NCC/Hydatid.",
+    "bedsidePearls": [],
+    "source": "WHO / IAP India"
+  },
+  {
+    "id": "ivermectin",
+    "name": "Ivermectin",
+    "drugClass": "Antiparasitic (Scabies / Strongyloides)",
+    "category": "Antibiotic",
+    "indianBrands": [
+      "Ivecop",
+      "Ivermectol"
+    ],
+    "indianStrengths": [
+      "Tab 6 mg",
+      "Tab 12 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Scabies (with Permethrin 5%), Strongyloidiasis (before chronic steroids!)",
+    "mostCommonMiss": "Forgetting to treat ALL close household contacts simultaneously and forgetting the 2nd dose on Day 7–14 for scabies!",
+    "shouldNotPrescribeWhen": [
+      "Children <15 kg (<5 years)",
+      "Pregnancy & breastfeeding"
+    ],
+    "indications": [
+      {
+        "indication": "Scabies / Strongyloidiasis",
+        "adultDose": "200 mcg/kg (typically 12 mg for 60 kg adult) PO single dose; repeat Day 7–14 for Scabies",
+        "route": "PO",
+        "duration": "Day 1 & 14",
+        "maxDaily": "12–18 mg"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Use topical Permethrin 5% cream in pregnancy & children <15 kg!",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take on an empty stomach with water; wash bedding & treat family members together.",
+    "bedsidePearls": [],
+    "source": "WHO / IADVL"
+  },
+  {
+    "id": "chloroquine",
+    "name": "Chloroquine Phosphate",
+    "drugClass": "4-Aminoquinoline Antimalarial",
+    "category": "Antimalarial",
+    "indianBrands": [
+      "Lariago",
+      "Resochin"
+    ],
+    "indianStrengths": [
+      "Tab 250 mg (=150 mg base)",
+      "Tab 500 mg (=300 mg base)",
+      "Syp 50 mg base/5 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Uncomplicated Plasmodium vivax Malaria (India 1st-line)",
+    "mostCommonMiss": "Confusing SALT weight (250 mg) with BASE weight (150 mg) — ALWAYS calculate doses in BASE!",
+    "shouldNotPrescribeWhen": [
+      "P. falciparum malaria (widespread resistance in India)",
+      "Retinopathy / Psoriasis flare"
+    ],
+    "indications": [
+      {
+        "indication": "P. vivax Malaria (Total 25 mg base/kg)",
+        "adultDose": "Day 1: 600 mg base (4 tabs) · Day 2: 600 mg base (4 tabs) · Day 3: 300 mg base (2 tabs)",
+        "route": "PO",
+        "duration": "3 days",
+        "maxDaily": "1500 mg base total"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "Day 1: 10 mg base/kg · Day 2: 10 mg base/kg · Day 3: 5 mg base/kg",
+      "mgPerKgPerDayMin": 10,
+      "mgPerKgPerDayMax": 10,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 600,
+      "maxDailyDoseMg": 600,
+      "syrups": [
+        {
+          "label": "50 mg base / 5 mL",
+          "mgPerMl": 10.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "DRUG OF CHOICE for P. vivax in ALL trimesters of pregnancy.",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take after food to prevent vomiting; follow with 14-day Primaquine in non-pregnant G6PD-normal patients.",
+    "bedsidePearls": [],
+    "source": "NVBDCP India"
+  },
+  {
+    "id": "primaquine",
+    "name": "Primaquine",
+    "drugClass": "8-Aminoquinoline (Anti-Relapse / Gametocidal)",
+    "category": "Antimalarial",
+    "indianBrands": [
+      "Malirid",
+      "Primacip"
+    ],
+    "indianStrengths": [
+      "Tab 7.5 mg",
+      "Tab 15 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Radical cure of P. vivax (prevents liver hypnozoite relapse) & P. falciparum gametocidal",
+    "mostCommonMiss": "Giving it in Pregnancy or G6PD deficiency (causes massive acute intravascular hemolysis!).",
+    "shouldNotPrescribeWhen": [
+      "PREGNANCY (strictly contraindicated!)",
+      "Infants <6 months",
+      "Severe G6PD deficiency"
+    ],
+    "indications": [
+      {
+        "indication": "P. vivax Radical Cure",
+        "adultDose": "0.25 mg/kg (15 mg adult) PO OD × 14 days",
+        "route": "PO",
+        "duration": "14 days",
+        "maxDaily": "15 mg/day"
+      },
+      {
+        "indication": "P. falciparum Gametocidal",
+        "adultDose": "0.75 mg/kg (45 mg adult) PO single dose on Day 2",
+        "route": "PO",
+        "duration": "Single dose",
+        "maxDaily": "45 mg"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "CONTRAINDICATED in pregnancy — defer until after delivery/breastfeeding.",
+    "lactationStatus": "AVOID",
+    "lactationNote": "Avoid unless infant confirmed G6PD-normal.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take AFTER food; STOP immediately and return to ER if urine turns dark cola-colored or eyes turn yellow.",
+    "bedsidePearls": [],
+    "source": "NVBDCP India"
+  },
+  {
+    "id": "diclofenac",
+    "name": "Diclofenac",
+    "drugClass": "NSAID (Potent Analgesic)",
+    "category": "Analgesic",
+    "indianBrands": [
+      "Voveran",
+      "Dynapar",
+      "Reactin"
+    ],
+    "indianStrengths": [
+      "Tab 50 mg",
+      "Tab 100 mg SR",
+      "Inj 75 mg/1 mL AQ",
+      "Gel 1%"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Renal colic, Acute gout, Severe musculoskeletal / postoperative pain",
+    "mostCommonMiss": "Giving IM gluteal injection carelessly (sciatic nerve injury / Nicolau necrosis) or giving in CKD/CAD/Dengue!",
+    "shouldNotPrescribeWhen": [
+      "CKD / AKI / Cirrhosis",
+      "Coronary Artery Disease / Heart Failure",
+      "Dengue / Active GI bleed",
+      "Pregnancy ≥20 weeks"
+    ],
+    "indications": [
+      {
+        "indication": "Renal Colic / Acute Severe Pain",
+        "adultDose": "50 mg PO BD–TDS OR 75 mg IM/IV infusion over 30 min q12h",
+        "route": "PO/IM/IV",
+        "duration": "1–3 days",
+        "maxDaily": "150 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Short course."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "AVOID",
+        "guidance": "Avoid NSAID."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "AVOID",
+        "guidance": "CONTRAINDICATED."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "AVOID",
+        "guidance": "CONTRAINDICATED."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Avoid ≥20 weeks / 3rd trimester.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [
+      {
+        "context": "CKD / CAD / Dengue / Pregnancy",
+        "insteadGive": "Paracetamol",
+        "targetDrugId": "paracetamol",
+        "reason": "Safe without renal or cardiac risk."
+      }
+    ],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take after food; shortest possible duration.",
+    "bedsidePearls": [],
+    "source": "FDA Label"
+  },
+  {
+    "id": "tramadol",
+    "name": "Tramadol",
+    "drugClass": "Weak Opioid + SNRI",
+    "category": "Analgesic",
+    "indianBrands": [
+      "Ultracet (with PCM)",
+      "Contramal",
+      "Tramazac"
+    ],
+    "indianStrengths": [
+      "Tab 50 mg",
+      "Inj 50 mg/mL (100 mg/2 mL)"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Moderate-to-severe acute pain when NSAIDs are contraindicated (e.g., CKD/GI bleed)",
+    "mostCommonMiss": "Forgetting it lowers seizure threshold and causes Serotonin Syndrome with SSRIs, or giving in children <12 years!",
+    "shouldNotPrescribeWhen": [
+      "Children <12 years (respiratory depression)",
+      "Uncontrolled epilepsy",
+      "Concurrent MAOIs / high-dose SSRIs"
+    ],
+    "indications": [
+      {
+        "indication": "Moderate-Severe Acute Pain",
+        "adultDose": "50–100 mg PO/IV slow q6–8h PRN",
+        "route": "PO/IV",
+        "duration": "Short",
+        "maxDaily": "400 mg/day (300 mg elderly)"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Standard."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "Standard."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "50 mg q12h (max 200 mg/day)."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "50 mg q12h (max 200 mg/day)."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "Standard."
+      },
+      {
+        "childPugh": "B",
+        "status": "CAUTION",
+        "guidance": "50 mg q12h."
+      },
+      {
+        "childPugh": "C",
+        "status": "AVOID",
+        "guidance": "Avoid in severe cirrhosis (encephalopathy)."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "Beers Criteria: Causes delirium, falls, and SIADH hyponatremia in elderly.",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Give IV slowly over 2–3 min with antiemetic (causes nausea/dizziness).",
+    "bedsidePearls": [],
+    "source": "FDA Label / Beers"
+  },
+  {
+    "id": "cetirizine",
+    "name": "Cetirizine / Levocetirizine",
+    "drugClass": "2nd-Gen Antihistamine",
+    "category": "Allergy / OPD",
+    "indianBrands": [
+      "Cetzine",
+      "Okacet",
+      "Xyzal (Levo)",
+      "Montair-LC"
+    ],
+    "indianStrengths": [
+      "Tab 10 mg (Cet)",
+      "Tab 5 mg (Levo)",
+      "Syp 5 mg/5 mL (Cet)",
+      "Syp 2.5 mg/5 mL (Levo)"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Allergic rhinitis, Urticaria, Pruritus",
+    "mostCommonMiss": "Using it as 1st-line in Anaphylaxis instead of IM Adrenaline (antihistamines do NOT treat shock or airway edema!).",
+    "shouldNotPrescribeWhen": [
+      "End-stage renal disease (for Levocetirizine — reduce Cetirizine to 5 mg OD)"
+    ],
+    "indications": [
+      {
+        "indication": "Allergic Rhinitis / Urticaria",
+        "adultDose": "Cetirizine 10 mg PO HS  OR  Levocetirizine 5 mg PO HS",
+        "route": "PO",
+        "duration": "PRN",
+        "maxDaily": "10 mg / 5 mg"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "Cetirizine: 2–5 yrs: 2.5–5 mg OD | ≥6 yrs: 5–10 mg OD",
+      "mgPerKgPerDayMin": 0.25,
+      "mgPerKgPerDayMax": 0.25,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 10,
+      "maxDailyDoseMg": 10,
+      "syrups": [
+        {
+          "label": "Cetirizine 5 mg / 5 mL",
+          "mgPerMl": 1.0
+        },
+        {
+          "label": "Levocet 2.5 mg / 5 mL",
+          "mgPerMl": 0.5
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "10 mg OD."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "CAUTION",
+        "guidance": "5 mg OD."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "5 mg OD."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "5 mg alternate days."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Preferred antihistamine in pregnancy.",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take at bedtime (mild drowsiness in ~10% of patients).",
+    "bedsidePearls": [],
+    "source": "FDA Label / IAP"
+  },
+  {
+    "id": "montelukast",
+    "name": "Montelukast",
+    "drugClass": "Leukotriene Receptor Antagonist",
+    "category": "Respiratory",
+    "indianBrands": [
+      "Montair",
+      "Montek",
+      "Romilast"
+    ],
+    "indianStrengths": [
+      "Tab 10 mg",
+      "Chewable 4 mg / 5 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Allergic rhinitis, Exercise-induced / mild persistent asthma add-on",
+    "mostCommonMiss": "Using it for acute asthma attack relief (it has ZERO bronchodilator rescue effect!) or missing neuropsychiatric mood/nightmare side effects.",
+    "shouldNotPrescribeWhen": [
+      "Acute asthma exacerbation (use SABA + steroids!)"
+    ],
+    "indications": [
+      {
+        "indication": "Allergic Rhinitis / Chronic Asthma Add-on",
+        "adultDose": "10 mg PO HS",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "10 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "1–5 yrs: 4 mg HS | 6–14 yrs: 5 mg HS | ≥15 yrs: 10 mg HS",
+      "mgPerKgPerDayMin": 0.2,
+      "mgPerKgPerDayMax": 0.2,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 10,
+      "maxDailyDoseMg": 10,
+      "syrups": []
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Compatible in pregnancy.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take in the evening; stop if unusual agitation, nightmares, or mood changes occur.",
+    "bedsidePearls": [],
+    "source": "GINA / FDA Boxed Warning"
+  },
+  {
+    "id": "domperidone",
+    "name": "Domperidone",
+    "drugClass": "Peripheral D2 Antagonist Prokinetic",
+    "category": "GI",
+    "indianBrands": [
+      "Domstal",
+      "Vomistop",
+      "Pan-D (with PPI)"
+    ],
+    "indianStrengths": [
+      "Tab 10 mg",
+      "Syp 1 mg/mL (5 mg/5 mL)",
+      "Drops 10 mg/mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Nausea, Dyspepsia, Gastroparesis",
+    "mostCommonMiss": "Over-prescribing >30 mg/day or giving to elderly cardiac patients (QTc prolongation & sudden cardiac death risk!).",
+    "shouldNotPrescribeWhen": [
+      "Prolonged QTc / Cardiac arrhythmia / CHF",
+      "GI obstruction or bleeding",
+      "Moderate-severe hepatic impairment"
+    ],
+    "indications": [
+      {
+        "indication": "Nausea / Functional Dyspepsia",
+        "adultDose": "10 mg PO TDS 15–30 min before meals (max 30 mg/day, shortest duration)",
+        "route": "PO",
+        "duration": "Max 7 days",
+        "maxDaily": "30 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "0.25 mg/kg/dose PO TDS (avoid routine use in infants)",
+      "mgPerKgPerDayMin": 0.75,
+      "mgPerKgPerDayMax": 0.75,
+      "dosesPerDay": 3,
+      "maxSingleDoseMg": 10,
+      "maxDailyDoseMg": 30,
+      "syrups": [
+        {
+          "label": "5 mg / 5 mL",
+          "mgPerMl": 1.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take 15–30 minutes BEFORE meals.",
+    "bedsidePearls": [],
+    "source": "EMA / CDSCO"
+  },
+  {
+    "id": "lactulose",
+    "name": "Lactulose",
+    "drugClass": "Osmotic Laxative / Ammonia Reducer",
+    "category": "GI",
+    "indianBrands": [
+      "Duphalac",
+      "Looz",
+      "Cremaffin-Plus"
+    ],
+    "indianStrengths": [
+      "Syrup 10 g / 15 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Hepatic Encephalopathy (1st-line!), Chronic Constipation",
+    "mostCommonMiss": "Under-dosing in Hepatic Encephalopathy (must titrate to 2–3 soft stools/day — NOT fixed 10 mL OD!) or causing dehydration/hypernatremia from over-diarrhea.",
+    "shouldNotPrescribeWhen": [
+      "Galactosemia",
+      "Bowel obstruction"
+    ],
+    "indications": [
+      {
+        "indication": "Hepatic Encephalopathy",
+        "adultDose": "30 mL PO q2h until bowel movement, then 15–30 mL PO BD–QID titrated to 2–3 soft stools/day",
+        "route": "PO/Enema",
+        "duration": "Chronic",
+        "maxDaily": "Titrate to stools"
+      },
+      {
+        "indication": "Constipation",
+        "adultDose": "15–30 mL PO HS",
+        "route": "PO",
+        "duration": "PRN",
+        "maxDaily": "60 mL/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Safe in CKD."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "Safe in CKD."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "Safe in CKD."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "Safe in CKD."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "1st-line life-saving therapy in Child-Pugh C encephalopathy!"
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "1st-line life-saving therapy in Child-Pugh C encephalopathy!"
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Safe in pregnancy.",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Safe.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "",
+    "bedsidePearls": [],
+    "source": "AASLD"
+  },
+  {
+    "id": "ors_zinc",
+    "name": "ORS (WHO Low-Osmolarity) + Zinc",
+    "drugClass": "Rehydration & Gut Mucosal Repair",
+    "category": "GI",
+    "indianBrands": [
+      "Electral",
+      "Walyte",
+      "Zinconia",
+      "Zincovit"
+    ],
+    "indianStrengths": [
+      "ORS Sachet 21.8 g (for 1 L)",
+      "Zinc Syp 20 mg/5 mL",
+      "Zinc Tab 20 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Acute Gastroenteritis / Diarrhea (Adults & Children — WHO Plan A & B)",
+    "mostCommonMiss": "Mixing a 1-liter Electral packet in just 1 glass of water (causes dangerous hypernatremia!) or forgetting 14 days of Zinc in children!",
+    "shouldNotPrescribeWhen": [
+      "Severe dehydration with shock / unable to drink (start IV RL — Plan C!)"
+    ],
+    "indications": [
+      {
+        "indication": "Adult / Child Dehydration (Plan A/B)",
+        "adultDose": "Plan A: 50–100 mL (<2y) or 100–200 mL (2–10y) after each loose stool. Plan B (Some dehydration): 75 mL/kg over 4 hours.",
+        "route": "PO",
+        "duration": "Until resolved",
+        "maxDaily": "Ad lib"
+      },
+      {
+        "indication": "Pediatric Zinc (WHO/IAP)",
+        "adultDose": "<6 mo: 10 mg PO OD × 14d  |  ≥6 mo: 20 mg PO OD × 14d",
+        "route": "PO",
+        "duration": "14 days",
+        "maxDaily": "20 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Safe.",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Continue breastfeeding throughout diarrhea!",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Dissolve 1 large sachet (21.8 g) in FULL 1 LITER of clean drinking water; discard unused solution after 24 hours.",
+    "bedsidePearls": [],
+    "source": "WHO / IAP Diarrhea Guidelines"
+  },
+  {
+    "id": "enalapril",
+    "name": "Enalapril",
+    "drugClass": "ACE Inhibitor",
+    "category": "Cardiovascular",
+    "indianBrands": [
+      "Envas",
+      "Enam"
+    ],
+    "indianStrengths": [
+      "Tab 2.5 mg",
+      "Tab 5 mg",
+      "Tab 10 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "HFrEF (Heart Failure), Hypertension, Diabetic Nephropathy",
+    "mostCommonMiss": "Forgetting to check Creatinine & K⁺ at 1–2 weeks, or forgetting to switch to ARB (Telmisartan) if dry cough develops.",
+    "shouldNotPrescribeWhen": [
+      "Pregnancy (BOXED WARNING)",
+      "History of ACEi angioedema",
+      "Bilateral renal artery stenosis",
+      "Serum K⁺ >5.5 mEq/L"
+    ],
+    "indications": [
+      {
+        "indication": "Hypertension / HFrEF",
+        "adultDose": "Start 2.5–5 mg PO OD/BD; titrate to 10–20 mg BD",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "40 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Standard."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "Start 2.5 mg OD; check Cr/K⁺."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "Start 2.5 mg OD; monitor K⁺ strictly."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "2.5 mg on dialysis days."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "CONTRAINDICATED in pregnancy!",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible with breastfeeding.",
+    "geriatricNote": "",
+    "safeSwaps": [
+      {
+        "context": "Dry ACEi Cough",
+        "insteadGive": "Telmisartan",
+        "targetDrugId": "telmisartan",
+        "reason": "Zero bradykinin cough."
+      },
+      {
+        "context": "Pregnancy",
+        "insteadGive": "Labetalol",
+        "targetDrugId": "labetalol",
+        "reason": "Safe in all trimesters."
+      }
+    ],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "",
+    "bedsidePearls": [],
+    "source": "AHA HF / KDIGO"
+  },
+  {
+    "id": "metoprolol",
+    "name": "Metoprolol (Succinate / Tartrate)",
+    "drugClass": "Beta-1 Selective Blocker",
+    "category": "Cardiovascular",
+    "indianBrands": [
+      "Betaloc",
+      "Metolar XR",
+      "Seloken XL"
+    ],
+    "indianStrengths": [
+      "Tab 25 mg XL",
+      "Tab 50 mg XL",
+      "Tab 100 mg XL",
+      "Inj 5 mg/5 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "AF rate control, HFrEF (Succinate XL), Post-MI, Hypertension",
+    "mostCommonMiss": "Giving IV Metoprolol in acute decompensated wet pulmonary edema or cardiogenic shock (precipitates arrest!).",
+    "shouldNotPrescribeWhen": [
+      "Decompensated wet pulmonary edema / Cardiogenic shock",
+      "HR <55 bpm or 2nd/3rd degree AV block",
+      "Severe uncontrolled asthma"
+    ],
+    "indications": [
+      {
+        "indication": "AF with RVR (Stable, Non-HF) — IV",
+        "adultDose": "2.5–5 mg IV over 2 min; repeat q5min up to 15 mg total",
+        "route": "IV",
+        "duration": "Acute",
+        "maxDaily": "15 mg IV"
+      },
+      {
+        "indication": "HFrEF / CAD / Hypertension (PO)",
+        "adultDose": "Succinate XL 25–100 mg PO OD (start 12.5–25 mg in HF)",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "200 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Safe when indicated (monitor fetal growth).",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "NEVER stop abruptly (causes rebound tachycardia/angina); use Succinate XL for HFrEF.",
+    "bedsidePearls": [],
+    "source": "AHA/ACC"
+  },
+  {
+    "id": "spironolactone",
+    "name": "Spironolactone",
+    "drugClass": "Aldosterone Antagonist (K⁺-Sparing)",
+    "category": "Cardiovascular",
+    "indianBrands": [
+      "Aldactone",
+      "Lasilactone (with Furosemide)"
+    ],
+    "indianStrengths": [
+      "Tab 25 mg",
+      "Tab 50 mg",
+      "Tab 100 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Cirrhotic Ascites (1st-line!), HFrEF, Resistant Hypertension",
+    "mostCommonMiss": "Forgetting to check Serum K⁺ and Creatinine at 1 week & 1 month — lethal hyperkalemia when combined with ACEi/ARB in CKD!",
+    "shouldNotPrescribeWhen": [
+      "Serum K⁺ >5.0–5.2 mEq/L",
+      "eGFR <30 mL/min / Acute anuria",
+      "Pregnancy"
+    ],
+    "indications": [
+      {
+        "indication": "Cirrhotic Ascites",
+        "adultDose": "Start 100 mg PO OD (with Furosemide 40 mg — keep 100:40 ratio), max 400 mg/day",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "400 mg/day"
+      },
+      {
+        "indication": "HFrEF / Resistant HTN",
+        "adultDose": "25 mg PO OD (max 50 mg OD)",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "50 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Monitor K⁺."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "CAUTION",
+        "guidance": "Start 12.5–25 mg OD; strict K⁺ check."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "AVOID",
+        "guidance": "AVOID — severe hyperkalemia risk!"
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "AVOID",
+        "guidance": "CONTRAINDICATED."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Avoid (anti-androgenic effect on male fetus).",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Avoid potassium-rich salt substitutes (Lo-Salt); watch for painful gynecomastia (switch to Eplerenone).",
+    "bedsidePearls": [],
+    "source": "AASLD / AHA HF"
+  },
+  {
+    "id": "torsemide",
+    "name": "Torsemide",
+    "drugClass": "Loop Diuretic (Predictable Oral Bioavailability)",
+    "category": "Cardiovascular",
+    "indianBrands": [
+      "Dytor",
+      "Tide"
+    ],
+    "indianStrengths": [
+      "Tab 10 mg",
+      "Tab 20 mg",
+      "Inj 10 mg/mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Chronic CHF edema, CKD fluid overload (better absorbed than Furosemide in gut edema)",
+    "mostCommonMiss": "Thinking 20 mg Torsemide equals 20 mg Furosemide — 20 mg Torsemide = 40 mg Oral Furosemide!",
+    "shouldNotPrescribeWhen": [
+      "Anuria unresponsive to loop diuretics",
+      "Severe hypokalemia/hyponatremia"
+    ],
+    "indications": [
+      {
+        "indication": "CHF / CKD Edema",
+        "adultDose": "10–20 mg PO OD (titrate up to 100–200 mg in CKD)",
+        "route": "PO/IV",
+        "duration": "Chronic",
+        "maxDaily": "200 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Higher doses required as GFR falls; effective in CKD."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "Higher doses required as GFR falls; effective in CKD."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "Higher doses required as GFR falls; effective in CKD."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "Higher doses required as GFR falls; effective in CKD."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Monitor K⁺, Mg²⁺, and uric acid (can trigger gout).",
+    "bedsidePearls": [],
+    "source": "AHA HF"
+  },
+  {
+    "id": "clopidogrel",
+    "name": "Clopidogrel",
+    "drugClass": "P2Y12 Antiplatelet",
+    "category": "Cardiovascular",
+    "indianBrands": [
+      "Clopilet",
+      "Plavix",
+      "Deplatt",
+      "Ecosprin-AV"
+    ],
+    "indianStrengths": [
+      "Tab 75 mg",
+      "Tab 300 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "ACS / STEMI loading, Post-PCI stent DAPT, Ischemic Stroke secondary prevention",
+    "mostCommonMiss": "Co-prescribing with Omeprazole/Esomeprazole (blocks CYP2C19 activation — ALWAYS use Pantoprazole instead!).",
+    "shouldNotPrescribeWhen": [
+      "Active pathological bleeding (ICH / GI bleed)"
+    ],
+    "indications": [
+      {
+        "indication": "Acute ACS / STEMI Load",
+        "adultDose": "300–600 mg PO stat (300 mg if fibrinolysis; 75 mg if >75 yrs getting fibrinolysis)",
+        "route": "PO",
+        "duration": "Stat",
+        "maxDaily": "600 mg"
+      },
+      {
+        "indication": "Maintenance / Post-Stroke",
+        "adultDose": "75 mg PO OD",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "75 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No renal adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [
+      {
+        "context": "PPI gastroprotection needed",
+        "insteadGive": "Pantoprazole",
+        "targetDrugId": "pantoprazole",
+        "reason": "Avoids CYP2C19 clopidogrel inactivation."
+      }
+    ],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Never stop DAPT prematurely after coronary stent without cardiologist approval (fatal stent thrombosis!).",
+    "bedsidePearls": [],
+    "source": "AHA/ACC"
+  },
+  {
+    "id": "enoxaparin",
+    "name": "Enoxaparin (LMWH)",
+    "drugClass": "Low-Molecular-Weight Heparin",
+    "category": "Cardiovascular",
+    "indianBrands": [
+      "Clexane",
+      "Lonopin",
+      "LMWX"
+    ],
+    "indianStrengths": [
+      "Prefilled Syringe 40 mg/0.4 mL",
+      "60 mg/0.6 mL",
+      "80 mg/0.8 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "DVT/PE treatment, ACS/NSTEMI anticoagulation, DVT prophylaxis, Pregnancy anticoagulation",
+    "mostCommonMiss": "Giving full BD therapeutic dose when CrCl <30 mL/min (bioaccumulates → fatal retroperitoneal/ICH bleed!).",
+    "shouldNotPrescribeWhen": [
+      "Active major bleeding / Hemorrhagic stroke",
+      "History of HIT (Heparin-Induced Thrombocytopenia)",
+      "Platelets <50,000/µL"
+    ],
+    "indications": [
+      {
+        "indication": "Therapeutic (DVT/PE/ACS)",
+        "adultDose": "1 mg/kg SC q12h",
+        "route": "SC",
+        "duration": "5–7d / Bridge",
+        "maxDaily": "Adjust if CrCl <30"
+      },
+      {
+        "indication": "DVT Prophylaxis (Ward/ICU)",
+        "adultDose": "40 mg SC OD",
+        "route": "SC",
+        "duration": "Hospital stay",
+        "maxDaily": "40 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "1 mg/kg SC q12h (Prophylaxis 40 mg OD)."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "Standard dosing; monitor bleeding."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "CAUTION",
+        "guidance": "REDUCE to 1 mg/kg SC ONCE DAILY (Prophylaxis 20–30 mg OD) — or switch to UFH!"
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "AVOID",
+        "guidance": "AVOID — switch to Unfractionated Heparin (UFH)."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Anticoagulant of choice in pregnancy (does NOT cross placenta).",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Safe.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Inject deep SC into abdomen (do NOT expel the small air bubble; do NOT rub site).",
+    "bedsidePearls": [],
+    "source": "ASH / AHA / FDA Label"
+  },
+  {
+    "id": "warfarin",
+    "name": "Warfarin",
+    "drugClass": "Vitamin K Antagonist",
+    "category": "Cardiovascular",
+    "indianBrands": [
+      "Warf",
+      "Acitrom (Acenocoumarol)"
+    ],
+    "indianStrengths": [
+      "Tab 1 mg",
+      "Tab 2 mg",
+      "Tab 3 mg",
+      "Tab 5 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Mechanical heart valves (ONLY oral anticoagulant allowed!), Valvular AF (Mitral Stenosis), DVT/PE",
+    "mostCommonMiss": "Forgetting massive INR spikes when adding Metronidazole, Fluconazole, Amiodarone, or Co-trimoxazole!",
+    "shouldNotPrescribeWhen": [
+      "Pregnancy (teratogenic warfarin embryopathy — esp. 6–12 wks)",
+      "Active major bleeding / Hemorrhagic stroke"
+    ],
+    "indications": [
+      {
+        "indication": "AF / DVT / Mechanical Valve",
+        "adultDose": "Start 2–5 mg PO OD; titrate to Target INR 2.0–3.0 (2.5–3.5 for mechanical mitral valve)",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "INR-guided"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No strict renal dosing, but higher bleeding risk in CKD — check INR frequently."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No strict renal dosing, but higher bleeding risk in CKD — check INR frequently."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No strict renal dosing, but higher bleeding risk in CKD — check INR frequently."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No strict renal dosing, but higher bleeding risk in CKD — check INR frequently."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Switch to Enoxaparin (LMWH) in pregnancy (except specialist-managed mechanical valves).",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible with breastfeeding (does not enter breast milk in active form).",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Keep green leafy vegetable intake CONSISTENT (not zero); take at same time daily; reversal = IV Vitamin K + 4F-PCC/FFP.",
+    "bedsidePearls": [],
+    "source": "AHA/ACC / CHEST"
+  },
+  {
+    "id": "glimepiride",
+    "name": "Glimepiride",
+    "drugClass": "Sulfonylurea",
+    "category": "Endocrine",
+    "indianBrands": [
+      "Amaryl",
+      "Glimer",
+      "Glimestar"
+    ],
+    "indianStrengths": [
+      "Tab 1 mg",
+      "Tab 2 mg",
+      "Tab 4 mg"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Type 2 Diabetes Mellitus (add-on to Metformin)",
+    "mostCommonMiss": "Forgetting to HOLD on sick days / fasting / poor oral intake (prolonged 24-hour severe hypoglycemia — must admit & monitor!).",
+    "shouldNotPrescribeWhen": [
+      "Type 1 DM / DKA",
+      "Severe CKD (eGFR <30) or Cirrhosis (high hypoglycemia risk)",
+      "Elderly with recurrent falls/hypoglycemia"
+    ],
+    "indications": [
+      {
+        "indication": "Type 2 Diabetes",
+        "adultDose": "Start 1 mg PO OD before breakfast; titrate up to 4 mg OD",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "6–8 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "Standard."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "CAUTION",
+        "guidance": "Start 1 mg OD; watch hypoglycemia."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "AVOID",
+        "guidance": "Avoid — prolonged hypoglycemia (use Linagliptin/Insulin)."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "AVOID",
+        "guidance": "AVOID."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "Beers Criteria: High severe hypoglycemia risk in elderly — prefer DPP-4i (Linagliptin/Teneligliptin).",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take just BEFORE breakfast; teach patient Rule of 15 for hypoglycemia & Sick-Day Hold.",
+    "bedsidePearls": [],
+    "source": "ADA / RSSDI"
+  },
+  {
+    "id": "linagliptin",
+    "name": "Linagliptin / Teneligliptin",
+    "drugClass": "DPP-4 Inhibitor (Gliptin)",
+    "category": "Endocrine",
+    "indianBrands": [
+      "Trajenta (Lina)",
+      "Tenepride / Ziten (Teneli)"
+    ],
+    "indianStrengths": [
+      "Tab 5 mg (Lina)",
+      "Tab 20 mg (Teneli)"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Type 2 Diabetes in CKD, Elderly, or Hospitalized OPD (zero hypoglycemia!)",
+    "mostCommonMiss": "Forgetting Teneligliptin can mildly prolong QTc at high doses (Linagliptin has zero renal adjustment and zero QTc concern).",
+    "shouldNotPrescribeWhen": [
+      "History of acute pancreatitis",
+      "Type 1 DM / DKA"
+    ],
+    "indications": [
+      {
+        "indication": "Type 2 Diabetes (Safe in ALL CKD stages)",
+        "adultDose": "Linagliptin 5 mg PO OD  OR  Teneligliptin 20 mg PO OD",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "5 mg / 20 mg"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "ZERO renal adjustment needed even in Dialysis (biliary excretion)!"
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "ZERO renal adjustment needed even in Dialysis (biliary excretion)!"
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "ZERO renal adjustment needed even in Dialysis (biliary excretion)!"
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "ZERO renal adjustment needed even in Dialysis (biliary excretion)!"
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "Safe in mild-moderate liver disease."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "Safe in mild-moderate liver disease."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Weight-neutral and virtually zero hypoglycemia risk when not combined with sulfonylureas/insulin.",
+    "bedsidePearls": [],
+    "source": "KDIGO / ADA"
+  },
+  {
+    "id": "empagliflozin",
+    "name": "Empagliflozin / Dapagliflozin",
+    "drugClass": "SGLT2 Inhibitor",
+    "category": "Endocrine",
+    "indianBrands": [
+      "Jardiance / Gibtulio (Empa)",
+      "Forxiga / Udapa (Dapa)"
+    ],
+    "indianStrengths": [
+      "Tab 10 mg",
+      "Tab 25 mg (Empa)"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Type 2 DM + Heart Failure (HFrEF & HFpEF) + Proteinuric CKD (even non-diabetics!)",
+    "mostCommonMiss": "Forgetting to HOLD on sick days, vomiting, fasting, or 3 days before surgery → causes EUGLYCEMIC DKA (normal blood sugar + severe acidosis!)!",
+    "shouldNotPrescribeWhen": [
+      "Type 1 DM / Active DKA",
+      "Recurrent Fournier gangrene / severe urosepsis",
+      "Dialysis initiation (though may continue if already started per KDIGO)"
+    ],
+    "indications": [
+      {
+        "indication": "T2DM / Heart Failure / CKD Protection",
+        "adultDose": "Empagliflozin 10 mg PO OD  OR  Dapagliflozin 10 mg PO OD",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "25 mg / 10 mg"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "10 mg OD."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "10 mg OD (strong nephroprotection!)."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "Safe down to eGFR 20 for HF/CKD protection (less glycemic effect)."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "CAUTION",
+        "guidance": "Do not newly initiate if eGFR <20."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Avoid in pregnancy.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Maintain genital hygiene (yeast infection risk); MUST HOLD during vomiting, dehydration, or 3 days pre-op (SADMANS).",
+    "bedsidePearls": [],
+    "source": "KDIGO 2024 / AHA HF"
+  },
+  {
+    "id": "prednisolone",
+    "name": "Prednisolone",
+    "drugClass": "Oral Corticosteroid",
+    "category": "Steroid",
+    "indianBrands": [
+      "Wysolone",
+      "Omnacortil"
+    ],
+    "indianStrengths": [
+      "Tab 5 mg",
+      "Tab 10 mg",
+      "Tab 20 mg",
+      "Syp 5 mg/5 mL",
+      "Syp 15 mg/5 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Acute Asthma/COPD flare, Bell's palsy, Autoimmune flares, Nephrotic syndrome",
+    "mostCommonMiss": "Abruptly stopping after >2–3 weeks of use (adrenal crisis!) or forgetting to monitor blood sugar in diabetics.",
+    "shouldNotPrescribeWhen": [
+      "Systemic fungal infection",
+      "Live vaccines while on high-dose (>20 mg/day >2 wks)"
+    ],
+    "indications": [
+      {
+        "indication": "Acute Asthma / COPD Exacerbation",
+        "adultDose": "40–50 mg PO OD × 5 days (no taper needed for ≤7 days!)",
+        "route": "PO",
+        "duration": "5 days",
+        "maxDaily": "60 mg/day"
+      },
+      {
+        "indication": "Bell's Palsy (within 72h)",
+        "adultDose": "60 mg PO OD × 5 days, then taper over 5 days",
+        "route": "PO",
+        "duration": "10 days",
+        "maxDaily": "60 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "Acute Asthma: 1–2 mg/kg/day PO OD × 3–5d (max 40 mg/day)",
+      "mgPerKgPerDayMin": 1,
+      "mgPerKgPerDayMax": 2,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 40,
+      "maxDailyDoseMg": 40,
+      "syrups": [
+        {
+          "label": "5 mg / 5 mL",
+          "mgPerMl": 1.0
+        },
+        {
+          "label": "15 mg / 5 mL",
+          "mgPerMl": 3.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Preferred oral steroid in pregnancy (inactivated by placenta).",
+    "lactationStatus": "SAFE",
+    "lactationNote": "Compatible.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take in the MORNING after breakfast (mimics natural cortisol rhythm & prevents insomnia).",
+    "bedsidePearls": [],
+    "source": "GINA / GOLD"
+  },
+  {
+    "id": "phenytoin",
+    "name": "Phenytoin / Fosphenytoin",
+    "drugClass": "Sodium-Channel Antiepileptic",
+    "category": "Emergency / CNS",
+    "indianBrands": [
+      "Eptoin",
+      "Dilantin",
+      "Fosphen"
+    ],
+    "indianStrengths": [
+      "Inj 100 mg/2 mL",
+      "Tab 100 mg",
+      "Syp 30 mg/5 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "2nd-line Status Epilepticus (if Levetiracetam unavailable), Epilepsy",
+    "mostCommonMiss": "Diluting Phenytoin in Dextrose (PRECIPITATES IMMEDIATELY — use NS ONLY!) or pushing faster than 50 mg/min (causes fatal bradycardia/hypotension!).",
+    "shouldNotPrescribeWhen": [
+      "Sinus bradycardia / 2nd- or 3rd-degree AV block / Adams-Stokes",
+      "Pregnancy (fetal hydantoin syndrome — switch to Levetiracetam)"
+    ],
+    "indications": [
+      {
+        "indication": "Status Epilepticus IV Load",
+        "adultDose": "20 mg/kg IV in NS at MAX 50 mg/min (25 mg/min in elderly) with continuous ECG/BP",
+        "route": "IV",
+        "duration": "Stat",
+        "maxDaily": "1500 mg load"
+      },
+      {
+        "indication": "Maintenance",
+        "adultDose": "300 mg PO HS (or 100 mg TDS)",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "400 mg/day"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "AVOID",
+    "pregnancyNote": "Teratogenic — prefer Levetiracetam in pregnancy.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Dilute IV Phenytoin ONLY in 0.9% NS; watch for gum hyperplasia & purple glove syndrome.",
+    "bedsidePearls": [],
+    "source": "AES / FDA Label"
+  },
+  {
+    "id": "midazolam",
+    "name": "Midazolam",
+    "drugClass": "Short-Acting Benzodiazepine",
+    "category": "Emergency / CNS",
+    "indianBrands": [
+      "Mezolam",
+      "Midosed",
+      "Insed Spray"
+    ],
+    "indianStrengths": [
+      "Inj 1 mg/mL (5 mL)",
+      "Inj 5 mg/mL",
+      "Nasal Spray 0.5 mg/puff"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Status Epilepticus when NO IV access (IM/Intranasal 1st-line!), Procedural sedation",
+    "mostCommonMiss": "Giving without bag-valve-mask & pulse oximetry ready (respiratory depression & apnea!).",
+    "shouldNotPrescribeWhen": [
+      "Unmonitored airway / severe respiratory depression",
+      "Acute narrow-angle glaucoma"
+    ],
+    "indications": [
+      {
+        "indication": "Status Epilepticus (No IV Access)",
+        "adultDose": "10 mg IM single dose (5 mg if 13–40 kg) OR 0.2 mg/kg intranasal",
+        "route": "IM/IN",
+        "duration": "Stat",
+        "maxDaily": "10 mg"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "Seizure (No IV): 0.2 mg/kg IM or Intranasal (max 10 mg)",
+      "mgPerKgPerDayMin": 0.2,
+      "mgPerKgPerDayMax": 0.2,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 10,
+      "maxDailyDoseMg": 10,
+      "syrups": []
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Reversal antidote: Flumazenil 0.2 mg IV (AVOID Flumazenil in seizure patients or TCA overdose!).",
+    "bedsidePearls": [],
+    "source": "RAMPART Trial / AES"
+  },
+  {
+    "id": "prazosin",
+    "name": "Prazosin",
+    "drugClass": "Alpha-1 Blocker (Scorpion Sting Antidote!)",
+    "category": "Emergency / Antidote",
+    "indianBrands": [
+      "Prazopress",
+      "Minipress XL"
+    ],
+    "indianStrengths": [
+      "Tab 1 mg (Plain — for Scorpion!)",
+      "Tab 2.5 mg XL",
+      "Tab 5 mg XL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Red Scorpion Sting Envenomation (India physiological antidote!), BPH, Resistant HTN",
+    "mostCommonMiss": "Using sustained-release XL tablet instead of PLAIN immediate-release Prazosin for Scorpion Sting, or giving 1st antihypertensive dose in the morning (syncope!).",
+    "shouldNotPrescribeWhen": [
+      "Hypotension / Cardiogenic shock"
+    ],
+    "indications": [
+      {
+        "indication": "Indian Red Scorpion Sting (Autonomic Storm)",
+        "adultDose": "1 mg PLAIN Prazosin PO stat (30 mcg/kg in children) → repeat q3h until extremities warm & dry",
+        "route": "PO",
+        "duration": "Until warm",
+        "maxDaily": "Titrate to perfusion"
+      },
+      {
+        "indication": "Hypertension / BPH",
+        "adultDose": "Start 0.5–1 mg PO at BEDTIME (first-dose syncope!)",
+        "route": "PO",
+        "duration": "Chronic",
+        "maxDaily": "20 mg/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "Scorpion Sting: 30 mcg/kg/dose PLAIN Prazosin PO q3h (0.5 mg for 15 kg child)",
+      "mgPerKgPerDayMin": 0.03,
+      "mgPerKgPerDayMax": 0.03,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 1,
+      "maxDailyDoseMg": 4,
+      "syrups": []
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "In Scorpion Sting: avoid Atropine & Steroids; Prazosin reverses catecholamine storm & prevents pulmonary edema!",
+    "bedsidePearls": [],
+    "source": "Indian Pediatrics / Bawaskar Protocol"
+  },
+  {
+    "id": "calcium_gluconate",
+    "name": "Calcium Gluconate 10%",
+    "drugClass": "Cardioprotectant / Electrolyte Antidote",
+    "category": "Emergency / Antidote",
+    "indianBrands": [
+      "Calcium Gluconate 10% (1 g/10 mL)"
+    ],
+    "indianStrengths": [
+      "Amp 10 mL (10% = 1 g = 93 mg elemental Ca)"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Hyperkalemia with ECG changes, MgSO₄ toxicity reversal, Severe hypocalcemia/tetany",
+    "mostCommonMiss": "Thinking it lowers serum K⁺ (it ONLY protects the heart for 30–60 min — you MUST still give Insulin+Dextrose to lower K⁺!).",
+    "shouldNotPrescribeWhen": [
+      "Digoxin toxicity (can trigger fatal stone heart / ventricular arrhythmia!)",
+      "Neonates receiving IV Ceftriaxone"
+    ],
+    "indications": [
+      {
+        "indication": "Hyperkalemia ECG / MgSO₄ Toxicity / Tetany",
+        "adultDose": "10 mL of 10% Calcium Gluconate IV slowly over 3–5 min (continuous ECG); repeat once in 5 min if ECG unchanged",
+        "route": "IV",
+        "duration": "Stat",
+        "maxDaily": "30 mL"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "0.5–1 mL/kg (50–100 mg/kg) of 10% IV slow over 5–10 min (max 10 mL)",
+      "mgPerKgPerDayMin": 50,
+      "mgPerKgPerDayMax": 100,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 1000,
+      "maxDailyDoseMg": 3000,
+      "syrups": []
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Always flush IV line; extravasation causes tissue necrosis (prefer central line if repeated doses).",
+    "bedsidePearls": [],
+    "source": "AHA / KDIGO"
+  },
+  {
+    "id": "mannitol",
+    "name": "Mannitol 20%",
+    "drugClass": "Osmotic Diuretic (Raised ICP)",
+    "category": "Emergency / CNS",
+    "indianBrands": [
+      "Mannitol 20% (100 mL / 350 mL bottle)"
+    ],
+    "indianStrengths": [
+      "IV Bottle 20% (20 g / 100 mL)"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Acute Raised Intracranial Pressure / Brain Herniation (Hemorrhagic Stroke / Head Trauma)",
+    "mostCommonMiss": "Giving when patient is hypotensive (causes osmotic diuresis → drops BP & worsens brain perfusion — use 3% Hypertonic Saline if BP is low!).",
+    "shouldNotPrescribeWhen": [
+      "Hypotension (SBP <90)",
+      "Anuria / Severe Renal Failure",
+      "Pulmonary edema / Active CHF",
+      "Serum osmolality >320 mOsm/kg"
+    ],
+    "indications": [
+      {
+        "indication": "Acute Raised ICP / Herniation",
+        "adultDose": "0.5–1 g/kg IV rapid infusion over 15–20 min (e.g., 150–300 mL of 20% for 60 kg), then 0.25–0.5 g/kg q6h PRN",
+        "route": "IV",
+        "duration": "Short-term",
+        "maxDaily": "Monitor osmolality"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Check bottle for crystals before infusing (warm in hot water bath to dissolve); always use in-line filter.",
+    "bedsidePearls": [],
+    "source": "AHA/ASA / Brain Trauma Foundation"
+  },
+  {
+    "id": "hypertonic_saline",
+    "name": "3% Hypertonic Saline",
+    "drugClass": "Hyperosmolar Agent",
+    "category": "Emergency / CNS",
+    "indianBrands": [
+      "3% NaCl (100 mL bottle)"
+    ],
+    "indianStrengths": [
+      "IV Bottle 3% NaCl (513 mEq/L)"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Severe Symptomatic Hyponatremia (seizures/coma), Raised ICP (especially if hypotensive!)",
+    "mostCommonMiss": "Over-correcting chronic hyponatremia faster than 8 mEq/L in 24 hours → causes irreversible Osmotic Demyelination Syndrome (ODS)!",
+    "shouldNotPrescribeWhen": [
+      "Hypernatremia",
+      "Fluid overload / acute pulmonary edema"
+    ],
+    "indications": [
+      {
+        "indication": "Severe Hyponatremia (Seizures / Coma)",
+        "adultDose": "100 mL of 3% NaCl IV over 10 min (may repeat ×2 q10min until seizures stop; target +4–6 mEq/L acute rise)",
+        "route": "IV",
+        "duration": "Stat",
+        "maxDaily": "Max +8 mEq/L in 24h!"
+      },
+      {
+        "indication": "Raised ICP (Alternative to Mannitol)",
+        "adultDose": "2–5 mL/kg IV over 10–20 min",
+        "route": "IV",
+        "duration": "Acute",
+        "maxDaily": "Keep Na⁺ <155"
+      }
+    ],
+    "pediatric": null,
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "CAUTION",
+    "pregnancyNote": "Use only if benefit outweighs risk.",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Check Serum Na⁺ EVERY 2–4 hours; if Na⁺ rises too fast, give D5W + Desmopressin to re-lower!",
+    "bedsidePearls": [],
+    "source": "European Hyponatremia Guidelines"
+  },
+  {
+    "id": "ferrous_sulfate",
+    "name": "Ferrous Sulfate / Elemental Iron",
+    "drugClass": "Hematinic",
+    "category": "Endocrine",
+    "indianBrands": [
+      "Autrin",
+      "Fefol",
+      "Orofer-XT",
+      "Tonoferon Drops"
+    ],
+    "indianStrengths": [
+      "Tab 60 mg / 100 mg elemental Fe",
+      "Drops 25 mg elemental/mL",
+      "Syp 30 mg/5 mL"
+    ],
+    "isInfusion": false,
+    "mostCommonIndication": "Iron Deficiency Anemia (Adults, Pregnancy, Children)",
+    "mostCommonMiss": "Dosing 3×/day (modern evidence shows ONCE DAILY or ALTERNATE DAY has better absorption via hepcidin & half the GI side effects!) or forgetting 3 extra months after Hb normalizes to refill ferritin!",
+    "shouldNotPrescribeWhen": [
+      "Hemochromatosis / Thalassemia major (iron overload)"
+    ],
+    "indications": [
+      {
+        "indication": "Adult / Pregnancy Iron Deficiency Anemia",
+        "adultDose": "60–100 mg elemental Iron PO OD (or alternate day) + Vitamin C; continue 3 months AFTER Hb normalizes",
+        "route": "PO",
+        "duration": "3–6 months",
+        "maxDaily": "100–200 mg elem/day"
+      }
+    ],
+    "pediatric": {
+      "ruleText": "3–6 mg/kg/day of ELEMENTAL iron PO divided OD–BD",
+      "mgPerKgPerDayMin": 3,
+      "mgPerKgPerDayMax": 6,
+      "dosesPerDay": 1,
+      "maxSingleDoseMg": 60,
+      "maxDailyDoseMg": 100,
+      "syrups": [
+        {
+          "label": "Drops 25 mg elem / mL",
+          "mgPerMl": 25.0
+        },
+        {
+          "label": "Syp 30 mg elem / 5 mL",
+          "mgPerMl": 6.0
+        }
+      ]
+    },
+    "infusion": null,
+    "renalBands": [
+      {
+        "band": ">50",
+        "minCrCl": 50,
+        "maxCrCl": 999,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "30–50",
+        "minCrCl": 30,
+        "maxCrCl": 50,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "10–30",
+        "minCrCl": 10,
+        "maxCrCl": 30,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "band": "<10 / HD",
+        "minCrCl": 0,
+        "maxCrCl": 10,
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      }
+    ],
+    "hepaticBands": [
+      {
+        "childPugh": "A",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "B",
+        "status": "SAFE",
+        "guidance": "No dose adjustment required."
+      },
+      {
+        "childPugh": "C",
+        "status": "CAUTION",
+        "guidance": "Use with clinical monitoring in severe cirrhosis."
+      }
+    ],
+    "pregnancyStatus": "SAFE",
+    "pregnancyNote": "Essential antenatal supplement (60 mg elemental Fe + 500 mcg Folic Acid OD).",
+    "lactationStatus": "CAUTION",
+    "lactationNote": "Use with clinical judgment.",
+    "geriatricNote": "",
+    "safeSwaps": [],
+    "ivToOralStepDown": "",
+    "awareCategory": "",
+    "counselingPearl": "Take empty stomach or with lemon/orange juice; AVOID tea, coffee, milk, calcium, and PPIs for 2 hours; black stools are harmless.",
+    "bedsidePearls": [],
+    "source": "Anemia Mukt Bharat / WHO"
   }
 ]

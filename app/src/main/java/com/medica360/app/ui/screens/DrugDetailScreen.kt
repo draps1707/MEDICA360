@@ -117,7 +117,7 @@ fun DrugDetailScreen(
             }
         }
 
-        // Source Trust Badge + Approve Button for Online Fetched Drugs
+        // Source Trust Badge + WHO AWaRe
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -142,10 +142,67 @@ fun DrugDetailScreen(
             }
         }
 
-        // Slim Active Patient Strip
         PatientContextStrip(patient = patient, onUpdate = onUpdatePatient)
 
-        // Indian Brands & Available Strengths
+        // ==================== #1 MOST COMMON INDICATION ====================
+        if (drug.mostCommonIndication.isNotBlank()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
+            ) {
+                Column(modifier = Modifier.padding(11.dp)) {
+                    Text("MOST COMMON INDICATION", fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.height(2.dp))
+                    Text(drug.mostCommonIndication, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
+
+        // ==================== MOST COMMON MISS & SHOULD NOT PRESCRIBE ====================
+        if (drug.mostCommonMiss.isNotBlank()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(10.dp),
+                color = if (isDark) CautionAmberBgDark else CautionAmberBgLight,
+                border = BorderStroke(1.dp, CautionAmber.copy(alpha = 0.45f))
+            ) {
+                Column(modifier = Modifier.padding(11.dp)) {
+                    Text(
+                        "MOST COMMON MISS",
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isDark) Color(0xFFFBBF24) else CautionAmber
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(drug.mostCommonMiss, fontSize = 12.5.sp)
+                }
+            }
+        }
+
+        if (drug.shouldNotPrescribeWhen.isNotEmpty()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(10.dp),
+                color = if (isDark) DangerRedBgDark else DangerRedBgLight,
+                border = BorderStroke(1.dp, DangerRed.copy(alpha = 0.45f))
+            ) {
+                Column(modifier = Modifier.padding(11.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(
+                        "SHOULD NOT BE PRESCRIBED WHEN",
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isDark) Color(0xFFF87171) else DangerRed
+                    )
+                    drug.shouldNotPrescribeWhen.forEach { c ->
+                        Text("• $c", fontSize = 12.5.sp, fontWeight = FontWeight.Medium)
+                    }
+                }
+            }
+        }
+
+        // Indian Brands & Strengths
         if (drug.indianBrands.isNotEmpty() || drug.indianStrengths.isNotEmpty()) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -154,24 +211,16 @@ fun DrugDetailScreen(
             ) {
                 Column(modifier = Modifier.padding(11.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     if (drug.indianBrands.isNotEmpty()) {
-                        Text(
-                            "Indian Brands: ${drug.indianBrands.joinToString(", ")}",
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium
-                        )
+                        Text("Indian Brands: ${drug.indianBrands.joinToString(", ")}", fontSize = 12.sp, fontWeight = FontWeight.Medium)
                     }
                     if (drug.indianStrengths.isNotEmpty()) {
-                        Text(
-                            "Strengths: ${drug.indianStrengths.joinToString(" · ")}",
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Text("Strengths: ${drug.indianStrengths.joinToString(" · ")}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
         }
 
-        // ==================== INFUSION CARD (e.g., DOBUTAMINE, NORADRENALINE) ====================
+        // ==================== INFUSION CALCULATOR ====================
         drug.infusion?.let { inf ->
             var selectedDilutionIdx by remember(drug.id) { mutableIntStateOf(0) }
             var weightInput by remember(patient.weightKg) {
@@ -245,8 +294,6 @@ fun DrugDetailScreen(
                 }
 
                 Spacer(Modifier.height(10.dp))
-
-                // Big Bedside Rate Output Box
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(10.dp),
@@ -321,7 +368,7 @@ fun DrugDetailScreen(
             }
         }
 
-        // ==================== PEDIATRIC DOSE + LIVE WEIGHT-TO-ML CALCULATOR ====================
+        // ==================== PEDIATRIC CALCULATOR ====================
         drug.pediatric?.let { ped ->
             var pedWeightText by remember(patient.weightKg) {
                 mutableStateOf(patient.weightKg?.let { ClinicalCalculators.fmt(it, 1) } ?: "")
@@ -377,7 +424,7 @@ fun DrugDetailScreen(
             }
         }
 
-        // ==================== RENAL DOSE ADJUSTMENT ====================
+        // ==================== RENAL DOSE ====================
         if (drug.renalBands.isNotEmpty()) {
             SectionCard(
                 title = "RENAL DOSE (CrCl / eGFR)",
@@ -419,7 +466,7 @@ fun DrugDetailScreen(
             }
         }
 
-        // ==================== HEPATIC DOSE ADJUSTMENT ====================
+        // ==================== HEPATIC DOSE ====================
         if (drug.hepaticBands.isNotEmpty()) {
             SectionCard(
                 title = "HEPATIC DOSE (Child-Pugh)",
@@ -478,7 +525,6 @@ fun DrugDetailScreen(
                 Spacer(Modifier.height(6.dp))
                 Text("Elderly / Beers: ${drug.geriatricNote}", fontSize = 12.5.sp, color = CautionAmber)
             }
-
             if (drug.safeSwaps.isNotEmpty()) {
                 Spacer(Modifier.height(10.dp))
                 Text("INSTEAD OF ${drug.name.uppercase()}, GIVE:", fontWeight = FontWeight.Bold, fontSize = 11.5.sp, color = SafeGreen)
@@ -522,7 +568,7 @@ fun DrugDetailScreen(
             }
         }
 
-        // ==================== PERSONAL HOSPITAL PHARMACY NOTE ====================
+        // ==================== PERSONAL HOSPITAL NOTE ====================
         SectionCard(title = "MY HOSPITAL / OPD NOTE") {
             OutlinedTextField(
                 value = noteDraft,

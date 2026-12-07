@@ -1,27 +1,45 @@
 package com.medica360.app
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddCircleOutline
 import androidx.compose.material.icons.filled.Calculate
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material.icons.filled.LocalHospital
 import androidx.compose.material.icons.filled.Medication
 import androidx.compose.material.icons.filled.WaterDrop
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -31,9 +49,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.medica360.app.data.Drug
+import com.medica360.app.data.IndicationDose
 import com.medica360.app.data.MedicaRepository
 import com.medica360.app.data.PatientContext
 import com.medica360.app.data.Protocol
@@ -58,26 +79,26 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Medica360App(repo: MedicaRepository) {
+    val context = LocalContext.current
     var isDark by remember { mutableStateOf(repo.isDarkTheme()) }
-    var currentTab by remember { mutableIntStateOf(0) } // 0=Drugs, 1=Treatments, 2=Scores, 3=Drips/Fluids
+    var currentTab by remember { mutableIntStateOf(0) }
     var patient by remember { mutableStateOf(PatientContext()) }
 
     var allDrugs by remember { mutableStateOf(repo.getAllDrugs()) }
+    var allProtocols by remember { mutableStateOf(repo.getAllProtocols()) }
     var favorites by remember { mutableStateOf(repo.getFavorites()) }
     var personalNotes by remember { mutableStateOf(repo.getPersonalNotes()) }
 
     var activeDrug by remember { mutableStateOf<Drug?>(null) }
     var activeProtocol by remember { mutableStateOf<Protocol?>(null) }
     var pendingScoreJump by remember { mutableStateOf<String?>(null) }
+    var showVaultDialog by remember { mutableStateOf(false) }
 
     val infusionDrugs = remember(allDrugs) { allDrugs.filter { it.isInfusion } }
 
     BackHandler(enabled = activeDrug != null || activeProtocol != null) {
-        if (activeDrug != null) {
-            activeDrug = null
-        } else if (activeProtocol != null) {
-            activeProtocol = null
-        }
+        if (activeDrug != null) activeDrug = null
+        else if (activeProtocol != null) activeProtocol = null
     }
 
     Medica360Theme(darkTheme = isDark) {
@@ -94,6 +115,9 @@ fun Medica360App(repo: MedicaRepository) {
                             )
                         },
                         actions = {
+                            IconButton(onClick = { showVaultDialog = true }) {
+                                Icon(Icons.Default.AddCircleOutline, contentDescription = "Add Custom / Backup")
+                            }
                             IconButton(onClick = {
                                 isDark = !isDark
                                 repo.setDarkTheme(isDark)
@@ -167,9 +191,7 @@ fun Medica360App(repo: MedicaRepository) {
                                 pendingScoreJump = scoreName
                                 currentTab = 2
                             },
-                            onSaveNote = { txt ->
-                                personalNotes = repo.savePersonalNote(d.id, txt)
-                            },
+                            onSaveNote = { txt -> personalNotes = repo.savePersonalNote(d.id, txt) },
                             onApproveOnlineDrug = {
                                 repo.approveOnlineDrug(d.id)
                                 allDrugs = repo.getAllDrugs()
@@ -196,7 +218,7 @@ fun Medica360App(repo: MedicaRepository) {
                     currentTab == 0 -> {
                         DrugsHomeScreen(
                             drugs = allDrugs,
-                            protocols = repo.protocols,
+                            protocols = allProtocols,
                             favorites = favorites,
                             patient = patient,
                             isDark = isDark,
@@ -216,7 +238,7 @@ fun Medica360App(repo: MedicaRepository) {
 
                     currentTab == 1 -> {
                         ProtocolsListScreen(
-                            protocols = repo.protocols,
+                            protocols = allProtocols,
                             patient = patient,
                             isDark = isDark,
                             onUpdatePatient = { patient = it },
@@ -248,6 +270,149 @@ fun Medica360App(repo: MedicaRepository) {
                     }
                 }
             }
+        }
+
+        // ==================== PERSONAL VAULT DIALOG (ADD CUSTOM + BACKUP/RESTORE) ====================
+        if (showVaultDialog) {
+            var mode by remember { mutableIntStateOf(0) } // 0=Add Drug, 1=Add Protocol, 2=Backup/Restore
+            var name by remember { mutableStateOf("") }
+            var field1 by remember { mutableStateOf("") }
+            var field2 by remember { mutableStateOf("") }
+            var field3 by remember { mutableStateOf("") }
+            var statusMsg by remember { mutableStateOf("") }
+
+            AlertDialog(
+                onDismissRequest = { showVaultDialog = false },
+                title = { Text("My Personal Vault", fontWeight = FontWeight.Bold) },
+                text = {
+                    Column(
+                        modifier = Modifier.verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            listOf("Add Drug", "Add Protocol", "Backup").forEachIndexed { idx, lbl ->
+                                FilterChip(
+                                    selected = mode == idx,
+                                    onClick = { mode = idx; name = ""; field1 = ""; field2 = ""; field3 = ""; statusMsg = "" },
+                                    label = { Text(lbl, fontSize = 11.5.sp) }
+                                )
+                            }
+                        }
+
+                        when (mode) {
+                            0 -> {
+                                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Drug Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                                OutlinedTextField(value = field1, onValueChange = { field1 = it }, label = { Text("Indian Brands (comma separated)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                                OutlinedTextField(value = field2, onValueChange = { field2 = it }, label = { Text("Adult Dose & Indication") }, minLines = 2, modifier = Modifier.fillMaxWidth())
+                                OutlinedTextField(value = field3, onValueChange = { field3 = it }, label = { Text("Key Pearl / Contraindication") }, minLines = 2, modifier = Modifier.fillMaxWidth())
+                                Button(
+                                    onClick = {
+                                        if (name.isNotBlank()) {
+                                            val id = "custom_" + name.trim().lowercase().replace(Regex("[^a-z0-9]+"), "_")
+                                            val d = Drug(
+                                                id = id,
+                                                name = name.trim(),
+                                                drugClass = "My Custom Formulary",
+                                                category = "Saved Online",
+                                                indianBrands = field1.split(",").map { it.trim() }.filter { it.isNotBlank() },
+                                                mostCommonIndication = field2.trim(),
+                                                indications = listOf(IndicationDose("Clinical Use", field2.trim().ifBlank { "Per hospital protocol" })),
+                                                counselingPearl = field3.trim(),
+                                                source = "My Hospital Vault",
+                                                isVerified = true,
+                                                isOnlineFetched = true
+                                            )
+                                            repo.saveOnlineDrugPermanently(d)
+                                            allDrugs = repo.getAllDrugs()
+                                            statusMsg = "Saved '${d.name}' permanently offline!"
+                                            name = ""; field1 = ""; field2 = ""; field3 = ""
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) { Text("Save Custom Drug Offline") }
+                            }
+
+                            1 -> {
+                                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Disease / Condition Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                                OutlinedTextField(value = field1, onValueChange = { field1 = it }, label = { Text("1st-Line / Gold Standard Treatment") }, minLines = 2, modifier = Modifier.fillMaxWidth())
+                                OutlinedTextField(value = field2, onValueChange = { field2 = it }, label = { Text("Alternative / 2nd-Line") }, minLines = 2, modifier = Modifier.fillMaxWidth())
+                                OutlinedTextField(value = field3, onValueChange = { field3 = it }, label = { Text("Do NOT Give / Trap") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                                Button(
+                                    onClick = {
+                                        if (name.isNotBlank()) {
+                                            val id = "custom_p_" + name.trim().lowercase().replace(Regex("[^a-z0-9]+"), "_")
+                                            val p = Protocol(
+                                                id = id,
+                                                name = name.trim(),
+                                                category = "Daily OPD & Ward",
+                                                source = "My Hospital Protocol",
+                                                doNotGive = if (field3.isNotBlank()) listOf(field3.trim()) else emptyList(),
+                                                firstLineAdult = field1.trim().ifBlank { "Per local protocol" },
+                                                alternativeTreatment = field2.trim(),
+                                                isVerified = true
+                                            )
+                                            repo.saveCustomProtocol(p)
+                                            allProtocols = repo.getAllProtocols()
+                                            statusMsg = "Saved '${p.name}' permanently offline!"
+                                            name = ""; field1 = ""; field2 = ""; field3 = ""
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) { Text("Save Custom Protocol Offline") }
+                            }
+
+                            else -> {
+                                Text(
+                                    "Copy your backup JSON to Google Keep / Drive, or paste a previous backup below to restore all saved drugs, custom protocols, favorites, and notes.",
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                OutlinedButton(
+                                    onClick = {
+                                        val backup = repo.exportBackupJson()
+                                        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                                        cm.setPrimaryClip(ClipData.newPlainText("MEDICA360 Backup", backup))
+                                        statusMsg = "Backup copied to clipboard! Paste in Notes/Drive to keep safe."
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) { Text("Copy Full Backup JSON") }
+
+                                Spacer(Modifier.height(4.dp))
+                                OutlinedTextField(
+                                    value = field1,
+                                    onValueChange = { field1 = it },
+                                    label = { Text("Paste Backup JSON here to Restore") },
+                                    minLines = 3,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                Button(
+                                    onClick = {
+                                        val res = repo.importBackupJson(field1)
+                                        res.onSuccess { msg ->
+                                            allDrugs = repo.getAllDrugs()
+                                            allProtocols = repo.getAllProtocols()
+                                            favorites = repo.getFavorites()
+                                            personalNotes = repo.getPersonalNotes()
+                                            statusMsg = msg
+                                            field1 = ""
+                                        }.onFailure { err ->
+                                            statusMsg = err.message ?: "Restore failed."
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) { Text("Restore Backup") }
+                            }
+                        }
+
+                        if (statusMsg.isNotBlank()) {
+                            Text(statusMsg, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { showVaultDialog = false }) { Text("Close") }
+                }
+            )
         }
     }
 }

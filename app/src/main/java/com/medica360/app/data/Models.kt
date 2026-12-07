@@ -50,7 +50,7 @@ data class InfusionConfig(
     val whenToGive: String,
     val whereToGive: String,
     val ampouleInfo: String,
-    val doseUnit: String, // "mcg/kg/min", "mcg/min", "mg/min", "units/kg/hr", "g/hr"
+    val doseUnit: String, // "mcg/kg/min", "mcg/min", "mg/min", "units/kg/hr", "g/hr", "mEq/hr"
     val doseMin: Double,
     val doseMax: Double,
     val defaultDose: Double,
@@ -91,19 +91,22 @@ data class Drug(
     val indianBrands: List<String> = emptyList(),
     val indianStrengths: List<String> = emptyList(),
     val isInfusion: Boolean = false,
+    val mostCommonIndication: String = "",
+    val mostCommonMiss: String = "",
+    val shouldNotPrescribeWhen: List<String> = emptyList(),
     val indications: List<IndicationDose> = emptyList(),
     val pediatric: PediatricDosing? = null,
     val infusion: InfusionConfig? = null,
     val renalBands: List<RenalBand> = emptyList(),
     val hepaticBands: List<HepaticBand> = emptyList(),
-    val pregnancyStatus: String = "CAUTION", // "SAFE", "CAUTION", "AVOID"
+    val pregnancyStatus: String = "CAUTION",
     val pregnancyNote: String = "",
     val lactationStatus: String = "CAUTION",
     val lactationNote: String = "",
     val geriatricNote: String = "",
     val safeSwaps: List<SafeSwap> = emptyList(),
     val ivToOralStepDown: String = "",
-    val awareCategory: String = "", // "Access", "Watch", "Reserve", ""
+    val awareCategory: String = "",
     val counselingPearl: String = "",
     val bedsidePearls: List<String> = emptyList(),
     val source: String = "ICMR / FDA Label",
@@ -125,16 +128,20 @@ data class Protocol(
     val name: String,
     val category: String,
     val source: String,
+    val first5Minutes: List<String> = emptyList(),
     val doNotGive: List<String> = emptyList(),
     val targets: List<String> = emptyList(),
     val firstLineAdult: String,
+    val alternativeTreatment: String = "",
     val firstLinePediatric: String = "",
     val pediatricCalc: PediatricProtocolCalc? = null,
     val pregnancyRegimen: String = "",
     val severeRegimen: String = "",
     val supportiveCare: List<String> = emptyList(),
+    val dischargeRedFlags: String = "",
     val linkedDrugIds: List<String> = emptyList(),
     val isNtepTb: Boolean = false,
+    val isParacetamolOverdose: Boolean = false,
     val isVerified: Boolean = true,
     val isOnlineFetched: Boolean = false
 )
@@ -165,4 +172,13 @@ data class VaccineEntry(
     val doseAndRoute: String,
     val site: String,
     val notes: String
+)
+
+@Serializable
+data class BackupPayload(
+    val version: String = "1.1.0",
+    val savedDrugs: List<Drug> = emptyList(),
+    val customProtocols: List<Protocol> = emptyList(),
+    val favorites: List<String> = emptyList(),
+    val personalNotes: Map<String, String> = emptyMap()
 )

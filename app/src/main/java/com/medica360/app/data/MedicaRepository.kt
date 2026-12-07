@@ -15,10 +15,11 @@ class MedicaRepository(private val context: Context) {
 
     private val prefs = context.getSharedPreferences("medica360_prefs", Context.MODE_PRIVATE)
     private val savedOnlineDrugsFile = File(context.filesDir, "saved_online_drugs.json")
+    private val customProtocolsFile = File(context.filesDir, "custom_protocols.json")
     private val personalNotesFile = File(context.filesDir, "personal_notes.json")
 
     private val builtInDrugs: List<Drug> by lazy { loadAssetList("medica360_drugs.json") }
-    val protocols: List<Protocol> by lazy { loadAssetList("medica360_protocols.json") }
+    private val builtInProtocols: List<Protocol> by lazy { loadAssetList("medica360_protocols.json") }
     val interactions: List<DrugInteraction> by lazy { loadAssetList("medica360_interactions.json") }
     val fluidProtocols: List<FluidProtocol> by lazy { loadAssetList("medica360_fluids.json") }
     val vaccines: List<VaccineEntry> by lazy { loadAssetList("medica360_vaccines.json") }
@@ -58,12 +59,39 @@ class MedicaRepository(private val context: Context) {
 
     fun approveOnlineDrug(drugId: String) {
         val current = loadSavedOnlineDrugs().map {
-            if (it.id == drugId) it.copy(isVerified = true, source = "Doctor-Approved (openFDA)") else it
+            if (it.id == drugId) it.copy(isVerified = true, source = "Doctor-Approved (Offline Vault)") else it
         }
         savedOnlineDrugsFile.writeText(json.encodeToString(current))
     }
 
-    fun getFavorites(): Set<String> = prefs.getStringSet("favorite_ids", setOf("ceftriaxone", "amox_clav", "paracetamol", "dobutamine", "noradrenaline", "doxycycline")) ?: emptySet()
+    fun loadCustomProtocols(): List<Protocol> {
+        if (!customProtocolsFile.exists()) return emptyList()
+        return try {
+            json.decodeFromString<List<Protocol>>(customProtocolsFile.readText())
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    fun getAllProtocols(): List<Protocol> {
+        val custom = loadCustomProtocols()
+        val byId = LinkedHashMap<String, Protocol>()
+        builtInProtocols.forEach { byId[it.id] = it }
+        custom.forEach { byId[it.id] = it }
+        return byId.values.toList()
+    }
+
+    fun saveCustomProtocol(protocol: Protocol) {
+        val current = loadCustomProtocols().toMutableList()
+        current.removeAll { it.id == protocol.id }
+        current.add(0, protocol)
+        customProtocolsFile.writeText(json.encodeToString(current))
+    }
+
+    fun getFavorites(): Set<String> = prefs.getStringSet(
+        "favorite_ids",
+        setOf("ceftriaxone", "amox_clav", "paracetamol", "dobutamine", "noradrenaline", "doxycycline")
+    ) ?: emptySet()
 
     fun toggleFavorite(id: String): Set<String> {
         val next = getFavorites().toMutableSet()
@@ -86,6 +114,42 @@ class MedicaRepository(private val context: Context) {
         if (note.isBlank()) map.remove(itemId) else map[itemId] = note.trim()
         personalNotesFile.writeText(json.encodeToString(map))
         return map
+    }
+
+    fun exportBackupJson(): String {
+        val payload = BackupPayload(
+            version = "1.1.0",
+            savedDrugs = loadSavedOnlineDrugs(),
+            customProtocols = loadCustomProtocols(),
+            favorites = getFavorites().toList(),
+            personalNotes = getPersonalNotes()
+        )
+        return json.encodeToString(payload)
+    }
+
+    fun importBackupJson(raw: String): Result<String> {
+        return try {
+            val payload = json.decodeFromString<BackupPayload>(raw)
+            if (payload.savedDrugs.isNotEmpty()) {
+                val merged = (loadSavedOnlineDrugs() + payload.savedDrugs).associateBy { it.id }.values.toList()
+                savedOnlineDrugsFile.writeText(json.encodeToString(merged))
+            }
+            if (payload.customProtocols.isNotEmpty()) {
+                val mergedP = (loadCustomProtocols() + payload.customProtocols).associateBy { it.id }.values.toList()
+                customProtocolsFile.writeText(json.encodeToString(mergedP))
+            }
+            if (payload.favorites.isNotEmpty()) {
+                val mergedF = getFavorites() + payload.favorites
+                prefs.edit().putStringSet("favorite_ids", mergedF).apply()
+            }
+            if (payload.personalNotes.isNotEmpty()) {
+                val mergedN = getPersonalNotes().toMutableMap().apply { putAll(payload.personalNotes) }
+                personalNotesFile.writeText(json.encodeToString(mergedN))
+            }
+            Result.success("Restored ${payload.savedDrugs.size} drugs, ${payload.customProtocols.size} protocols, and ${payload.personalNotes.size} notes.")
+        } catch (e: Exception) {
+            Result.failure(IllegalArgumentException("Invalid backup JSON: ${e.message}"))
+        }
     }
 
     fun isDarkTheme(): Boolean = prefs.getBoolean("amoled_dark", false)

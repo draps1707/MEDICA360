@@ -124,5 +124,103 @@
     "severity": "MAJOR",
     "effect": "Additive ototoxicity and nephrotoxicity.",
     "action": "Avoid if possible; monitor creatinine and hearing."
+  },
+  {
+    "drugA": "Linezolid",
+    "drugB": "SSRIs / Tramadol / Amitriptyline",
+    "severity": "CONTRAINDICATED",
+    "effect": "Severe Serotonin Syndrome (fever, clonus, agitation, hyperreflexia).",
+    "action": "Switch to Vancomycin or hold serotonergic drug."
+  },
+  {
+    "drugA": "Calcium Gluconate",
+    "drugB": "Digoxin",
+    "severity": "CONTRAINDICATED",
+    "effect": "IV Calcium potentiates Digoxin cardiotoxicity ('stone heart' / ventricular arrhythmia).",
+    "action": "Avoid IV Calcium in Digoxin toxicity; use slow infusion only if life-threatening hypocalcemia."
+  },
+  {
+    "drugA": "Clopidogrel",
+    "drugB": "Omeprazole / Esomeprazole",
+    "severity": "MAJOR",
+    "effect": "CYP2C19 inhibition blocks Clopidogrel activation → increased stent thrombosis/MI.",
+    "action": "Switch PPI to Pantoprazole."
+  },
+  {
+    "drugA": "Fluconazole",
+    "drugB": "Warfarin",
+    "severity": "MAJOR",
+    "effect": "Sharp INR spike and severe bleeding via CYP2C9 inhibition.",
+    "action": "Check INR within 3–5 days; reduce Warfarin dose by 25–30%."
+  },
+  {
+    "drugA": "Amiodarone",
+    "drugB": "Warfarin / Digoxin",
+    "severity": "MAJOR",
+    "effect": "Doubles Warfarin INR and Digoxin levels (toxicity!).",
+    "action": "Empirically cut Warfarin & Digoxin doses by 30–50% when starting Amiodarone."
+  },
+  {
+    "drugA": "Amiodarone",
+    "drugB": "Azithromycin / Levofloxacin / Ondansetron",
+    "severity": "MAJOR",
+    "effect": "Severe QTc prolongation → Torsades de Pointes.",
+    "action": "Avoid stacking; monitor QTc and keep K⁺ >4.0, Mg²⁺ >2.0."
+  },
+  {
+    "drugA": "Enalapril",
+    "drugB": "Spironolactone / KCl",
+    "severity": "MAJOR",
+    "effect": "Life-threatening hyperkalemia (especially in CKD/elderly).",
+    "action": "Monitor Serum K⁺ and Creatinine within 1 week."
+  },
+  {
+    "drugA": "Enalapril",
+    "drugB": "Diclofenac / Ibuprofen",
+    "severity": "MAJOR",
+    "effect": "Triple-whammy AKI risk + hyperkalemia + loss of BP control.",
+    "action": "Replace NSAID with Paracetamol."
+  },
+  {
+    "drugA": "Co-trimoxazole",
+    "drugB": "Telmisartan / Enalapril / Spironolactone",
+    "severity": "MAJOR",
+    "effect": "Trimethoprim blocks renal K⁺ excretion → sudden severe hyperkalemia in elderly/CKD!",
+    "action": "Check K⁺ at Day 3–5 or pick alternative antibiotic."
+  },
+  {
+    "drugA": "Phenytoin",
+    "drugB": "IV Dextrose (D5W)",
+    "severity": "CONTRAINDICATED",
+    "effect": "Immediate physical precipitation in IV tubing.",
+    "action": "Dilute Phenytoin ONLY in 0.9% Normal Saline."
+  },
+  {
+    "drugA": "Enoxaparin",
+    "drugB": "Diclofenac / Ibuprofen / Aspirin",
+    "severity": "MAJOR",
+    "effect": "High risk of major GI or spinal/epidural hematoma bleeding.",
+    "action": "Avoid NSAIDs; add Pantoprazole if antiplatelet essential."
+  },
+  {
+    "drugA": "Empagliflozin",
+    "drugB": "Furosemide / Torsemide",
+    "severity": "MODERATE",
+    "effect": "Additive volume depletion, orthostatic hypotension, and prerenal AKI.",
+    "action": "Consider reducing loop diuretic dose slightly & hold on sick days."
+  },
+  {
+    "drugA": "Ferrous Sulfate",
+    "drugB": "Doxycycline / Ciprofloxacin / Levothyroxine",
+    "severity": "MODERATE",
+    "effect": "Chelation drastically reduces absorption of both drugs.",
+    "action": "Separate doses by at least 2–4 hours."
+  },
+  {
+    "drugA": "Tramadol",
+    "drugB": "Midazolam / Lorazepam",
+    "severity": "MAJOR",
+    "effect": "Additive CNS & respiratory depression (FDA Boxed Warning).",
+    "action": "Avoid combination whenever possible; monitor SpO₂ closely."
   }
 ]

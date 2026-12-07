@@ -30,7 +30,10 @@
       "doxycycline",
       "azithromycin",
       "paracetamol"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "Azithromycin 500 mg PO OD × 5 days (preferred in pregnancy or Doxycycline intolerance) OR Rifampicin (only in proven doxycycline-resistant areas).",
+    "dischargeRedFlags": "Return immediately if breathlessness, persistent fever >48h, confusion, yellow eyes, or reduced urine output."
   },
   {
     "id": "malaria",
@@ -63,7 +66,10 @@
       "artesunate",
       "paracetamol",
       "lorazepam"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "tuberculosis_ntep",
@@ -89,7 +95,10 @@
     ],
     "linkedDrugIds": [
       "dexamethasone"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "hemorrhagic_stroke",
@@ -118,7 +127,15 @@
       "levetiracetam",
       "lorazepam",
       "paracetamol"
-    ]
+    ],
+    "first5Minutes": [
+      "1. ABC + Airway check (intubate immediately if GCS ≤8) + Head elevation 30°.",
+      "2. Check capillary Blood Glucose immediately (rule out hypoglycemia mimic).",
+      "3. Urgent Non-Contrast CT Brain → confirm bleed & call Neurosurgery if cerebellar >3 cm or hydrocephalus.",
+      "4. Check Anticoagulant history (Warfarin/DOAC/Heparin) → start IV Vitamin K + PCC/FFP + smooth IV Labetalol (target SBP 130–140)."
+    ],
+    "alternativeTreatment": "If Labetalol contraindicated (asthma/bradycardia): IV Nicardipine 5 mg/hr (titrate up to 15 mg/hr) or IV Clevidipine.",
+    "dischargeRedFlags": ""
   },
   {
     "id": "uti",
@@ -147,7 +164,10 @@
       "ceftriaxone",
       "pip_tazo",
       "meropenem"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "dengue",
@@ -178,7 +198,10 @@
     "linkedDrugIds": [
       "paracetamol",
       "ondansetron"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": "Return to ER IMMEDIATELY if severe abdominal pain, persistent vomiting (>3×), bleeding gums/nose/black stools, extreme lethargy, cold hands/feet, or no urine for 6 hours."
   },
   {
     "id": "cap",
@@ -206,7 +229,10 @@
       "ceftriaxone",
       "doxycycline",
       "pip_tazo"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "enteric_fever",
@@ -238,7 +264,10 @@
       "cefixime",
       "ceftriaxone",
       "dexamethasone"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "dka",
@@ -261,7 +290,10 @@
     "linkedDrugIds": [
       "insulin_regular",
       "kcl"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "hyperkalemia",
@@ -283,7 +315,10 @@
       "insulin_regular",
       "salbutamol",
       "furosemide"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "anaphylaxis",
@@ -313,7 +348,15 @@
       "adrenaline",
       "hydrocortisone",
       "salbutamol"
-    ]
+    ],
+    "first5Minutes": [
+      "1. IM Adrenaline 0.5 mg (0.5 mL of 1:1000) into anterolateral mid-thigh IMMEDIATELY!",
+      "2. Lay patient FLAT with legs elevated (never sit up suddenly — 'empty ventricle' arrest!).",
+      "3. High-flow O₂ (10–15 L/min NRBM) + 2 large-bore IVs + rapid 0.9% NS 500–1000 mL bolus.",
+      "4. Repeat IM Adrenaline every 5 min if no improvement; add Salbutamol neb for wheeze."
+    ],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "status_epilepticus",
@@ -341,7 +384,10 @@
     "linkedDrugIds": [
       "lorazepam",
       "levetiracetam"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "eclampsia",
@@ -364,7 +410,10 @@
     "linkedDrugIds": [
       "mgso4",
       "labetalol"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "pph",
@@ -384,7 +433,10 @@
     ],
     "linkedDrugIds": [
       "tranexamic_acid"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "op_poisoning",
@@ -405,7 +457,15 @@
     "linkedDrugIds": [
       "atropine",
       "lorazepam"
-    ]
+    ],
+    "first5Minutes": [
+      "1. Protect yourself (gloves!) → Strip clothes & wash skin/eyes thoroughly with soap & water.",
+      "2. Airway + High-flow O₂ + Suction copious oral/bronchial secretions (do NOT wait — bronchorrhea kills!).",
+      "3. IV Atropine 2 mg STAT → DOUBLE dose every 5 min (2 → 4 → 8 → 16 mg) until lungs are DRY & clear!",
+      "4. Start IV Pralidoxime (2-PAM) 1–2 g over 30 min after atropinization begins."
+    ],
+    "alternativeTreatment": "Glycopyrrolate may be combined if severe central Atropine delirium occurs (does not cross BBB), while keeping lungs dry.",
+    "dischargeRedFlags": ""
   },
   {
     "id": "snakebite",
@@ -428,7 +488,10 @@
       "adrenaline",
       "atropine",
       "hydrocortisone"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "acute_asthma",
@@ -450,7 +513,10 @@
       "salbutamol",
       "hydrocortisone",
       "mgso4"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "acs_stemi",
@@ -471,7 +537,10 @@
       "aspirin",
       "atorvastatin",
       "ntg"
-    ]
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
   },
   {
     "id": "septic_shock",
@@ -495,6 +564,440 @@
       "meropenem",
       "hydrocortisone",
       "dobutamine"
+    ],
+    "first5Minutes": [],
+    "alternativeTreatment": "",
+    "dischargeRedFlags": ""
+  },
+  {
+    "id": "af_rvr",
+    "name": "Atrial Fibrillation with RVR (ER Protocol)",
+    "category": "ER & Critical Care",
+    "source": "AHA/ACC AF & ACLS Guidelines",
+    "first5Minutes": [
+      "1. Assess STABILITY immediately (Hypotension, Acute Pulmonary Edema, Ischemic Chest Pain, Altered Sensorium?).",
+      "2. UNSTABLE → Immediate Synchronized Cardioversion (120–200 J biphasic) + procedural sedation!",
+      "3. STABLE → Check 12-lead ECG (rule out WPW pre-excited irregular wide-complex AF!) & check underlying trigger (Sepsis, Hyperthyroidism, PE, Hypokalemia).",
+      "4. Choose Rate Control agent based on Ejection Fraction (Normal EF vs. HFrEF)."
+    ],
+    "doNotGive": [
+      "NEVER give Verapamil, Diltiazem, Digoxin, or Adenosine in Pre-Excited AF (WPW) — triggers lethal VF! (Use Procainamide or Cardioversion.)",
+      "Avoid Diltiazem/Verapamil in decompensated HFrEF (negative inotropes).",
+      "Do NOT cardiovert stable AF >48h duration without 3 weeks anticoagulation or TEE (stroke risk!)."
+    ],
+    "targets": [
+      "Lenient acute HR target <110 bpm; calculate CHA₂DS₂-VASc & HAS-BLED before discharge."
+    ],
+    "firstLineAdult": "Gold Standard (Stable, Preserved EF): IV Metoprolol 2.5–5 mg over 2 min (repeat q5min × 3, max 15 mg)  OR  IV Diltiazem 0.25 mg/kg over 2 min.\nStable with Heart Failure (HFrEF): IV Amiodarone 150 mg in 100 mL D5W over 10 min → 1 mg/min infusion  OR  IV Digoxin.",
+    "alternativeTreatment": "Oral rate control (mild/OPD): Metoprolol Succinate 25–100 mg OD or Bisoprolol 2.5–10 mg OD. Anticoagulation (CHA₂DS₂-VASc ≥2): Apixaban 5 mg BD (or Warfarin if Mitral Stenosis / Mechanical Valve).",
+    "supportiveCare": [
+      "Correct K⁺ >4.0 and Mg²⁺ >2.0; check TSH & Echo."
+    ],
+    "linkedDrugIds": [
+      "metoprolol",
+      "amiodarone",
+      "apixaban",
+      "warfarin"
+    ]
+  },
+  {
+    "id": "vtach",
+    "name": "Ventricular Tachycardia (Pulse vs. Pulseless VT)",
+    "category": "ER & Critical Care",
+    "source": "AHA ACLS Guidelines",
+    "first5Minutes": [
+      "1. CHECK PULSE IMMEDIATELY (max 10 seconds)!",
+      "2. PULSELESS VT / VF → Immediate Unsynchronized Defibrillation (200 J biphasic) → CPR 2 min → IV Adrenaline 1 mg q3–5min → IV Amiodarone 300 mg after 3rd shock!",
+      "3. UNSTABLE VT WITH PULSE → Immediate Synchronized Cardioversion (100 J biphasic)!",
+      "4. STABLE MONOMORPHIC VT WITH PULSE → IV Amiodarone 150 mg in 100 mL D5W over 10 min!"
+    ],
+    "doNotGive": [
+      "NEVER treat wide-complex tachycardia as 'SVT with aberrancy' using Verapamil/Diltiazem — assume VT until proven otherwise!",
+      "If Polymorphic VT with Prolonged QTc (Torsades de Pointes) → give IV Magnesium Sulfate 2 g over 5–10 min (NOT Amiodarone!)."
+    ],
+    "targets": [
+      "Immediate rhythm restoration, check K⁺ (>4.0), Mg²⁺ (>2.0), and 12-lead ECG post-conversion (rule out STEMI!)."
+    ],
+    "firstLineAdult": "Stable Monomorphic VT: IV Amiodarone 150 mg in 100 mL D5W over 10 min → infusion 1 mg/min × 6h → 0.5 mg/min × 18h.\nTorsades de Pointes: IV MgSO₄ 2 g in 50 mL NS/D5W over 5–10 min + overdrive pacing/Isoproterenol.",
+    "alternativeTreatment": "IV Procainamide (if no CHF/prolonged QTc) or IV Lidocaine 1–1.5 mg/kg bolus if Amiodarone unavailable.",
+    "linkedDrugIds": [
+      "amiodarone",
+      "adrenaline",
+      "mgso4"
+    ]
+  },
+  {
+    "id": "svt",
+    "name": "Supraventricular Tachycardia (Regular Narrow SVT)",
+    "category": "ER & Critical Care",
+    "source": "AHA ACLS Guidelines",
+    "first5Minutes": [
+      "1. Check stability — if UNSTABLE (hypotension, chest pain, shock) → Synchronized Cardioversion 50–100 J!",
+      "2. STABLE → Modified Valsalva Maneuver FIRST (blow into 10 mL syringe 15 sec → lay flat + passive leg raise 45° — ~40% success!).",
+      "3. If Valsalva fails → Adenosine 6 mg rapid IV push (ante-cubital vein) + 20 mL NS flush!",
+      "4. No conversion in 2 min → Adenosine 12 mg rapid IV push + flush (may repeat 12 mg once)."
+    ],
+    "doNotGive": [
+      "Do NOT give Adenosine in Irregular Wide-Complex Tachycardia (Pre-excited AF) or severe active asthma!"
+    ],
+    "targets": [
+      "Record continuous 12-lead rhythm strip during Adenosine push to unmask underlying atrial flutter if present."
+    ],
+    "firstLineAdult": "Gold Standard: Modified Valsalva → Adenosine 6 mg → 12 mg → 12 mg rapid IV push.",
+    "alternativeTreatment": "If Adenosine contraindicated (severe asthma) or recurs: IV Metoprolol 5 mg slow or IV Diltiazem.",
+    "linkedDrugIds": [
+      "adenosine",
+      "metoprolol"
+    ]
+  },
+  {
+    "id": "rat_killer_poisoning",
+    "name": "Rat Killer Poisoning (Indian ER Critical Split!)",
+    "category": "ER & Critical Care",
+    "source": "Indian Toxicology / MoHFW / ICMR",
+    "first5Minutes": [
+      "1. IDENTIFY THE EXACT PACKET / PASTE IMMEDIATELY! India has 3 completely different rat poisons:",
+      "2. YELLOW PHOSPHORUS (Ratol paste — garlicky odor, smoking stools): Causes delayed FULMINANT LIVER FAILURE (Day 2–5) → Start IV NAC IMMEDIATELY!",
+      "3. ALUMINIUM / ZINC PHOSPHIDE (Celphos / QuickPhos tablets): Lethal shock & arrhythmias → NO WATER LAVAGE (releases lethal phosphine gas!), give Coconut Oil lavage + IV MgSO₄ + Noradrenaline!",
+      "4. SUPERWARFARIN (Bromadiolone cake/pellets): Delayed bleeding (Day 3–7) → Check INR at 24h & 48h, treat coagulopathy with High-Dose Vitamin K1!"
+    ],
+    "doNotGive": [
+      "YELLOW PHOSPHORUS (Ratol): NEVER give oil/milk/fats (dissolves phosphorus & increases lethal absorption!).",
+      "ALUMINIUM/ZINC PHOSPHIDE (Celphos): NEVER do plain water gastric lavage (water + phosphide = deadly Phosphine gas!).",
+      "SUPERWARFARIN: Do NOT give prophylactic Vitamin K1 before checking 48h INR unless active bleeding (masks toxicity)."
+    ],
+    "targets": [
+      "Yellow Phosphorus: Daily LFTs, INR, Bilirubin for 5–7 days; early liver transplant referral if King's College criteria met (INR >6.5 or encephalopathy).",
+      "Phosphide: Continuous ECG, MAP ≥65 (Noradrenaline), correct severe metabolic acidosis."
+    ],
+    "firstLineAdult": "• Yellow Phosphorus (Ratol): Early IV N-Acetylcysteine (NAC 3-bag regimen — even if baseline LFT normal!) + IV Vitamin K 10 mg if INR rises + Lactulose/Rifaximin if encephalopathy.\n• Aluminium/Zinc Phosphide (Celphos): Coconut oil / liquid paraffin gastric lavage (if <1h) + IV MgSO₄ (1 g IV then 1 g q6h for arrhythmia stabilization) + Noradrenaline + Sodium Bicarbonate for severe acidosis.\n• Superwarfarin (Bromadiolone): If INR elevated without bleed → Oral Vitamin K1 10–50 mg BD–TDS (often needed for weeks!). If active bleed → IV Vitamin K1 10 mg + FFP/PCC.",
+    "alternativeTreatment": "Activated charcoal 1 g/kg PO if presentation <1–2 hours with protected airway (helpful for Superwarfarin; limited for Phosphides).",
+    "supportiveCare": [
+      "NEVER discharge a Yellow Phosphorus (Ratol) patient on Day 1 just because they feel fine and LFTs are normal — liver failure peaks Day 3–5!"
+    ],
+    "linkedDrugIds": [
+      "nac",
+      "vitamin_k",
+      "mgso4",
+      "noradrenaline",
+      "lactulose",
+      "rifaximin"
+    ]
+  },
+  {
+    "id": "paracetamol_overdose",
+    "name": "Paracetamol (Acetaminophen) Overdose",
+    "category": "ER & Critical Care",
+    "source": "WHO / Clinical Toxicology",
+    "isParacetamolOverdose": true,
+    "first5Minutes": [
+      "1. Confirm exact dose ingested (>150 mg/kg or >7.5–10 g in adult is toxic!) and exact time since ingestion.",
+      "2. If <4 hours & alert: Activated Charcoal 1 g/kg (50 g adult) PO.",
+      "3. Start IV N-Acetylcysteine (NAC) immediately if >8 hours post-ingestion, staggered overdose, unknown time, or toxic dose (don't wait for lab!).",
+      "4. Check baseline ALT/AST, Bilirubin, INR, Creatinine, and 4-hour serum Paracetamol level if available."
+    ],
+    "doNotGive": [
+      "Do NOT delay NAC beyond 8 hours waiting for a serum Paracetamol level!"
+    ],
+    "targets": [
+      "Complete full 21-hour 3-bag IV NAC course; extend Bag 3 if ALT rising or INR >1.5."
+    ],
+    "firstLineAdult": "Gold Standard: 3-Bag IV N-Acetylcysteine (Enter patient Weight in top strip above to auto-calculate exact mg & mL for all 3 bags!).",
+    "alternativeTreatment": "Oral NAC (only if IV unavailable & no vomiting): 140 mg/kg load, then 70 mg/kg q4h × 17 doses.",
+    "linkedDrugIds": [
+      "nac",
+      "ondansetron"
+    ]
+  },
+  {
+    "id": "scorpion_sting",
+    "name": "Indian Red Scorpion Sting (Autonomic Storm)",
+    "category": "ER & Critical Care",
+    "source": "Bawaskar / Indian Pediatrics Protocol",
+    "first5Minutes": [
+      "1. Look for Autonomic Storm signs: profuse sweating, cold clammy hands/feet, hypersalivation, priapism, hypertension OR pulmonary edema!",
+      "2. Give PLAIN Prazosin 1 mg PO STAT (30 mcg/kg in children) immediately!",
+      "3. Keep patient upright if pulmonary edema + O₂ + IV Dobutamine (if shock/cardiogenic pulmonary edema) + IV NTG if hypertensive pulmonary edema.",
+      "4. Repeat Prazosin every 3 hours until extremities become warm and dry."
+    ],
+    "doNotGive": [
+      "NEVER give Atropine (worsens tachycardia & pulmonary edema!), Steroids, or Antihistamines as primary therapy!",
+      "Do NOT use extended-release Prazosin XL — use PLAIN immediate-release Prazosin!"
+    ],
+    "targets": [
+      "Warm dry extremities, normalizing HR & BP, clear lungs."
+    ],
+    "firstLineAdult": "Gold Standard: PLAIN Prazosin 1 mg PO stat, repeat q3h until warm/dry + Scorpion Antivenom (where available within 6h) + Paracetamol/local lignocaine ring block for pain.",
+    "firstLinePediatric": "PLAIN Prazosin 30 mcg/kg/dose PO stat (e.g., 0.5 mg for 15 kg child), repeat q3h.",
+    "linkedDrugIds": [
+      "prazosin",
+      "dobutamine",
+      "ntg",
+      "paracetamol"
+    ]
+  },
+  {
+    "id": "corrosive_ingestion",
+    "name": "Corrosive (Acid / Toilet Cleaner / Alkali) Ingestion",
+    "category": "ER & Critical Care",
+    "source": "WSES / Indian Toxicology",
+    "first5Minutes": [
+      "1. Assess Airway FIRST — stridor, hoarseness, drooling = impending laryngeal edema → early expert intubation!",
+      "2. Keep strictly NPO (Nothing by mouth) + IV crystalloid hydration + IV Pantoprazole 40 mg q12h + IV Ondansetron.",
+      "3. Chest & Abdominal X-ray (rule out pneumomediastinum / free air under diaphragm = perforation!).",
+      "4. Urgent GI/Surgery consult for Upper GI Endoscopy within 12–24 hours (if no perforation)."
+    ],
+    "doNotGive": [
+      "NEVER induce vomiting, NEVER insert blind NG tube, NEVER do gastric lavage, and NEVER give Activated Charcoal!",
+      "NEVER give neutralizing agents (acid for alkali or baking soda for acid — causes exothermic thermal burn!)."
+    ],
+    "targets": [
+      "Protect airway, rule out perforation, prevent esophageal stricture."
+    ],
+    "firstLineAdult": "NPO + IV Fluids + IV Pantoprazole 40 mg q12h + IV analgesia (Tramadol/Paracetamol). Antibiotics ONLY if suspected perforation/mediastinitis (IV Pip-Tazo or Ceftriaxone + Metronidazole).",
+    "linkedDrugIds": [
+      "pantoprazole",
+      "ondansetron",
+      "paracetamol",
+      "tramadol",
+      "ceftriaxone"
+    ]
+  },
+  {
+    "id": "paraquat_poisoning",
+    "name": "Paraquat (Herbicide) Poisoning",
+    "category": "ER & Critical Care",
+    "source": "Indian Toxicology / Critical Care",
+    "first5Minutes": [
+      "1. DO NOT GIVE ROUTINE SUPPLEMENTAL OXYGEN! (Oxygen fuels Paraquat free-radical pulmonary fibrosis! Give O₂ ONLY if SpO₂ <88% for comfort.)",
+      "2. Decontaminate immediately (<1–2h): Activated Charcoal 1 g/kg PO (or Fuller's Earth).",
+      "3. Aggressive IV fluid hydration (protects kidneys — AKI occurs Day 1–3) + oral/IV analgesia for painful oral ulcers ('Paraquat tongue').",
+      "4. Early ICU / Nephrology referral (hemoperfusion within 4h if available; immunosuppression pulse IV Methylprednisolone + Cyclophosphamide + NAC per ICU protocol)."
+    ],
+    "doNotGive": [
+      "NEVER give high-flow O₂ if SpO₂ ≥88% — dramatically accelerates lethal lung fibrosis!"
+    ],
+    "targets": [
+      "Monitor Creatinine, LFTs, SpO₂, and Chest X-ray daily."
+    ],
+    "firstLineAdult": "Activated Charcoal (<2h) + IV Fluids + IV NAC + Pulse IV Methylprednisolone 1 g OD × 3 days + IV Cyclophosphamide (per ICU toxicology protocol).",
+    "linkedDrugIds": [
+      "nac",
+      "pantoprazole",
+      "paracetamol"
+    ]
+  },
+  {
+    "id": "ischemic_stroke",
+    "name": "Acute Ischemic Stroke (Thrombolysis Window)",
+    "category": "ER & Critical Care",
+    "source": "AHA/ASA Ischemic Stroke Guidelines",
+    "first5Minutes": [
+      "1. Exact 'Last Known Well' time (Window: IV Thrombolysis <4.5 hrs; Mechanical Thrombectomy up to 24 hrs).",
+      "2. Check capillary Blood Glucose STAT (hypoglycemia is the #1 stroke mimic!).",
+      "3. Urgent Non-Contrast CT Brain (<20 min) to rule out Hemorrhage.",
+      "4. Check BP rules strictly before giving ANY antihypertensive!"
+    ],
+    "doNotGive": [
+      "Do NOT lower BP if NOT receiving thrombolysis UNLESS BP >220/120 mmHg! (Permissive hypertension saves the penumbra!)",
+      "Do NOT give Aspirin before CT Brain rules out hemorrhage (and hold Aspirin for 24h after IV tPA/Tenecteplase)."
+    ],
+    "targets": [
+      "If tPA/Tenecteplase candidate: lower BP gently to <185/110 (maintain <180/105) using IV Labetalol.",
+      "If NOT thrombolysis candidate: keep permissive hypertension up to 220/120 mmHg."
+    ],
+    "firstLineAdult": "1. Within 4.5h & eligible: IV Tenecteplase 0.25 mg/kg (max 25 mg) single bolus OR IV Alteplase 0.9 mg/kg.\n2. Not eligible (after CT rules out bleed): Aspirin 300 mg stat (then 75–150 mg OD) + Atorvastatin 40–80 mg OD (+ Clopidogrel × 21 days for minor stroke/high-risk TIA).",
+    "alternativeTreatment": "Swallow screen BEFORE any oral tablet/water (give via NG tube or rectal if dysphagia).",
+    "linkedDrugIds": [
+      "aspirin",
+      "clopidogrel",
+      "atorvastatin",
+      "labetalol"
+    ]
+  },
+  {
+    "id": "hypertensive_emergency",
+    "name": "Hypertensive Emergency vs. Urgency",
+    "category": "ER & Critical Care",
+    "source": "AHA/ACC / ESC Hypertension",
+    "first5Minutes": [
+      "1. Look for ACUTE TARGET ORGAN DAMAGE (Stroke, Encephalopathy, ACS, Pulmonary Edema, Aortic Dissection, Eclampsia, Acute AKI).",
+      "2. NO organ damage (= Hypertensive Urgency): DO NOT give IV drugs or sublingual Nifedipine! Restart/adjust oral meds & lower BP over 24–48h.",
+      "3. YES organ damage (= Emergency): Admit ICU & start titratable IV agent."
+    ],
+    "doNotGive": [
+      "NEVER give Sublingual Nifedipine capsules (causes unpredictable precipitous BP crash → watershed stroke/MI!).",
+      "Do NOT drop MAP by >25% in the first hour (except Aortic Dissection: SBP <120 & HR <60 immediately!)."
+    ],
+    "targets": [
+      "General Emergency: Reduce MAP by max 20–25% in 1st hour → 160/100 over next 2–6 hours."
+    ],
+    "firstLineAdult": "• Pulmonary Edema / ACS: IV Nitroglycerin (NTG) 5–200 mcg/min + IV Furosemide.\n• Stroke / Eclampsia / Aortic Dissection: IV Labetalol 20 → 40 → 80 mg bolus or 0.5–2 mg/min infusion.\n• Hypertensive Urgency (OPD): Oral Amlodipine 5–10 mg or Telmisartan 40 mg + quiet rest 30 min.",
+    "linkedDrugIds": [
+      "labetalol",
+      "ntg",
+      "furosemide",
+      "amlodipine",
+      "telmisartan"
+    ]
+  },
+  {
+    "id": "adhf",
+    "name": "Acute Decompensated Heart Failure (Pulmonary Edema)",
+    "category": "ER & Critical Care",
+    "source": "ESC / AHA Heart Failure",
+    "first5Minutes": [
+      "1. Sit patient UPRIGHT + O₂ / NIV (CPAP or BiPAP — dramatically reduces intubation need!).",
+      "2. Check BP: Hypertensive pulmonary edema (SBP >140) → High-dose IV NTG + IV Furosemide!",
+      "3. Normotensive wet → IV Furosemide 40 mg (or 2× home daily oral dose IV).",
+      "4. Cold & Hypotensive (Cardiogenic Shock, SBP <90) → IV Dobutamine ± Noradrenaline (NO NTG!)."
+    ],
+    "doNotGive": [
+      "NEVER give IV Beta-blockers or NSAIDs in acute wet pulmonary edema; avoid Morphine routinely."
+    ],
+    "targets": [
+      "Spot urine output >100–150 mL/hr after IV loop diuretic; relieve dyspnea & hypoxia."
+    ],
+    "firstLineAdult": "IV Furosemide 40–80 mg bolus (double if inadequate urine output at 2h) + IV NTG (if SBP >110) + NIV.\nDischarge GDMT (4 Pillars for HFrEF): ARNI/ACEi (Enalapril) + Beta-blocker (Metoprolol XL) + Spironolactone + SGLT2i (Empagliflozin/Dapagliflozin).",
+    "linkedDrugIds": [
+      "furosemide",
+      "ntg",
+      "dobutamine",
+      "enalapril",
+      "metoprolol",
+      "spironolactone",
+      "empagliflozin"
+    ]
+  },
+  {
+    "id": "copd_exacerbation",
+    "name": "COPD Acute Exacerbation",
+    "category": "Daily OPD & Ward",
+    "source": "GOLD 2025 Guidelines",
+    "doNotGive": [
+      "NEVER give high-flow 100% O₂ blindly — keep SpO₂ strictly 88–92% (Venturi mask 24–28%) to avoid hypercapnic CO₂ narcosis!"
+    ],
+    "targets": [
+      "Target SpO₂ 88–92%; check ABG if drowsy/tachypneic → early NIV (BiPAP) if pH <7.35 & pCO₂ >45!"
+    ],
+    "firstLineAdult": "1. Controlled O₂ (SpO₂ 88–92%).\n2. Nebulized Salbutamol 2.5 mg + Ipratropium 500 mcg q4–6h.\n3. Oral Prednisolone 40 mg PO OD × 5 days (equally effective to IV!).\n4. Antibiotics × 5 days IF purulent sputum + increased volume/dyspnea (or NIV): Amox-Clav 625 mg TDS OR Doxycycline 100 mg BD OR Azithromycin.",
+    "alternativeTreatment": "If Pseudomonas risk (severe COPD/frequent admissions): IV Pip-Tazo or Levofloxacin.",
+    "linkedDrugIds": [
+      "salbutamol",
+      "prednisolone",
+      "amox_clav",
+      "doxycycline",
+      "azithromycin"
+    ]
+  },
+  {
+    "id": "acute_gastroenteritis",
+    "name": "Acute Gastroenteritis (WHO Plan A / B / C)",
+    "category": "OBG & Pediatrics",
+    "source": "WHO / IAP India Guidelines",
+    "doNotGive": [
+      "Do NOT prescribe routine antibiotics (Ciprofloxacin/Ofloxacin/Metronidazole) for watery viral diarrhea!",
+      "NEVER give Loperamide to children or in bloody/febrile dysentery!"
+    ],
+    "targets": [
+      "Assess dehydration: None (Plan A — home ORS), Some (Plan B — 75 mL/kg ORS over 4h), Severe/Shock (Plan C — IV RL 100 mL/kg)."
+    ],
+    "firstLineAdult": "WHO Low-Osmolarity ORS + continue feeding + Ondansetron 4 mg if persistent vomiting.\nAntibiotics ONLY if bloody stools (dysentery) or cholera: Azithromycin 500 mg OD × 3d (or Doxycycline 300 mg stat for cholera).",
+    "firstLinePediatric": "ORS (Plan A/B) + Zinc (<6 mo: 10 mg OD; ≥6 mo: 20 mg OD × 14 days) + single-dose Ondansetron 0.15 mg/kg if vomiting blocks ORS.",
+    "dischargeRedFlags": "Return if sunken eyes, lethargy/unable to drink, blood in stool, high fever, or no urine for 6–8 hours.",
+    "linkedDrugIds": [
+      "ors_zinc",
+      "ondansetron",
+      "azithromycin",
+      "doxycycline"
+    ]
+  },
+  {
+    "id": "hypoglycemia",
+    "name": "Acute Hypoglycemia (BG <70 mg/dL)",
+    "category": "ER & Critical Care",
+    "source": "ADA Guidelines",
+    "first5Minutes": [
+      "1. CONSCIOUS & ABLE TO SWALLOW → Rule of 15: Give 15–20 g fast oral glucose (3–4 tsp sugar / glucose powder in water / 150 mL juice) → recheck BG in 15 min!",
+      "2. UNCONSCIOUS / SEIZING / UNABLE TO SWALLOW → IV Dextrose immediately: 50 mL of 50% Dextrose (or 100 mL of 25% Dextrose) IV slow!",
+      "3. Pediatric IV Dextrose: 2 mL/kg of 10% Dextrose (D10W) IV!",
+      "4. Give IV Thiamine 100 mg BEFORE/WITH Dextrose if alcoholic/malnourished (prevents Wernicke encephalopathy!)."
+    ],
+    "doNotGive": [
+      "NEVER discharge a Sulfonylurea (Glimepiride) hypoglycemia patient after 1 dextrose bolus — admit & observe 24 hours (recurrent delayed drops!)."
+    ],
+    "targets": [
+      "Restore BG >100 mg/dL; feed complex meal once alert; review & reduce offending insulin/sulfonylurea."
+    ],
+    "firstLineAdult": "Conscious: 15–20 g oral glucose. Unconscious: 25 g IV Dextrose (100 mL D25W or 50 mL D50W) → D10W infusion if Sulfonylurea overdose.",
+    "linkedDrugIds": [
+      "glimepiride",
+      "insulin_regular"
+    ]
+  },
+  {
+    "id": "leptospirosis",
+    "name": "Leptospirosis (Monsoon / Flood Fever)",
+    "category": "Tropical & Infectious",
+    "source": "NCDC India / WHO",
+    "doNotGive": [
+      "Do NOT wait for IgM serology in severe Weil's disease (jaundice + AKI + conjunctival suffusion + calf tenderness)."
+    ],
+    "targets": [
+      "Watch for Weil's syndrome (AKI, hyperbilirubinemia, pulmonary hemorrhage, myocarditis); maintain euvolemia."
+    ],
+    "firstLineAdult": "Mild OPD: Doxycycline 100 mg PO BD × 7 days.\nSevere / Hospitalized (Weil's): IV Ceftriaxone 1–2 g IV OD × 7 days (or IV Penicillin G 1.5 MU q6h).",
+    "alternativeTreatment": "Pregnancy / Children: Azithromycin 500 mg PO OD × 3–5 days (or Amoxicillin 500 mg TDS) for mild; IV Ceftriaxone for severe.",
+    "linkedDrugIds": [
+      "doxycycline",
+      "ceftriaxone",
+      "azithromycin"
+    ]
+  },
+  {
+    "id": "febrile_seizures",
+    "name": "Pediatric Febrile Seizures & Croup / AOM",
+    "category": "OBG & Pediatrics",
+    "source": "IAP India Guidelines",
+    "doNotGive": [
+      "Do NOT start daily prophylactic Phenytoin/Valproate for Simple Febrile Seizures!",
+      "Do NOT force anything into the child's mouth during a fit."
+    ],
+    "targets": [
+      "Simple febrile seizure: 6 mo–5 yrs, generalized, <15 min, once in 24h, quick recovery. Rule out meningitis if <12 mo or neck stiffness!"
+    ],
+    "firstLineAdult": "• Active Seizure >5 min: IV Lorazepam 0.1 mg/kg (or Intranasal/IM Midazolam 0.2 mg/kg).\n• Fever comfort: Paracetamol 15 mg/kg/dose q6h (tepid sponging; treat underlying focus).\n• Croup (Barking cough + stridor): Single-dose Dexamethasone 0.6 mg/kg PO/IM (max 16 mg) + Nebulized Adrenaline if stridor at rest.\n• Acute Otitis Media: High-dose Amox-Clav 80–90 mg/kg/day divided BD × 5–7d.",
+    "dischargeRedFlags": "Counsel parents calmly: simple febrile seizures do NOT cause brain damage; return if fit >5 min, repeat fit in 24h, or child stays drowsy.",
+    "linkedDrugIds": [
+      "lorazepam",
+      "midazolam",
+      "paracetamol",
+      "dexamethasone",
+      "amox_clav"
+    ]
+  },
+  {
+    "id": "iron_deficiency_anemia",
+    "name": "Iron Deficiency Anemia (Anemia Mukt Bharat)",
+    "category": "Daily OPD & Ward",
+    "source": "MoHFW Anemia Mukt Bharat / WHO",
+    "doNotGive": [
+      "Do NOT give IV Iron in 1st trimester pregnancy or active systemic sepsis!"
+    ],
+    "targets": [
+      "Expect Hb rise ~1–2 g/dL every 3–4 weeks; continue oral iron for 3 FULL MONTHS after Hb normalizes to refill ferritin stores!"
+    ],
+    "firstLineAdult": "Gold Standard (Mild-Moderate): Elemental Iron 60–100 mg PO OD (or alternate day for better absorption!) + Vitamin C + Deworming (Albendazole 400 mg single dose in non-1st-trimester).\nSevere / Intolerant / Late Pregnancy (Hb 7–9): IV Ferric Carboxymaltose (FCM) or Iron Sucrose (Ganzoni formula).",
+    "firstLinePediatric": "Elemental Iron 3–6 mg/kg/day PO OD–BD + Albendazole (>1 yr).",
+    "pediatricCalc": {
+      "drugLabel": "Elemental Iron (Pediatric)",
+      "mgPerKgPerDose": 3.0,
+      "frequencyLabel": "PO OD (up to 6 mg/kg/day)",
+      "maxSingleDoseMg": 60.0
+    },
+    "linkedDrugIds": [
+      "ferrous_sulfate",
+      "albendazole"
     ]
   }
 ]

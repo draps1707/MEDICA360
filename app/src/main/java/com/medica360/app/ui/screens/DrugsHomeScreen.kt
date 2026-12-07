@@ -101,10 +101,17 @@ fun DrugsHomeScreen(
     }
 
     val scoreShortcuts = listOf(
-        "CKD-EPI (eGFR)", "Cockcroft-Gault (CrCl)", "Child-Pugh", "MELD-Na",
-        "CHA2DS2-VASc", "HAS-BLED", "CURB-65", "Wells DVT", "Wells PE",
-        "HEART Score", "Centor / McIsaac", "qSOFA & MAP", "GCS", "QTc",
-        "Corrected Ca / Na", "Anion Gap", "BMI & BSA", "Steroid Converter"
+        "CKD-EPI (eGFR 2021)", "Cockcroft-Gault (CrCl)", "Child-Pugh Score",
+        "ABG 3-Step Quick Interpreter", "Pediatric Emergency Tape (Broselow)",
+        "Safest Drugs (CKD / Cirrhosis / Preg) + SADMANS", "MELD-Na Score",
+        "CHA₂DS₂-VASc Score", "HAS-BLED Score", "CURB-65 Score",
+        "Glasgow-Blatchford (UGI Bleed)", "EDD & Gestational Age (OBG)",
+        "APGAR Score (Newborn)", "Bishop Score (Induction)",
+        "Free Water Deficit (Hypernatremia)", "Wells' Criteria (DVT)",
+        "Wells' Criteria (PE)", "HEART Score", "Centor / McIsaac Score",
+        "qSOFA & MAP", "Glasgow Coma Scale (GCS)", "Corrected Calcium & Sodium",
+        "Anion Gap (Albumin-Corrected)", "QTc Calculator", "BMI & BSA",
+        "Steroid & Loop Diuretic Converter"
     )
     val matchedScores = remember(q) {
         if (q.isBlank()) emptyList()

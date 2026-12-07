@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -48,6 +49,7 @@ import com.medica360.app.ui.components.PatientContextStrip
 import com.medica360.app.ui.components.SectionCard
 import com.medica360.app.ui.components.StatusPill
 import com.medica360.app.ui.theme.DangerRed
+import com.medica360.app.ui.theme.SafeGreen
 
 @Composable
 fun DripsFluidsScreen(
@@ -60,7 +62,7 @@ fun DripsFluidsScreen(
     onUpdatePatient: (PatientContext) -> Unit,
     onOpenDrug: (Drug) -> Unit
 ) {
-    var subTab by remember { mutableIntStateOf(0) } // 0=Drips, 1=IV Fluids, 2=Vaccines, 3=Interactions
+    var subTab by remember { mutableIntStateOf(0) } // 0=Drips, 1=IV Fluids & O2, 2=Vaccines & NSI PEP, 3=Rx Interactions
     val scroll = rememberScrollState()
 
     Column(
@@ -78,8 +80,8 @@ fun DripsFluidsScreen(
                 .horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            listOf("ICU Drips", "IV Fluids", "Vaccines", "Interactions").forEachIndexed { idx, label ->
-                FilterChip(selected = subTab == idx, onClick = { subTab = idx }, label = { Text(label, fontSize = 12.5.sp) })
+            listOf("ICU Drips", "IV Fluids & O₂", "Vaccines & PEP", "Rx Interactions").forEachIndexed { idx, label ->
+                FilterChip(selected = subTab == idx, onClick = { subTab = idx }, label = { Text(label, fontSize = 12.sp) })
             }
         }
 
@@ -112,9 +114,9 @@ fun DripsFluidsScreen(
                 }
             }
 
-            // ==================== 1. IV FLUID CALCULATOR + FLUID OF CHOICE ====================
+            // ==================== 1. IV FLUIDS & OXYGEN ====================
             1 -> {
-                var mode by remember { mutableIntStateOf(0) } // 0=Daily Volume, 1=Pediatric 4-2-1, 2=Burns Parkland
+                var mode by remember { mutableIntStateOf(0) }
                 var dailyMlText by remember { mutableStateOf("2000") }
                 var wtText by remember(patient.weightKg) {
                     mutableStateOf(patient.weightKg?.let { ClinicalCalculators.fmt(it, 1) } ?: "20")
@@ -176,7 +178,7 @@ fun DripsFluidsScreen(
                             )
                             Spacer(Modifier.height(6.dp))
                             Text(
-                                "Parkland 1st 8 hrs (Half): ${ClinicalCalculators.fmt(first8Hr, 0)} mL/hr RL  |  Next 16 hrs: ${ClinicalCalculators.fmt(first8Hr / 2.0, 0)} mL/hr",
+                                "Parkland 1st 8h (Half): ${ClinicalCalculators.fmt(first8Hr, 0)} mL/hr RL  |  Next 16h: ${ClinicalCalculators.fmt(first8Hr / 2.0, 0)} mL/hr",
                                 fontFamily = FontFamily.Monospace,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 12.5.sp,
@@ -203,6 +205,21 @@ fun DripsFluidsScreen(
                     }
                 }
 
+                // OXYGEN DELIVERY & TARGET SpO2 MINI-CARD
+                SectionCard("OXYGEN DELIVERY DEVICES & TARGET SpO₂") {
+                    Text("Targets: Normal 94–98%  |  COPD / CO₂ Retainers 88–92%  |  Paraquat: O₂ ONLY if <88%", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.height(6.dp))
+                    listOf(
+                        "Nasal Cannula" to "1–6 L/min → FiO₂ 24–44% (mild hypoxia)",
+                        "Simple Face Mask" to "5–10 L/min → FiO₂ 40–60% (min 5 L/min to flush CO₂)",
+                        "Venturi Mask" to "Fixed 24% / 28% / 35% / 40% (BEST for COPD!)",
+                        "Non-Rebreather (NRBM)" to "10–15 L/min → FiO₂ 80–95% (ER/Shock/Anaphylaxis)",
+                        "NIV (CPAP / BiPAP)" to "Acute Pulmonary Edema (CPAP) & COPD Hypercapnia pH <7.35 (BiPAP)"
+                    ).forEach { (dev, info) ->
+                        Text("• $dev: $info", fontSize = 12.5.sp, modifier = Modifier.padding(vertical = 2.dp))
+                    }
+                }
+
                 SectionCard("IV FLUID OF CHOICE BY CONDITION") {
                     fluidProtocols.forEachIndexed { idx, fp ->
                         if (idx > 0) HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
@@ -215,7 +232,7 @@ fun DripsFluidsScreen(
                 }
             }
 
-            // ==================== 2. VACCINES (NIS + ADULT + RABIES RIG) ====================
+            // ==================== 2. VACCINES & PEP (NIS + ADULT + RABIES + NSI HIV/HEPB) ====================
             2 -> {
                 var vacFilter by remember { mutableStateOf("NIS") }
                 var rigWt by remember(patient.weightKg) {
@@ -223,8 +240,8 @@ fun DripsFluidsScreen(
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("NIS" to "India NIS (Child)", "ADULT" to "Adult Vaccines", "PEP" to "Rabies & Tetanus").forEach { (k, lbl) ->
-                        FilterChip(selected = vacFilter == k, onClick = { vacFilter = k }, label = { Text(lbl, fontSize = 12.sp) })
+                    listOf("NIS" to "India NIS (Child)", "ADULT" to "Adult Vaccines", "PEP" to "Rabies · Tetanus · NSI").forEach { (k, lbl) ->
+                        FilterChip(selected = vacFilter == k, onClick = { vacFilter = k }, label = { Text(lbl, fontSize = 11.5.sp) })
                     }
                 }
 
@@ -262,47 +279,106 @@ fun DripsFluidsScreen(
                 }
             }
 
-            // ==================== 3. OFFLINE DRUG INTERACTION CHECKER ====================
+            // ==================== 3. MULTI-DRUG PRESCRIPTION INTERACTION CHECKER ====================
             3 -> {
+                var selectedRx by remember { mutableStateOf(setOf<String>()) }
                 var iQuery by remember { mutableStateOf("") }
+
+                val quickRxDrugs = listOf(
+                    "Telmisartan", "Enalapril", "Spironolactone", "Ibuprofen", "Diclofenac",
+                    "Azithromycin", "Ondansetron", "Ciprofloxacin", "Amiodarone", "Warfarin",
+                    "Apixaban", "Clopidogrel", "Metronidazole", "Fluconazole", "Meropenem",
+                    "Valproate", "Vancomycin", "Piperacillin-Tazobactam", "Linezolid",
+                    "Metformin", "Doxycycline", "Levothyroxine", "Ferrous Sulfate", "Co-trimoxazole"
+                )
+
+                SectionCard(
+                    title = "MULTI-DRUG PRESCRIPTION CHECKER",
+                    trailing = {
+                        if (selectedRx.isNotEmpty()) {
+                            TextButton(onClick = { selectedRx = emptySet() }) { Text("Clear (${selectedRx.size})", fontSize = 12.sp) }
+                        }
+                    }
+                ) {
+                    Text("Tap 2+ drugs on your patient's chart to check pairwise red-flag interactions:", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(6.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        quickRxDrugs.forEach { dName ->
+                            val picked = selectedRx.contains(dName)
+                            FilterChip(
+                                selected = picked,
+                                onClick = {
+                                    selectedRx = if (picked) selectedRx - dName else selectedRx + dName
+                                },
+                                label = { Text(dName, fontSize = 11.5.sp) }
+                            )
+                        }
+                    }
+                    if (selectedRx.size >= 2) {
+                        val rxHits = interactions.filter { inter ->
+                            val hitA = selectedRx.any { s -> inter.drugA.contains(s, ignoreCase = true) || s.contains(inter.drugA, ignoreCase = true) }
+                            val hitB = selectedRx.any { s -> inter.drugB.contains(s, ignoreCase = true) || s.contains(inter.drugB, ignoreCase = true) }
+                            hitA && hitB
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        if (rxHits.isEmpty()) {
+                            Text("No major interactions flagged among selected ${selectedRx.size} drugs in offline table.", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, color = SafeGreen)
+                        } else {
+                            Text("${rxHits.size} INTERACTION(S) DETECTED:", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = DangerRed)
+                            Spacer(Modifier.height(4.dp))
+                            rxHits.forEach { inter ->
+                                InteractionRowCard(inter, isDark)
+                                Spacer(Modifier.height(6.dp))
+                            }
+                        }
+                    }
+                }
+
                 OutlinedTextField(
                     value = iQuery,
                     onValueChange = { iQuery = it },
-                    placeholder = { Text("Filter drug (e.g., Meropenem, Telmisartan, Azithromycin…)", fontSize = 13.5.sp) },
+                    placeholder = { Text("Or search all ${interactions.size} offline interactions…", fontSize = 13.5.sp) },
                     leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
                 val q = iQuery.trim().lowercase()
-                val shown = interactions.filter {
+                interactions.filter {
                     q.isBlank() || it.drugA.lowercase().contains(q) || it.drugB.lowercase().contains(q) || it.effect.lowercase().contains(q)
-                }
-                shown.forEach { inter ->
-                    Surface(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(11.dp),
-                        color = MaterialTheme.colorScheme.surface,
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
-                    ) {
-                        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text("${inter.drugA}  +  ${inter.drugB}", fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
-                                Spacer(Modifier.width(6.dp))
-                                StatusPill(inter.severity, inter.severity, isDark)
-                            }
-                            Text(inter.effect, fontSize = 12.5.sp)
-                            Text("Action: ${inter.action}", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
-                        }
-                    }
+                }.forEach { inter ->
+                    InteractionRowCard(inter, isDark)
                 }
             }
         }
         Spacer(Modifier.height(20.dp))
+    }
+}
+
+@Composable
+private fun InteractionRowCard(inter: DrugInteraction, isDark: Boolean) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(11.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+    ) {
+        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text("${inter.drugA}  +  ${inter.drugB}", fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                Spacer(Modifier.width(6.dp))
+                StatusPill(inter.severity, inter.severity, isDark)
+            }
+            Text(inter.effect, fontSize = 12.5.sp)
+            Text("Action: ${inter.action}", fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary)
+        }
     }
 }
 
