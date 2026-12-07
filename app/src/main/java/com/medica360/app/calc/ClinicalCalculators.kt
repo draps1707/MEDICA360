@@ -49,8 +49,11 @@ object ClinicalCalculators {
 
     fun fmt(value: Double, decimals: Int = 1): String {
         if (value.isNaN() || value.isInfinite()) return "—"
-        return String.format("%.${decimals}f", value).let {
-            if (decimals > 0 && it.endsWith(".0")) it.dropLast(2) else it
+        val formatted = String.format(java.util.Locale.US, "%.${decimals}f", value)
+        return if (decimals > 0 && formatted.contains('.')) {
+            formatted.trimEnd('0').trimEnd('.')
+        } else {
+            formatted
         }
     }
 
