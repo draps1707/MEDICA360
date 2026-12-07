@@ -89,7 +89,8 @@ fun Medica360App(repo: MedicaRepository) {
     var favorites by remember { mutableStateOf(repo.getFavorites()) }
     var personalNotes by remember { mutableStateOf(repo.getPersonalNotes()) }
     var recentKeys by remember { mutableStateOf(repo.getRecentKeys()) }
-    var onlineApiKey by remember { mutableStateOf(repo.getOnlineApiKey()) }
+    var geminiApiKey by remember { mutableStateOf(repo.getGeminiApiKey()) }
+    var groqApiKey by remember { mutableStateOf(repo.getGroqApiKey()) }
 
     var activeDrug by remember { mutableStateOf<Drug?>(null) }
     var activeProtocol by remember { mutableStateOf<Protocol?>(null) }
@@ -237,7 +238,8 @@ fun Medica360App(repo: MedicaRepository) {
                                 pendingScoreJump = scoreName
                                 currentTab = 2
                             },
-                            onlineApiKey = onlineApiKey,
+                            geminiApiKey = geminiApiKey,
+                            groqApiKey = groqApiKey,
                             onOnlineDrugSaved = { fetched ->
                                 repo.saveOnlineDrugPermanently(fetched)
                                 allDrugs = repo.getAllDrugs()
@@ -253,7 +255,8 @@ fun Medica360App(repo: MedicaRepository) {
                         ProtocolsListScreen(
                             protocols = allProtocols,
                             patient = patient,
-                            onlineApiKey = onlineApiKey,
+                            geminiApiKey = geminiApiKey,
+                            groqApiKey = groqApiKey,
                             isDark = isDark,
                             onUpdatePatient = { patient = it },
                             onOpenProtocol = { recentKeys = repo.recordRecent("proto:${it.id}"); activeProtocol = it },
@@ -422,26 +425,37 @@ fun Medica360App(repo: MedicaRepository) {
                             }
 
                             else -> {
+                                var gDraft by remember { mutableStateOf(geminiApiKey) }
+                                var qDraft by remember { mutableStateOf(groqApiKey) }
                                 Text(
-                                    "100% Optional: Paste a free Google AI Studio (Gemini: AIza…) or Groq (gsk_…) API key so rare disease lookups build full structured 1st-line/2nd-line protocol cards. Leave blank to use free NIH MedlinePlus.",
+                                    "Dual-Key Auto-Failover: Paste both free keys. Rare disease lookups try Gemini first, auto-failover to Groq if busy, and fall back to free NIH MedlinePlus. Every result saves permanently offline.",
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 OutlinedTextField(
-                                    value = if (field1.isBlank() && onlineApiKey.isNotBlank()) onlineApiKey else field1,
-                                    onValueChange = { field1 = it },
-                                    label = { Text("Optional Gemini / Groq API Key") },
+                                    value = gDraft,
+                                    onValueChange = { gDraft = it },
+                                    label = { Text("Gemini API Key (AIza…)") },
+                                    singleLine = true,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                OutlinedTextField(
+                                    value = qDraft,
+                                    onValueChange = { qDraft = it },
+                                    label = { Text("Groq API Key (gsk_…)") },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth()
                                 )
                                 Button(
                                     onClick = {
-                                        repo.setOnlineApiKey(field1)
-                                        onlineApiKey = repo.getOnlineApiKey()
-                                        statusMsg = if (onlineApiKey.isBlank()) "Key cleared — using free NIH MedlinePlus." else "Optional API key saved privately on this phone!"
+                                        repo.setGeminiApiKey(gDraft)
+                                        repo.setGroqApiKey(qDraft)
+                                        geminiApiKey = repo.getGeminiApiKey()
+                                        groqApiKey = repo.getGroqApiKey()
+                                        statusMsg = "Saved! Gemini: ${if (geminiApiKey.isNotBlank()) "Active" else "Off"} · Groq: ${if (groqApiKey.isNotBlank()) "Active" else "Off"}"
                                     },
                                     modifier = Modifier.fillMaxWidth()
-                                ) { Text("Save Key") }
+                                ) { Text("Save Both Keys") }
                             }
                         }
 

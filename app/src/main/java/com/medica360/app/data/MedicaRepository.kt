@@ -171,11 +171,11 @@ class MedicaRepository(private val context: Context) {
         customProtocolsFile.writeText(json.encodeToString(current))
     }
 
-    fun getOnlineApiKey(): String = prefs.getString("optional_ai_api_key", "") ?: ""
+    fun getGeminiApiKey(): String = prefs.getString("gemini_api_key", "") ?: ""
+    fun setGeminiApiKey(key: String) { prefs.edit().putString("gemini_api_key", key.trim()).apply() }
 
-    fun setOnlineApiKey(key: String) {
-        prefs.edit().putString("optional_ai_api_key", key.trim()).apply()
-    }
+    fun getGroqApiKey(): String = prefs.getString("groq_api_key", "") ?: ""
+    fun setGroqApiKey(key: String) { prefs.edit().putString("groq_api_key", key.trim()).apply() }
 
     fun isDarkTheme(): Boolean = prefs.getBoolean("amoled_dark", false)
 

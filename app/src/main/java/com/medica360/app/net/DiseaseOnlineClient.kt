@@ -21,19 +21,23 @@ object DiseaseOnlineClient {
 
     private val json = Json { ignoreUnknownKeys = true }
 
-    suspend fun fetchDiseaseOnline(query: String, optionalApiKey: String = ""): Result<Protocol> = withContext(Dispatchers.IO) {
+    suspend fun fetchDiseaseOnline(
+        query: String,
+        geminiApiKey: String = "",
+        groqApiKey: String = ""
+    ): Result<Protocol> = withContext(Dispatchers.IO) {
         val clean = query.trim()
         if (clean.isBlank()) return@withContext Result.failure(IllegalArgumentException("Enter a disease or condition name."))
 
-        val key = optionalApiKey.trim()
-        // 1. If user saved an optional free Gemini or Groq API key, generate full structured MEDICA360 protocol
-        if (key.isNotBlank()) {
-            val aiRes = if (key.startsWith("gsk_")) {
-                fetchViaGroq(clean, key)
-            } else {
-                fetchViaGemini(clean, key)
-            }
-            if (aiRes.isSuccess) return@withContext aiRes
+        // 1. Try Gemini first (strongest structured medical formatting)
+        if (geminiApiKey.trim().isNotBlank()) {
+            val gRes = fetchViaGemini(clean, geminiApiKey.trim())
+            if (gRes.isSuccess) return@withContext gRes
+        }
+        // 2. Automatic Failover to Groq (ultra-fast Llama 3.3 70B)
+        if (groqApiKey.trim().isNotBlank()) {
+            val qRes = fetchViaGroq(clean, groqApiKey.trim())
+            if (qRes.isSuccess) return@withContext qRes
         }
 
         // 2. Zero-Setup Free Fallback: NIH MedlinePlus Health Topics API -> Wikipedia Medical Summary API

@@ -72,7 +72,8 @@ import com.medica360.app.ui.theme.DangerRedBgLight
 fun ProtocolsListScreen(
     protocols: List<Protocol>,
     patient: PatientContext,
-    onlineApiKey: String,
+    geminiApiKey: String,
+    groqApiKey: String,
     isDark: Boolean,
     onUpdatePatient: (PatientContext) -> Unit,
     onOpenProtocol: (Protocol) -> Unit,
@@ -165,8 +166,8 @@ fun ProtocolsListScreen(
                         Column(modifier = Modifier.padding(14.dp)) {
                             Text("Disease not in your offline vault?", fontWeight = FontWeight.Bold, fontSize = 14.sp)
                             Text(
-                                if (onlineApiKey.isNotBlank()) "Fetch structured protocol for "${query.trim()}" online — saves permanently offline."
-                                else "Fetch official NIH MedlinePlus / medical summary for "${query.trim()}" — saves permanently offline.",
+                                if (geminiApiKey.isNotBlank() || groqApiKey.isNotBlank()) "Fetch structured protocol for '${query.trim()}' (Gemini/Groq) — saves permanently offline."
+                                else "Fetch official NIH MedlinePlus / medical summary for '${query.trim()}' — saves permanently offline.",
                                 fontSize = 12.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -180,7 +181,7 @@ fun ProtocolsListScreen(
                                     isFetching = true
                                     fetchError = null
                                     scope.launch {
-                                        val res = DiseaseOnlineClient.fetchDiseaseOnline(query.trim(), onlineApiKey)
+                                        val res = DiseaseOnlineClient.fetchDiseaseOnline(query.trim(), geminiApiKey, groqApiKey)
                                         isFetching = false
                                         res.onSuccess { fetched ->
                                             onOnlineProtocolSaved(fetched)

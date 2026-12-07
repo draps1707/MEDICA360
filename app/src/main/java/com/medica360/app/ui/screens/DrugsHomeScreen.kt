@@ -67,7 +67,8 @@ fun DrugsHomeScreen(
     onOpenDrug: (Drug) -> Unit,
     onOpenProtocol: (Protocol) -> Unit,
     onJumpToScores: (String) -> Unit,
-    onlineApiKey: String,
+    geminiApiKey: String,
+    groqApiKey: String,
     onOnlineDrugSaved: (Drug) -> Unit,
     onOnlineProtocolSaved: (Protocol) -> Unit
 ) {
@@ -295,7 +296,7 @@ fun DrugsHomeScreen(
                                     isFetching = true
                                     fetchError = null
                                     scope.launch {
-                                        val res = DiseaseOnlineClient.fetchDiseaseOnline(query.trim(), onlineApiKey)
+                                        val res = DiseaseOnlineClient.fetchDiseaseOnline(query.trim(), geminiApiKey, groqApiKey)
                                         isFetching = false
                                         res.onSuccess { fetched ->
                                             onOnlineProtocolSaved(fetched)
