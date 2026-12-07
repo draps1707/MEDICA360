@@ -31,6 +31,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.Button
@@ -108,7 +109,8 @@ fun DrugDetailScreen(
     onOpenDrugById: (String) -> Unit,
     onJumpToScore: (String) -> Unit,
     onSaveNote: (String) -> Unit,
-    onApproveOnlineDrug: () -> Unit
+    onApproveOnlineDrug: () -> Unit,
+    onDeleteOnlineDrug: () -> Unit
 ) {
     val scroll = rememberScrollState()
     var noteDraft by remember(drug.id, personalNote) { mutableStateOf(personalNote) }
@@ -199,11 +201,20 @@ fun DrugDetailScreen(
 
         TrustHeaderBadge(isVerified = drug.isVerified, source = drug.source, isDark = isDark)
 
-        if (drug.isOnlineFetched && !drug.isVerified) {
-            OutlinedButton(onClick = onApproveOnlineDrug, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("Approve & Lock to Verified Offline Vault", fontSize = 12.sp)
+        if (drug.isOnlineFetched) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                if (!drug.isVerified) {
+                    OutlinedButton(onClick = onApproveOnlineDrug, modifier = Modifier.weight(1f)) {
+                        Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(5.dp))
+                        Text("Approve & Lock", fontSize = 11.5.sp)
+                    }
+                }
+                OutlinedButton(onClick = onDeleteOnlineDrug, modifier = Modifier.weight(if (!drug.isVerified) 0.7f else 1f)) {
+                    Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp), tint = DangerRed)
+                    Spacer(Modifier.width(4.dp))
+                    Text("Delete", fontSize = 11.5.sp, color = DangerRed)
+                }
             }
         }
 
@@ -398,7 +409,11 @@ fun DrugDetailScreen(
 
         // INDICATIONS & ADULT DOSE
         if (drug.indications.isNotEmpty()) {
-            SectionCard(title = "INDICATIONS & ADULT DOSE") {
+            val adultCopyLine = drug.indications.firstOrNull()?.let { "${drug.name}: ${it.adultDose} (${it.indication})" } ?: drug.name
+            SectionCard(
+                title = "INDICATIONS & ADULT DOSE",
+                trailing = { CopyBedsideButton(adultCopyLine, "Copy Dose") }
+            ) {
                 drug.indications.forEachIndexed { idx, ind ->
                     if (idx > 0) HorizontalDivider(modifier = Modifier.padding(vertical = 7.dp), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                     Text(ind.indication, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
@@ -680,7 +695,7 @@ fun DrugDetailScreen(
                         Spacer(Modifier.height(6.dp))
                         Surface(
                             modifier = Modifier.fillMaxWidth().clickable {
-                                ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(paper.url)))
+                                runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(paper.url))) }
                             },
                             shape = RoundedCornerShape(8.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)

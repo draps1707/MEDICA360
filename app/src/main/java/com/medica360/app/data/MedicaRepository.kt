@@ -64,6 +64,11 @@ class MedicaRepository(private val context: Context) {
         savedOnlineDrugsFile.writeText(json.encodeToString(current))
     }
 
+    fun deleteOnlineDrug(drugId: String) {
+        val current = loadSavedOnlineDrugs().filterNot { it.id == drugId }
+        savedOnlineDrugsFile.writeText(json.encodeToString(current))
+    }
+
     fun loadCustomProtocols(): List<Protocol> {
         if (!customProtocolsFile.exists()) return emptyList()
         return try {
@@ -118,7 +123,7 @@ class MedicaRepository(private val context: Context) {
 
     fun exportBackupJson(): String {
         val payload = BackupPayload(
-            version = "1.1.0",
+            version = "2.3.0",
             savedDrugs = loadSavedOnlineDrugs(),
             customProtocols = loadCustomProtocols(),
             favorites = getFavorites().toList(),
@@ -168,6 +173,11 @@ class MedicaRepository(private val context: Context) {
         val current = loadCustomProtocols().map {
             if (it.id == protocolId) it.copy(isVerified = true, source = "Doctor-Approved (Offline Vault)") else it
         }
+        customProtocolsFile.writeText(json.encodeToString(current))
+    }
+
+    fun deleteCustomProtocol(protocolId: String) {
+        val current = loadCustomProtocols().filterNot { it.id == protocolId }
         customProtocolsFile.writeText(json.encodeToString(current))
     }
 

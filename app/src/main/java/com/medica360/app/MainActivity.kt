@@ -60,6 +60,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.medica360.app.data.Drug
@@ -101,6 +103,7 @@ fun Medica360App(repo: MedicaRepository) {
     var geminiApiKey by remember { mutableStateOf(repo.getGeminiApiKey()) }
     var groqApiKey by remember { mutableStateOf(repo.getGroqApiKey()) }
 
+    val appScope = rememberCoroutineScope()
     var activeDrug by remember { mutableStateOf<Drug?>(null) }
     var activeProtocol by remember { mutableStateOf<Protocol?>(null) }
     var pendingScoreJump by remember { mutableStateOf<String?>(null) }
@@ -209,6 +212,11 @@ fun Medica360App(repo: MedicaRepository) {
                                 repo.approveOnlineDrug(d.id)
                                 allDrugs = repo.getAllDrugs()
                                 activeDrug = allDrugs.find { it.id == d.id }
+                            },
+                            onDeleteOnlineDrug = {
+                                repo.deleteOnlineDrug(d.id)
+                                allDrugs = repo.getAllDrugs()
+                                activeDrug = null
                             }
                         )
                     }
@@ -229,6 +237,20 @@ fun Medica360App(repo: MedicaRepository) {
                                 repo.approveOnlineProtocol(p.id)
                                 allProtocols = repo.getAllProtocols()
                                 activeProtocol = allProtocols.find { it.id == p.id }
+                            },
+                            onDeleteOnlineProtocol = {
+                                repo.deleteCustomProtocol(p.id)
+                                allProtocols = repo.getAllProtocols()
+                                activeProtocol = null
+                            },
+                            onRefetchOnlineProtocol = {
+                                appScope.launch {
+                                    DiseaseOnlineClient.fetchDiseaseOnline(p.name, geminiApiKey, groqApiKey).onSuccess { fresh ->
+                                        repo.saveCustomProtocol(fresh)
+                                        allProtocols = repo.getAllProtocols()
+                                        activeProtocol = fresh
+                                    }
+                                }
                             }
                         )
                     }
@@ -238,6 +260,7 @@ fun Medica360App(repo: MedicaRepository) {
                             drugs = allDrugs,
                             protocols = allProtocols,
                             favorites = favorites,
+                            personalNotes = personalNotes,
                             recentKeys = recentKeys,
                             patient = patient,
                             isDark = isDark,
@@ -440,6 +463,7 @@ fun Medica360App(repo: MedicaRepository) {
                             else -> {
                                 var gDraft by remember(geminiApiKey) { mutableStateOf(geminiApiKey) }
                                 var qDraft by remember(groqApiKey) { mutableStateOf(groqApiKey) }
+                                var showKeys by remember { mutableStateOf(false) }
                                 var testingKeys by remember { mutableStateOf(false) }
                                 val vaultScope = rememberCoroutineScope()
 
@@ -457,12 +481,13 @@ fun Medica360App(repo: MedicaRepository) {
                                         geminiApiKey = repo.getGeminiApiKey()
                                     },
                                     label = { Text("Gemini API Key (AIza…)") },
+                                    visualTransformation = if (showKeys) VisualTransformation.None else PasswordVisualTransformation(),
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth()
                                 )
                                 OutlinedButton(
                                     onClick = {
-                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://aistudio.google.com/apikey")))
+                                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://aistudio.google.com/apikey"))) }
                                     },
                                     modifier = Modifier.fillMaxWidth()
                                 ) { Text("Get Free Gemini Key (Google AI Studio) ↗", fontSize = 11.5.sp) }
@@ -475,16 +500,20 @@ fun Medica360App(repo: MedicaRepository) {
                                         groqApiKey = repo.getGroqApiKey()
                                     },
                                     label = { Text("Groq API Key (gsk_…)") },
+                                    visualTransformation = if (showKeys) VisualTransformation.None else PasswordVisualTransformation(),
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth()
                                 )
                                 OutlinedButton(
                                     onClick = {
-                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://console.groq.com/keys")))
+                                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://console.groq.com/keys"))) }
                                     },
                                     modifier = Modifier.fillMaxWidth()
                                 ) { Text("Get Free Groq Key (Groq Console) ↗", fontSize = 11.5.sp) }
 
+                                TextButton(onClick = { showKeys = !showKeys }) {
+                                    Text(if (showKeys) "Hide Keys" else "Show Keys (Masked for Screenshots)", fontSize = 11.5.sp)
+                                }
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                                     Button(
                                         onClick = {
@@ -534,7 +563,7 @@ fun Medica360App(repo: MedicaRepository) {
 
                                 OutlinedButton(
                                     onClick = {
-                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://stw.icmr.org.in/")))
+                                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://stw.icmr.org.in/"))) }
                                     },
                                     modifier = Modifier.fillMaxWidth()
                                 ) { Text("Open Official ICMR Indian STWs ↗", fontSize = 11.5.sp) }

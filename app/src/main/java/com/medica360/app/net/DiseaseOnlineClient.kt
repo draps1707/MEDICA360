@@ -37,6 +37,23 @@ object DiseaseOnlineClient {
         "gemini-3.6-flash"
     )
 
+    fun looksLikeConditionOrSign(query: String): Boolean {
+        val q = query.trim().lowercase()
+        val words = q.split(Regex("\\s+")).filter { it.isNotBlank() }
+        if (words.size >= 3) return true
+        val clinicalHints = listOf(
+            "syndrome", "disease", "sign", "spot", "triad", "reflex", "fever", "pain",
+            "murmur", "rash", "shock", "failure", "poisoning", "overdose", "fracture",
+            "palsy", "deficiency", "toxicity", "crisis", "attack", "bleed", "ulcer",
+            "stone", "anemia", "anaemia", "diabetes", "asthma", "stroke", "sepsis",
+            "vertigo", "jaundice", "edema", "oedema", "coma", "seizure", "infection",
+            "cancer", "tumor", "tumour", "lesion", "rash", "cough", "dyspnea", "hernia"
+        )
+        if (clinicalHints.any { q.contains(it) }) return true
+        val suffixes = listOf("itis", "osis", "pathy", "emia", "aemia", "oma", "algia", "uria", "rrhea", "rrhoea", "megaly")
+        return words.any { w -> suffixes.any { s -> w.length > s.length + 2 && w.endsWith(s) } }
+    }
+
     suspend fun fetchDiseaseOnline(
         query: String,
         geminiApiKey: String = "",

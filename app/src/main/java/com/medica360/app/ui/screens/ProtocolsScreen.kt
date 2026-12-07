@@ -30,6 +30,9 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.layout.size
@@ -112,6 +115,13 @@ fun ProtocolsListScreen(
             onValueChange = { query = it },
             placeholder = { Text("Search Rat Killer, VTach, AF, Scrub Typhus, Stroke, TB…", fontSize = 13.5.sp) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+            trailingIcon = {
+                if (query.isNotEmpty()) {
+                    IconButton(onClick = { query = "" }) {
+                        Icon(Icons.Default.Close, contentDescription = "Clear")
+                    }
+                }
+            },
             singleLine = true,
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier.fillMaxWidth()
@@ -228,7 +238,9 @@ fun ProtocolDetailScreen(
     onBack: () -> Unit,
     onUpdatePatient: (PatientContext) -> Unit,
     onOpenDrugById: (String) -> Unit,
-    onApproveOnlineProtocol: () -> Unit
+    onApproveOnlineProtocol: () -> Unit,
+    onDeleteOnlineProtocol: () -> Unit,
+    onRefetchOnlineProtocol: () -> Unit
 ) {
     val scroll = rememberScrollState()
     val linkedDrugs = remember(protocol.linkedDrugIds, allDrugs) {
@@ -253,11 +265,27 @@ fun ProtocolDetailScreen(
         }
 
         TrustHeaderBadge(isVerified = protocol.isVerified, source = protocol.source, isDark = isDark)
-        if (protocol.isOnlineFetched && !protocol.isVerified) {
-            OutlinedButton(onClick = onApproveOnlineProtocol, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("Approve & Lock to Verified Offline Vault", fontSize = 12.sp)
+        if (protocol.isOnlineFetched || protocol.id.startsWith("custom_p_")) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                if (!protocol.isVerified) {
+                    OutlinedButton(onClick = onApproveOnlineProtocol, modifier = Modifier.weight(1f)) {
+                        Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(15.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("Approve", fontSize = 11.5.sp)
+                    }
+                }
+                if (protocol.isOnlineFetched) {
+                    OutlinedButton(onClick = onRefetchOnlineProtocol, modifier = Modifier.weight(0.85f)) {
+                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("Refresh", fontSize = 11.5.sp)
+                    }
+                }
+                OutlinedButton(onClick = onDeleteOnlineProtocol, modifier = Modifier.weight(0.75f)) {
+                    Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(15.dp), tint = DangerRed)
+                    Spacer(Modifier.width(3.dp))
+                    Text("Delete", fontSize = 11.5.sp, color = DangerRed)
+                }
             }
         }
         PatientContextStrip(patient = patient, onUpdate = onUpdatePatient)
@@ -465,7 +493,10 @@ fun ProtocolDetailScreen(
             }
         }
 
-        SectionCard(title = "GOLD STANDARD / 1ST-LINE TREATMENT") {
+        SectionCard(
+            title = "GOLD STANDARD / 1ST-LINE TREATMENT",
+            trailing = { CopyBedsideButton("${protocol.name} — 1st-Line: ${protocol.firstLineAdult}", "Copy Rx") }
+        ) {
             Text(protocol.firstLineAdult, fontSize = 13.5.sp, lineHeight = 20.sp)
         }
 
@@ -572,7 +603,7 @@ fun ProtocolDetailScreen(
                 Spacer(Modifier.height(6.dp))
                 OutlinedButton(
                     onClick = {
-                        ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://stw.icmr.org.in/")))
+                        runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://stw.icmr.org.in/"))) }
                     },
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -617,7 +648,7 @@ fun ProtocolDetailScreen(
                         Spacer(Modifier.height(6.dp))
                         Surface(
                             modifier = Modifier.fillMaxWidth().clickable {
-                                ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(paper.url)))
+                                runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(paper.url))) }
                             },
                             shape = RoundedCornerShape(8.dp),
                             color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)

@@ -49,6 +49,7 @@ import com.medica360.app.data.Drug
 import com.medica360.app.data.PatientContext
 import com.medica360.app.data.Protocol
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
 import com.medica360.app.net.DiseaseOnlineClient
 import com.medica360.app.net.OpenFdaClient
 import com.medica360.app.ui.components.PatientContextStrip
@@ -60,6 +61,7 @@ fun DrugsHomeScreen(
     drugs: List<Drug>,
     protocols: List<Protocol>,
     favorites: Set<String>,
+    personalNotes: Map<String, String>,
     recentKeys: List<String>,
     patient: PatientContext,
     isDark: Boolean,
@@ -81,7 +83,7 @@ fun DrugsHomeScreen(
     val categories = listOf("All", "Pinned", "Antibiotic", "ICU Infusion", "Cardiovascular", "GI", "Endocrine", "Respiratory", "CNS / Psych", "Derm / ENT / Eye", "Analgesic", "OBG", "Emergency / Antidote", "Saved Online")
     val q = query.trim().lowercase()
 
-    val matchedDrugs = remember(drugs, q, selectedCategory, favorites) {
+    val matchedDrugs = remember(drugs, q, selectedCategory, favorites, personalNotes) {
         drugs.filter { d ->
             val catMatch = when {
                 q.isNotBlank() -> true
@@ -90,11 +92,13 @@ fun DrugsHomeScreen(
                 selectedCategory == "Saved Online" -> d.isOnlineFetched
                 else -> d.category.equals(selectedCategory, ignoreCase = true) || d.category.contains(selectedCategory, ignoreCase = true)
             }
+            val noteText = personalNotes[d.id]?.lowercase().orEmpty()
             val queryMatch = q.isBlank() ||
                 d.name.lowercase().contains(q) ||
                 d.drugClass.lowercase().contains(q) ||
                 d.indianBrands.any { it.lowercase().contains(q) } ||
-                d.indications.any { it.indication.lowercase().contains(q) }
+                d.indications.any { it.indication.lowercase().contains(q) } ||
+                noteText.contains(q)
             catMatch && queryMatch
         }
     }
@@ -256,7 +260,11 @@ fun DrugsHomeScreen(
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
                             Text("Not in your offline vault?", fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Text("Fetch \"${query.trim()}\" online (saves permanently offline): pick Drug for medicines, or Disease / Sign for conditions.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(
+                                "Smart Universal Fetch auto-detects Drug vs. Disease / Clinical Sign and saves permanently offline.",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                             if (fetchError != null) {
                                 Spacer(Modifier.height(6.dp))
                                 Text(fetchError!!, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
@@ -264,16 +272,28 @@ fun DrugsHomeScreen(
                             Spacer(Modifier.height(10.dp))
                             Button(
                                 onClick = {
+                                    val clean = query.trim()
                                     isFetching = true
                                     fetchError = null
                                     scope.launch {
-                                        val res = OpenFdaClient.fetchDrugLabelOnline(query.trim())
+                                        val goDiseaseDirectly = DiseaseOnlineClient.looksLikeConditionOrSign(clean)
+                                        if (!goDiseaseDirectly) {
+                                            val fdaRes = OpenFdaClient.fetchDrugLabelOnline(clean)
+                                            if (fdaRes.isSuccess) {
+                                                isFetching = false
+                                                val fetched = fdaRes.getOrThrow()
+                                                onOnlineDrugSaved(fetched)
+                                                onOpenDrug(fetched)
+                                                return@launch
+                                            }
+                                        }
+                                        val disRes = DiseaseOnlineClient.fetchDiseaseOnline(clean, geminiApiKey, groqApiKey)
                                         isFetching = false
-                                        res.onSuccess { fetched ->
-                                            onOnlineDrugSaved(fetched)
-                                            onOpenDrug(fetched)
+                                        disRes.onSuccess { fetched ->
+                                            onOnlineProtocolSaved(fetched)
+                                            onOpenProtocol(fetched)
                                         }.onFailure { err ->
-                                            fetchError = err.message ?: "Could not fetch label online."
+                                            fetchError = err.message ?: "Could not fetch '$clean' online."
                                         }
                                     }
                                 },
@@ -283,35 +303,41 @@ fun DrugsHomeScreen(
                                 if (isFetching) {
                                     CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                                     Spacer(Modifier.width(8.dp))
-                                    Text("Fetching Online…")
+                                    Text("Smart Fetching…")
                                 } else {
                                     Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.width(8.dp))
-                                    Text("Fetch Drug (openFDA) & Save Offline")
+                                    Text("Smart Fetch '${query.trim()}' Online")
                                 }
                             }
-                            Spacer(Modifier.height(6.dp))
-                            OutlinedButton(
-                                onClick = {
-                                    isFetching = true
-                                    fetchError = null
-                                    scope.launch {
-                                        val res = DiseaseOnlineClient.fetchDiseaseOnline(query.trim(), geminiApiKey, groqApiKey)
-                                        isFetching = false
-                                        res.onSuccess { fetched ->
-                                            onOnlineProtocolSaved(fetched)
-                                            onOpenProtocol(fetched)
-                                        }.onFailure { err ->
-                                            fetchError = err.message ?: "Could not fetch disease online."
-                                        }
-                                    }
-                                },
-                                enabled = !isFetching,
-                                modifier = Modifier.fillMaxWidth()
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceEvenly
                             ) {
-                                Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text("Fetch Disease / Sign (AI + NIH)")
+                                TextButton(
+                                    onClick = {
+                                        isFetching = true; fetchError = null
+                                        scope.launch {
+                                            val res = OpenFdaClient.fetchDrugLabelOnline(query.trim())
+                                            isFetching = false
+                                            res.onSuccess { onOnlineDrugSaved(it); onOpenDrug(it) }
+                                                .onFailure { fetchError = it.message ?: "No FDA drug found." }
+                                        }
+                                    },
+                                    enabled = !isFetching
+                                ) { Text("Force as Drug", fontSize = 11.5.sp) }
+                                TextButton(
+                                    onClick = {
+                                        isFetching = true; fetchError = null
+                                        scope.launch {
+                                            val res = DiseaseOnlineClient.fetchDiseaseOnline(query.trim(), geminiApiKey, groqApiKey)
+                                            isFetching = false
+                                            res.onSuccess { onOnlineProtocolSaved(it); onOpenProtocol(it) }
+                                                .onFailure { fetchError = it.message ?: "Could not fetch condition." }
+                                        }
+                                    },
+                                    enabled = !isFetching
+                                ) { Text("Force as Disease / Sign", fontSize = 11.5.sp) }
                             }
                         }
                     }
