@@ -19,6 +19,22 @@ import java.net.URLEncoder
 object DiseaseOnlineClient {
 
     private val json = Json { ignoreUnknownKeys = true }
+    private const val USER_AGENT = "MEDICA360/2.2.1"
+
+    // Future-proof model cascades (automatically tries next model if one is deprecated or rate-limited)
+    private val geminiModels = listOf(
+        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash",
+        "gemini-2.5-flash-lite"
+    )
+
+    private val groqModels = listOf(
+        "openai/gpt-oss-120b",
+        "meta-llama/llama-4-scout-17b-16e-instruct",
+        "qwen/qwen3-32b",
+        "llama-3.1-8b-instant"
+    )
 
     suspend fun fetchDiseaseOnline(
         query: String,
@@ -33,12 +49,12 @@ object DiseaseOnlineClient {
         // Open-Book Grounding: fetch real NIH MedlinePlus + Europe PMC / PubMed facts first
         val evidenceBrief = if (hasAi) ClinicalKnowledgeClient.fetchGroundedEvidenceBrief(clean) else ""
 
-        // 1. Try Gemini first (strongest structured clinical formatting, grounded in NIH/PubMed)
+        // 1. Try Gemini cascade first
         if (geminiApiKey.trim().isNotBlank()) {
             val gRes = fetchViaGemini(clean, geminiApiKey.trim(), evidenceBrief)
             if (gRes.isSuccess) return@withContext gRes
         }
-        // 2. Automatic Failover to Groq (ultra-fast Llama 3.3 70B, grounded in NIH/PubMed)
+        // 2. Automatic Failover to Groq cascade
         if (groqApiKey.trim().isNotBlank()) {
             val qRes = fetchViaGroq(clean, groqApiKey.trim(), evidenceBrief)
             if (qRes.isSuccess) return@withContext qRes
@@ -56,66 +72,82 @@ object DiseaseOnlineClient {
 
     suspend fun testGeminiKey(apiKey: String): Result<String> = withContext(Dispatchers.IO) {
         val k = apiKey.trim()
-        if (k.isBlank()) return@withContext Result.failure(IllegalArgumentException("No Gemini key entered."))
-        try {
-            val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${URLEncoder.encode(k, "UTF-8")}"
-            val reqBody = buildJsonObject {
-                put("contents", buildJsonArray {
-                    add(buildJsonObject {
-                        put("parts", buildJsonArray {
-                            add(buildJsonObject { put("text", "Reply with only OK") })
+        if (k.isBlank()) return@withContext Result.failure(IllegalArgumentException("No key"))
+        var lastCode = 0
+        for (model in geminiModels) {
+            try {
+                val url = "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=${URLEncoder.encode(k, "UTF-8")}"
+                val reqBody = buildJsonObject {
+                    put("contents", buildJsonArray {
+                        add(buildJsonObject {
+                            put("parts", buildJsonArray {
+                                add(buildJsonObject { put("text", "OK") })
+                            })
                         })
                     })
-                })
-            }.toString()
-            val conn = (URL(url).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                doOutput = true
-                connectTimeout = 8000
-                readTimeout = 8000
-                setRequestProperty("Content-Type", "application/json")
+                }.toString()
+                val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    doOutput = true
+                    connectTimeout = 8000
+                    readTimeout = 8000
+                    setRequestProperty("Content-Type", "application/json")
+                    setRequestProperty("User-Agent", USER_AGENT)
+                }
+                conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
+                val code = conn.responseCode
+                conn.disconnect()
+                if (code == 200) return@withContext Result.success("Gemini OK")
+                lastCode = code
+                if (code == 400 || code == 401 || code == 403) {
+                    return@withContext Result.failure(IllegalStateException("HTTP $code"))
+                }
+            } catch (e: Exception) {
+                return@withContext Result.failure(IllegalStateException(e.javaClass.simpleName))
             }
-            conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
-            val code = conn.responseCode
-            conn.disconnect()
-            if (code == 200) Result.success("Gemini OK")
-            else Result.failure(IllegalStateException("Gemini HTTP $code"))
-        } catch (e: Exception) {
-            Result.failure(e)
         }
+        Result.failure(IllegalStateException("HTTP $lastCode"))
     }
 
     suspend fun testGroqKey(apiKey: String): Result<String> = withContext(Dispatchers.IO) {
         val k = apiKey.trim()
-        if (k.isBlank()) return@withContext Result.failure(IllegalArgumentException("No Groq key entered."))
-        try {
-            val url = "https://api.groq.com/openai/v1/chat/completions"
-            val reqBody = buildJsonObject {
-                put("model", "llama-3.3-70b-versatile")
-                put("max_tokens", 5)
-                put("messages", buildJsonArray {
-                    add(buildJsonObject {
-                        put("role", "user")
-                        put("content", "Reply with only OK")
+        if (k.isBlank()) return@withContext Result.failure(IllegalArgumentException("No key"))
+        var lastCode = 0
+        for (model in groqModels) {
+            try {
+                val url = "https://api.groq.com/openai/v1/chat/completions"
+                val reqBody = buildJsonObject {
+                    put("model", model)
+                    put("max_tokens", 5)
+                    put("messages", buildJsonArray {
+                        add(buildJsonObject {
+                            put("role", "user")
+                            put("content", "OK")
+                        })
                     })
-                })
-            }.toString()
-            val conn = (URL(url).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                doOutput = true
-                connectTimeout = 8000
-                readTimeout = 8000
-                setRequestProperty("Content-Type", "application/json")
-                setRequestProperty("Authorization", "Bearer $k")
+                }.toString()
+                val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    doOutput = true
+                    connectTimeout = 8000
+                    readTimeout = 8000
+                    setRequestProperty("Content-Type", "application/json")
+                    setRequestProperty("Authorization", "Bearer $k")
+                    setRequestProperty("User-Agent", USER_AGENT)
+                }
+                conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
+                val code = conn.responseCode
+                conn.disconnect()
+                if (code == 200) return@withContext Result.success("Groq OK")
+                lastCode = code
+                if (code == 401 || code == 403) {
+                    return@withContext Result.failure(IllegalStateException("HTTP $code"))
+                }
+            } catch (e: Exception) {
+                return@withContext Result.failure(IllegalStateException(e.javaClass.simpleName))
             }
-            conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
-            val code = conn.responseCode
-            conn.disconnect()
-            if (code == 200) Result.success("Groq OK")
-            else Result.failure(IllegalStateException("Groq HTTP $code"))
-        } catch (e: Exception) {
-            Result.failure(e)
         }
+        Result.failure(IllegalStateException("HTTP $lastCode"))
     }
 
     private fun stripHtml(raw: String): String {
@@ -138,7 +170,7 @@ object DiseaseOnlineClient {
                 requestMethod = "GET"
                 connectTimeout = 8000
                 readTimeout = 8000
-                setRequestProperty("User-Agent", "MEDICA360/2.2.0")
+                setRequestProperty("User-Agent", USER_AGENT)
             }
             if (conn.responseCode != 200) {
                 conn.disconnect()
@@ -162,7 +194,7 @@ object DiseaseOnlineClient {
                     category = "Daily OPD & Ward",
                     source = "NIH MedlinePlus (Saved Offline)",
                     doNotGive = listOf("Online NIH summary — verify exact drug doses, renal/hepatic limits, and current Indian guidelines before prescribing."),
-                    targets = listOf("Saved permanently offline on your phone. Add a free Gemini or Groq key in (+) AI & Sources for Open-Book structured Indian protocols."),
+                    targets = listOf("Saved permanently offline on your phone. Add a free Gemini or Groq key in (+) AI for Open-Book structured Indian protocols."),
                     firstLineAdult = rawSummary.take(1500),
                     isVerified = false,
                     isOnlineFetched = true
@@ -181,7 +213,7 @@ object DiseaseOnlineClient {
                 requestMethod = "GET"
                 connectTimeout = 8000
                 readTimeout = 8000
-                setRequestProperty("User-Agent", "MEDICA360/2.2.0 (Personal Medical Reference)")
+                setRequestProperty("User-Agent", "$USER_AGENT (Personal Medical Reference)")
             }
             if (conn.responseCode != 200) {
                 conn.disconnect()
@@ -202,7 +234,7 @@ object DiseaseOnlineClient {
                     category = "Daily OPD & Ward",
                     source = "Online Medical Summary (Saved Offline)",
                     doNotGive = listOf("Online summary — verify exact drug doses and current guidelines before prescribing."),
-                    targets = listOf("Saved permanently offline. Add an optional free Gemini/Groq key in (+) AI & Sources for full structured treatment regimens."),
+                    targets = listOf("Saved permanently offline. Add an optional free Gemini/Groq key in (+) AI for full structured treatment regimens."),
                     firstLineAdult = extract,
                     isVerified = false,
                     isOnlineFetched = true
@@ -270,76 +302,100 @@ object DiseaseOnlineClient {
     }
 
     private fun fetchViaGemini(query: String, apiKey: String, evidenceBrief: String): Result<Protocol> {
-        return try {
-            val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${URLEncoder.encode(apiKey, "UTF-8")}"
-            val reqBody = buildJsonObject {
-                put("contents", buildJsonArray {
-                    add(buildJsonObject {
-                        put("parts", buildJsonArray {
-                            add(buildJsonObject { put("text", buildAiPrompt(query, evidenceBrief)) })
-                        })
+        var lastErr: Exception? = null
+        val promptText = buildAiPrompt(query, evidenceBrief)
+        val reqBody = buildJsonObject {
+            put("contents", buildJsonArray {
+                add(buildJsonObject {
+                    put("parts", buildJsonArray {
+                        add(buildJsonObject { put("text", promptText) })
                     })
                 })
-            }.toString()
-            val conn = (URL(url).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                doOutput = true
-                connectTimeout = 10000
-                readTimeout = 15000
-                setRequestProperty("Content-Type", "application/json")
-            }
-            conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
-            if (conn.responseCode != 200) {
+            })
+        }.toString()
+
+        for (model in geminiModels) {
+            try {
+                val url = "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=${URLEncoder.encode(apiKey, "UTF-8")}"
+                val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    doOutput = true
+                    connectTimeout = 10000
+                    readTimeout = 18000
+                    setRequestProperty("Content-Type", "application/json")
+                    setRequestProperty("User-Agent", USER_AGENT)
+                }
+                conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
+                val code = conn.responseCode
+                if (code != 200) {
+                    conn.disconnect()
+                    lastErr = IllegalStateException("Gemini HTTP $code")
+                    if (code == 401 || code == 403) break
+                    continue
+                }
+                val resp = conn.inputStream.bufferedReader().use { it.readText() }
                 conn.disconnect()
-                return Result.failure(IllegalStateException("Gemini HTTP ${conn.responseCode}"))
+                val root = json.parseToJsonElement(resp).jsonObject
+                val text = root["candidates"]?.jsonArray?.firstOrNull()?.jsonObject
+                    ?.get("content")?.jsonObject
+                    ?.get("parts")?.jsonArray?.firstOrNull()?.jsonObject
+                    ?.get("text")?.jsonPrimitive?.content ?: ""
+                val parsed = parseAiProtocolJson(text, query, "Gemini", evidenceBrief.isNotBlank())
+                if (parsed.isSuccess) return parsed
+                lastErr = IllegalStateException("Gemini parse failed")
+            } catch (e: Exception) {
+                lastErr = e
             }
-            val resp = conn.inputStream.bufferedReader().use { it.readText() }
-            conn.disconnect()
-            val root = json.parseToJsonElement(resp).jsonObject
-            val text = root["candidates"]?.jsonArray?.firstOrNull()?.jsonObject
-                ?.get("content")?.jsonObject
-                ?.get("parts")?.jsonArray?.firstOrNull()?.jsonObject
-                ?.get("text")?.jsonPrimitive?.content ?: ""
-            parseAiProtocolJson(text, query, "Gemini", evidenceBrief.isNotBlank())
-        } catch (e: Exception) {
-            Result.failure(e)
         }
+        return Result.failure(lastErr ?: IllegalStateException("Gemini unavailable"))
     }
 
     private fun fetchViaGroq(query: String, apiKey: String, evidenceBrief: String): Result<Protocol> {
-        return try {
-            val url = "https://api.groq.com/openai/v1/chat/completions"
-            val reqBody = buildJsonObject {
-                put("model", "llama-3.3-70b-versatile")
-                put("messages", buildJsonArray {
-                    add(buildJsonObject {
-                        put("role", "user")
-                        put("content", buildAiPrompt(query, evidenceBrief))
+        var lastErr: Exception? = null
+        val promptText = buildAiPrompt(query, evidenceBrief)
+
+        for (model in groqModels) {
+            try {
+                val url = "https://api.groq.com/openai/v1/chat/completions"
+                val reqBody = buildJsonObject {
+                    put("model", model)
+                    put("messages", buildJsonArray {
+                        add(buildJsonObject {
+                            put("role", "user")
+                            put("content", promptText)
+                        })
                     })
-                })
-            }.toString()
-            val conn = (URL(url).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                doOutput = true
-                connectTimeout = 10000
-                readTimeout = 15000
-                setRequestProperty("Content-Type", "application/json")
-                setRequestProperty("Authorization", "Bearer $apiKey")
-            }
-            conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
-            if (conn.responseCode != 200) {
+                }.toString()
+                val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    doOutput = true
+                    connectTimeout = 10000
+                    readTimeout = 18000
+                    setRequestProperty("Content-Type", "application/json")
+                    setRequestProperty("Authorization", "Bearer $apiKey")
+                    setRequestProperty("User-Agent", USER_AGENT)
+                }
+                conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
+                val code = conn.responseCode
+                if (code != 200) {
+                    conn.disconnect()
+                    lastErr = IllegalStateException("Groq HTTP $code")
+                    if (code == 401 || code == 403) break
+                    continue
+                }
+                val resp = conn.inputStream.bufferedReader().use { it.readText() }
                 conn.disconnect()
-                return Result.failure(IllegalStateException("Groq HTTP ${conn.responseCode}"))
+                val root = json.parseToJsonElement(resp).jsonObject
+                val text = root["choices"]?.jsonArray?.firstOrNull()?.jsonObject
+                    ?.get("message")?.jsonObject
+                    ?.get("content")?.jsonPrimitive?.content ?: ""
+                val parsed = parseAiProtocolJson(text, query, "Groq", evidenceBrief.isNotBlank())
+                if (parsed.isSuccess) return parsed
+                lastErr = IllegalStateException("Groq parse failed")
+            } catch (e: Exception) {
+                lastErr = e
             }
-            val resp = conn.inputStream.bufferedReader().use { it.readText() }
-            conn.disconnect()
-            val root = json.parseToJsonElement(resp).jsonObject
-            val text = root["choices"]?.jsonArray?.firstOrNull()?.jsonObject
-                ?.get("message")?.jsonObject
-                ?.get("content")?.jsonPrimitive?.content ?: ""
-            parseAiProtocolJson(text, query, "Groq", evidenceBrief.isNotBlank())
-        } catch (e: Exception) {
-            Result.failure(e)
         }
+        return Result.failure(lastErr ?: IllegalStateException("Groq unavailable"))
     }
 }

@@ -491,10 +491,10 @@ fun Medica360App(repo: MedicaRepository) {
                                             statusMsg = "Testing live keys…"
                                             vaultScope.launch {
                                                 val gStatus = if (gDraft.isNotBlank()) {
-                                                    DiseaseOnlineClient.testGeminiKey(gDraft).fold({ "Gemini OK" }, { "Gemini Fail" })
+                                                    DiseaseOnlineClient.testGeminiKey(gDraft).fold({ "Gemini OK" }, { "Gemini Fail (${it.message ?: "Err"})" })
                                                 } else "Gemini Off"
                                                 val qStatus = if (qDraft.isNotBlank()) {
-                                                    DiseaseOnlineClient.testGroqKey(qDraft).fold({ "Groq OK" }, { "Groq Fail" })
+                                                    DiseaseOnlineClient.testGroqKey(qDraft).fold({ "Groq OK" }, { "Groq Fail (${it.message ?: "Err"})" })
                                                 } else "Groq Off"
                                                 testingKeys = false
                                                 statusMsg = "$gStatus  ·  $qStatus"
