@@ -113,4 +113,14 @@ class ClinicalCalculatorsTest {
         // 0.6 * 70 * (154/140 - 1) = 42 * 0.1 = 4.2 L
         assertTrue(fwd.scoreText.contains("4.2 Liters"))
     }
+
+    @Test
+    fun testPediatricAgeWeightEstimator() {
+        // 8-month infant: (8+9)/2 = 8.5 kg
+        assertEquals(8.5, ClinicalCalculators.estimateWeightFromMonths(8.0), 0.01)
+        // 3-year child: 3*2 + 8 = 14 kg
+        assertEquals(14.0, ClinicalCalculators.estimateWeightFromYears(3.0), 0.01)
+        // 8-year child: 8*3 + 7 = 31 kg
+        assertEquals(31.0, ClinicalCalculators.estimateWeightFromYears(8.0), 0.01)
+    }
 }

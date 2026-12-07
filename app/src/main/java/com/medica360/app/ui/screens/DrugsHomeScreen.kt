@@ -21,8 +21,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudDownload
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -56,6 +58,7 @@ fun DrugsHomeScreen(
     drugs: List<Drug>,
     protocols: List<Protocol>,
     favorites: Set<String>,
+    recentKeys: List<String>,
     patient: PatientContext,
     isDark: Boolean,
     onUpdatePatient: (PatientContext) -> Unit,
@@ -123,13 +126,9 @@ fun DrugsHomeScreen(
             .fillMaxSize()
             .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
-        // Universal Search Bar
         OutlinedTextField(
             value = query,
-            onValueChange = {
-                query = it
-                fetchError = null
-            },
+            onValueChange = { query = it; fetchError = null },
             placeholder = { Text("Search drug, brand, disease, drip, or score…", fontSize = 14.sp) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             trailingIcon = {
@@ -145,24 +144,41 @@ fun DrugsHomeScreen(
         )
 
         Spacer(Modifier.height(8.dp))
-
-        // Slim Active Patient Strip
         PatientContextStrip(patient = patient, onUpdate = onUpdatePatient)
 
-        if (q.isBlank()) {
-            Spacer(Modifier.height(8.dp))
+        // RECENT 5 LOOKUPS STRIP (When search bar is empty)
+        if (q.isBlank() && recentKeys.isNotEmpty()) {
+            Spacer(Modifier.height(6.dp))
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(Icons.Default.History, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(15.dp))
+                recentKeys.forEach { key ->
+                    if (key.startsWith("drug:")) {
+                        val d = drugs.find { it.id == key.removePrefix("drug:") }
+                        if (d != null) {
+                            AssistChip(onClick = { onOpenDrug(d) }, label = { Text(d.name, fontSize = 11.5.sp) })
+                        }
+                    } else if (key.startsWith("proto:")) {
+                        val p = protocols.find { it.id == key.removePrefix("proto:") }
+                        if (p != null) {
+                            AssistChip(onClick = { onOpenProtocol(p) }, label = { Text(p.name.substringBefore(" ("), fontSize = 11.5.sp) })
+                        }
+                    }
+                }
+            }
+        }
+
+        if (q.isBlank()) {
+            Spacer(Modifier.height(4.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 categories.forEach { cat ->
-                    FilterChip(
-                        selected = selectedCategory == cat,
-                        onClick = { selectedCategory = cat },
-                        label = { Text(cat, fontSize = 12.sp) }
-                    )
+                    FilterChip(selected = selectedCategory == cat, onClick = { selectedCategory = cat }, label = { Text(cat, fontSize = 12.sp) })
                 }
             }
         }
@@ -175,28 +191,15 @@ fun DrugsHomeScreen(
             contentPadding = PaddingValues(bottom = 20.dp)
         ) {
             if (matchedProtocols.isNotEmpty()) {
-                item {
-                    Text(
-                        "TREATMENT PROTOCOLS",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+                item { Text("TREATMENT PROTOCOLS", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
                 items(matchedProtocols, key = { "proto_${it.id}" }) { proto ->
                     Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onOpenProtocol(proto) },
+                        modifier = Modifier.fillMaxWidth().clickable { onOpenProtocol(proto) },
                         shape = RoundedCornerShape(10.dp),
                         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
                     ) {
-                        Row(
-                            modifier = Modifier.padding(12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
+                        Row(modifier = Modifier.padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(proto.name, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                                 Text(proto.source, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -208,28 +211,15 @@ fun DrugsHomeScreen(
             }
 
             if (matchedScores.isNotEmpty()) {
-                item {
-                    Text(
-                        "CLINICAL SCORES",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+                item { Text("CLINICAL SCORES", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) }
                 items(matchedScores, key = { "score_$it" }) { scoreName ->
                     Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onJumpToScores(scoreName) },
+                        modifier = Modifier.fillMaxWidth().clickable { onJumpToScores(scoreName) },
                         shape = RoundedCornerShape(10.dp),
                         color = MaterialTheme.colorScheme.surface,
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
                     ) {
-                        Row(
-                            modifier = Modifier.padding(12.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
+                        Row(modifier = Modifier.padding(12.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                             Text(scoreName, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                             StatusPill("Open Calculator", "INFO", isDark)
                         }
@@ -247,16 +237,10 @@ fun DrugsHomeScreen(
                     )
                 }
                 items(matchedDrugs, key = { it.id }) { drug ->
-                    DrugListRow(
-                        drug = drug,
-                        isFavorite = favorites.contains(drug.id),
-                        isDark = isDark,
-                        onClick = { onOpenDrug(drug) }
-                    )
+                    DrugListRow(drug = drug, isFavorite = favorites.contains(drug.id), isDark = isDark, onClick = { onOpenDrug(drug) })
                 }
             }
 
-            // Hybrid Online Official FDA Label Fetch (Auto-Saves Permanently Offline)
             if (q.length >= 3) {
                 item {
                     Surface(
@@ -266,16 +250,8 @@ fun DrugsHomeScreen(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
-                            Text(
-                                text = "Not in your offline vault?",
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 14.sp
-                            )
-                            Text(
-                                text = "Fetch official openFDA label for \"${query.trim()}\" online — automatically saves permanently offline.",
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            Text("Not in your offline vault?", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text("Fetch official openFDA label for \"${query.trim()}\" online — automatically saves permanently offline.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             if (fetchError != null) {
                                 Spacer(Modifier.height(6.dp))
                                 Text(fetchError!!, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
@@ -318,16 +294,9 @@ fun DrugsHomeScreen(
 }
 
 @Composable
-private fun DrugListRow(
-    drug: Drug,
-    isFavorite: Boolean,
-    isDark: Boolean,
-    onClick: () -> Unit
-) {
+private fun DrugListRow(drug: Drug, isFavorite: Boolean, isDark: Boolean, onClick: () -> Unit) {
     Surface(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick),
         shape = RoundedCornerShape(11.dp),
         color = MaterialTheme.colorScheme.surface,
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
@@ -342,12 +311,7 @@ private fun DrugListRow(
                     Text(drug.name, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     if (isFavorite) {
                         Spacer(Modifier.width(5.dp))
-                        Icon(
-                            Icons.Default.Star,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(14.dp)
-                        )
+                        Icon(Icons.Default.Star, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(14.dp))
                     }
                 }
                 Text(
@@ -364,13 +328,9 @@ private fun DrugListRow(
                 )
             }
             Spacer(Modifier.width(8.dp))
-            if (drug.isInfusion) {
-                StatusPill("IV Drip", "CAUTION", isDark)
-            } else if (drug.isOnlineFetched && !drug.isVerified) {
-                StatusPill("Online", "CAUTION", isDark)
-            } else {
-                StatusPill(drug.category.take(10), "INFO", isDark)
-            }
+            if (drug.isInfusion) StatusPill("IV Drip", "CAUTION", isDark)
+            else if (drug.isOnlineFetched && !drug.isVerified) StatusPill("Online", "CAUTION", isDark)
+            else StatusPill(drug.category.take(10), "INFO", isDark)
         }
     }
 }

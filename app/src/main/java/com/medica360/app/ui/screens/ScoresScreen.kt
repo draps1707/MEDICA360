@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import com.medica360.app.calc.ClinicalCalculators
 import com.medica360.app.calc.ScoreResult
 import com.medica360.app.data.PatientContext
+import com.medica360.app.ui.components.CopyBedsideButton
 import com.medica360.app.ui.components.SectionCard
 import com.medica360.app.ui.components.StatusPill
 
@@ -174,7 +175,10 @@ private fun ScoreResultCard(
     onApplyPatient: (PatientContext) -> Unit
 ) {
     var applied by remember(result.scoreText) { mutableStateOf(false) }
-    SectionCard(title = "RESULT & CLINICAL ACTION") {
+    SectionCard(
+        title = "RESULT & CLINICAL ACTION",
+        trailing = { CopyBedsideButton("${result.scoreText} — ${result.interpretation}. ${result.nextAction}", "Copy") }
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -202,7 +206,9 @@ private fun ScoreResultCard(
                 onClick = {
                     val updated = patient.copy(
                         crCl = result.applyCrCl ?: patient.crCl,
-                        childPugh = result.applyChildPugh ?: patient.childPugh
+                        renalPresetLabel = if (result.applyCrCl != null) null else patient.renalPresetLabel,
+                        childPugh = result.applyChildPugh ?: patient.childPugh,
+                        updatedAtMs = System.currentTimeMillis()
                     )
                     onApplyPatient(updated)
                     applied = true

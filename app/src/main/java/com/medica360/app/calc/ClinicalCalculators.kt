@@ -565,6 +565,17 @@ object ClinicalCalculators {
         return names.mapIndexed { idx, name -> name to "${fmt(baseUnits * factors[idx], 1)} mg" }
     }
 
+    // Pediatric Age -> Estimated Weight (PALS / APLS Standard Formulas)
+    fun estimateWeightFromMonths(months: Double): Double {
+        val m = max(0.0, min(12.0, months))
+        return (m + 9.0) / 2.0
+    }
+
+    fun estimateWeightFromYears(years: Double): Double {
+        val y = max(1.0, min(14.0, years))
+        return if (y <= 5.0) (y * 2.0) + 8.0 else (y * 3.0) + 7.0
+    }
+
     fun hba1cToEagMgDl(hba1cPercent: Double): Double = 28.7 * hba1cPercent - 46.7
     fun ureaToBun(ureaMgDl: Double): Double = ureaMgDl / 2.1428
     fun crMgDlToUmol(crMgDl: Double): Double = crMgDl * 88.4

@@ -3,6 +3,7 @@ package com.medica360.app.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -53,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import com.medica360.app.calc.ClinicalCalculators
 import com.medica360.app.data.Drug
 import com.medica360.app.data.PatientContext
+import com.medica360.app.ui.components.CopyBedsideButton
 import com.medica360.app.ui.components.PatientContextStrip
 import com.medica360.app.ui.components.SectionCard
 import com.medica360.app.ui.components.StatusPill
@@ -66,6 +68,21 @@ import com.medica360.app.ui.theme.DangerRedBgLight
 import com.medica360.app.ui.theme.SafeGreen
 import com.medica360.app.ui.theme.SafeGreenBgDark
 import com.medica360.app.ui.theme.SafeGreenBgLight
+
+private fun renalPlainLabel(band: String): String = when {
+    band.contains(">50") -> "Normal / Mild"
+    band.contains("30") && band.contains("50") -> "Mod CKD (3b)"
+    band.contains("10") && band.contains("30") -> "Severe CKD (4)"
+    band.contains("<10") || band.contains("HD") -> "Dialysis / ESRD"
+    else -> ""
+}
+
+private fun hepaticPlainLabel(cp: String): String = when (cp.uppercase()) {
+    "A" -> "Compensated"
+    "B" -> "Ascites / Jaundice"
+    "C" -> "Decomp / Enceph"
+    else -> ""
+}
 
 @Composable
 fun DrugDetailScreen(
@@ -85,6 +102,43 @@ fun DrugDetailScreen(
     val scroll = rememberScrollState()
     var noteDraft by remember(drug.id, personalNote) { mutableStateOf(personalNote) }
     var noteSavedFeedback by remember { mutableStateOf(false) }
+
+    // Compute overall Renal & Hepatic traffic-light summary even when Patient Strip is empty
+    val renalOverall = when {
+        drug.renalBands.any { it.status == "AVOID" } -> "AVOID"
+        drug.renalBands.any { it.status == "CAUTION" } -> "CHECK"
+        else -> "SAFE"
+    }
+    val hepaticOverall = when {
+        drug.hepaticBands.any { it.status == "AVOID" } -> "AVOID"
+        drug.hepaticBands.any { it.status == "CAUTION" } -> "CHECK"
+        else -> "SAFE"
+    }
+
+    // Build Top-of-Screen Auto-Alert for Active Patient Presets (Pregnant / Lactating / Elderly / Renal / Liver)
+    val activePatientAlerts = buildList {
+        if (patient.isPregnant && drug.pregnancyStatus != "SAFE") {
+            add("PREGNANCY ${drug.pregnancyStatus}: ${drug.pregnancyNote.ifBlank { "Check safer alternative." }}")
+        }
+        if (patient.isBreastfeeding && drug.lactationStatus != "SAFE") {
+            add("BREASTFEEDING ${drug.lactationStatus}: ${drug.lactationNote.ifBlank { "Use with caution." }}")
+        }
+        if (patient.isElderly && drug.geriatricNote.isNotBlank()) {
+            add("ELDERLY (≥65y): ${drug.geriatricNote}")
+        }
+        patient.crCl?.let { cr ->
+            val matched = drug.renalBands.find { cr >= it.minCrCl && cr < it.maxCrCl }
+            if (matched != null && matched.status != "SAFE") {
+                add("KIDNEY (${matched.band} — ${matched.status}): ${matched.guidance}")
+            }
+        }
+        patient.childPugh?.let { cp ->
+            val matched = drug.hepaticBands.find { it.childPugh.equals(cp, ignoreCase = true) }
+            if (matched != null && matched.status != "SAFE") {
+                add("LIVER (Class $cp — ${matched.status}): ${matched.guidance}")
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -117,22 +171,22 @@ fun DrugDetailScreen(
             }
         }
 
-        // Source Trust Badge + WHO AWaRe
+        // Instant 4-Pill Traffic-Light Summary Strip (Always Visible Even Without Patient Strip!)
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            TrustHeaderBadge(isVerified = drug.isVerified, source = drug.source, isDark = isDark)
+            StatusPill("Renal: ${if (renalOverall == "SAFE") "Safe" else if (renalOverall == "AVOID") "Check/Avoid" else "Adjust"}", renalOverall, isDark)
+            StatusPill("Liver: ${if (hepaticOverall == "SAFE") "Safe" else if (hepaticOverall == "AVOID") "Check/Avoid" else "Adjust"}", hepaticOverall, isDark)
+            StatusPill("Preg: ${drug.pregnancyStatus.lowercase().replaceFirstChar { it.uppercase() }}", drug.pregnancyStatus, isDark)
+            StatusPill("Lact: ${drug.lactationStatus.lowercase().replaceFirstChar { it.uppercase() }}", drug.lactationStatus, isDark)
             if (drug.awareCategory.isNotBlank()) {
-                val awareStatus = when (drug.awareCategory) {
-                    "Access" -> "SAFE"
-                    "Watch" -> "CAUTION"
-                    else -> "AVOID"
-                }
+                val awareStatus = when (drug.awareCategory) { "Access" -> "SAFE"; "Watch" -> "CAUTION"; else -> "AVOID" }
                 StatusPill("WHO ${drug.awareCategory}", awareStatus, isDark)
             }
         }
+
+        TrustHeaderBadge(isVerified = drug.isVerified, source = drug.source, isDark = isDark)
 
         if (drug.isOnlineFetched && !drug.isVerified) {
             OutlinedButton(onClick = onApproveOnlineDrug, modifier = Modifier.fillMaxWidth()) {
@@ -144,7 +198,39 @@ fun DrugDetailScreen(
 
         PatientContextStrip(patient = patient, onUpdate = onUpdatePatient)
 
-        // ==================== #1 MOST COMMON INDICATION ====================
+        // ==================== TOP-OF-SCREEN ACTIVE PATIENT AUTO-ALERT ====================
+        if (activePatientAlerts.isNotEmpty()) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(11.dp),
+                color = if (isDark) DangerRedBgDark else DangerRedBgLight,
+                border = BorderStroke(1.5.dp, DangerRed)
+            ) {
+                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        "ACTIVE PATIENT SAFETY ALERT",
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 11.5.sp,
+                        color = if (isDark) Color(0xFFF87171) else DangerRed
+                    )
+                    activePatientAlerts.forEach { alert ->
+                        Text("• $alert", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                    val firstSwap = drug.safeSwaps.firstOrNull { it.targetDrugId.isNotBlank() }
+                    if (firstSwap != null) {
+                        Spacer(Modifier.height(4.dp))
+                        Button(
+                            onClick = { onOpenDrugById(firstSwap.targetDrugId) },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Switch to Safe Swap: ${firstSwap.insteadGive}", fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+        }
+
+        // #1 MOST COMMON INDICATION
         if (drug.mostCommonIndication.isNotBlank()) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -160,7 +246,7 @@ fun DrugDetailScreen(
             }
         }
 
-        // ==================== MOST COMMON MISS & SHOULD NOT PRESCRIBE ====================
+        // MOST COMMON MISS
         if (drug.mostCommonMiss.isNotBlank()) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -169,18 +255,14 @@ fun DrugDetailScreen(
                 border = BorderStroke(1.dp, CautionAmber.copy(alpha = 0.45f))
             ) {
                 Column(modifier = Modifier.padding(11.dp)) {
-                    Text(
-                        "MOST COMMON MISS",
-                        fontSize = 10.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isDark) Color(0xFFFBBF24) else CautionAmber
-                    )
+                    Text("MOST COMMON MISS", fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = if (isDark) Color(0xFFFBBF24) else CautionAmber)
                     Spacer(Modifier.height(2.dp))
                     Text(drug.mostCommonMiss, fontSize = 12.5.sp)
                 }
             }
         }
 
+        // SHOULD NOT BE PRESCRIBED WHEN
         if (drug.shouldNotPrescribeWhen.isNotEmpty()) {
             Surface(
                 modifier = Modifier.fillMaxWidth(),
@@ -189,12 +271,7 @@ fun DrugDetailScreen(
                 border = BorderStroke(1.dp, DangerRed.copy(alpha = 0.45f))
             ) {
                 Column(modifier = Modifier.padding(11.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        "SHOULD NOT BE PRESCRIBED WHEN",
-                        fontSize = 10.5.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (isDark) Color(0xFFF87171) else DangerRed
-                    )
+                    Text("SHOULD NOT BE PRESCRIBED WHEN", fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = if (isDark) Color(0xFFF87171) else DangerRed)
                     drug.shouldNotPrescribeWhen.forEach { c ->
                         Text("• $c", fontSize = 12.5.sp, fontWeight = FontWeight.Medium)
                     }
@@ -210,29 +287,27 @@ fun DrugDetailScreen(
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
             ) {
                 Column(modifier = Modifier.padding(11.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    if (drug.indianBrands.isNotEmpty()) {
-                        Text("Indian Brands: ${drug.indianBrands.joinToString(", ")}", fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                    }
-                    if (drug.indianStrengths.isNotEmpty()) {
-                        Text("Strengths: ${drug.indianStrengths.joinToString(" · ")}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    if (drug.indianBrands.isNotEmpty()) Text("Indian Brands: ${drug.indianBrands.joinToString(", ")}", fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                    if (drug.indianStrengths.isNotEmpty()) Text("Strengths: ${drug.indianStrengths.joinToString(" · ")}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
 
-        // ==================== INFUSION CALCULATOR ====================
+        // ==================== INFUSION CALCULATOR + 1-TAP COPY ====================
         drug.infusion?.let { inf ->
             var selectedDilutionIdx by remember(drug.id) { mutableIntStateOf(0) }
-            var weightInput by remember(patient.weightKg) {
-                mutableStateOf(patient.weightKg?.let { ClinicalCalculators.fmt(it, 1) } ?: "60")
-            }
+            var weightInput by remember(patient.weightKg) { mutableStateOf(patient.weightKg?.let { ClinicalCalculators.fmt(it, 1) } ?: "60") }
             var targetDose by remember(drug.id) { mutableDoubleStateOf(inf.defaultDose) }
 
             val activeDilution = inf.dilutions.getOrElse(selectedDilutionIdx) { inf.dilutions.first() }
             val wKg = weightInput.toDoubleOrNull() ?: 60.0
             val rate = ClinicalCalculators.calculateInfusionRate(inf, activeDilution, wKg, targetDose)
+            val copyLine = "${drug.name}: ${activeDilution.label} @ ${ClinicalCalculators.fmt(rate.mlPerHour, 1)} mL/hr (${ClinicalCalculators.fmt(rate.microDropsPerMin, 1)} microdrops/min = ${rate.doseSummary})"
 
-            SectionCard(title = "IV INFUSION & MICRODROPS CALCULATOR") {
+            SectionCard(
+                title = "IV INFUSION & MICRODROPS",
+                trailing = { CopyBedsideButton(copyLine, "Copy Rate") }
+            ) {
                 Text("When to Give", fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 Text(inf.whenToGive, fontSize = 13.sp)
                 Spacer(Modifier.height(6.dp))
@@ -269,19 +344,9 @@ fun DrugDetailScreen(
                     Spacer(Modifier.height(8.dp))
                 }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text("Target Dose", fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                    Text(
-                        "${ClinicalCalculators.fmt(targetDose, 2)} ${inf.doseUnit}",
-                        fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    Text("${ClinicalCalculators.fmt(targetDose, 2)} ${inf.doseUnit}", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 16.sp, color = MaterialTheme.colorScheme.primary)
                 }
                 Slider(
                     value = targetDose.toFloat().coerceIn(inf.doseMin.toFloat(), inf.doseMax.toFloat()),
@@ -294,40 +359,20 @@ fun DrugDetailScreen(
                 }
 
                 Spacer(Modifier.height(10.dp))
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer
-                ) {
+                Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.primaryContainer) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text("Infusion / Syringe Pump", fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                            Text(
-                                "${ClinicalCalculators.fmt(rate.mlPerHour, 1)} mL / hr",
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 17.sp,
-                                color = MaterialTheme.colorScheme.primary
-                            )
+                            Text("${ClinicalCalculators.fmt(rate.mlPerHour, 1)} mL / hr", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = MaterialTheme.colorScheme.primary)
                         }
                         HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text("Microdrip (60 gtt/mL)", fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                            Text(
-                                "${ClinicalCalculators.fmt(rate.microDropsPerMin, 1)} microdrops / min",
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 15.sp
-                            )
+                            Text("${ClinicalCalculators.fmt(rate.microDropsPerMin, 1)} microdrops / min", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                         }
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text("Macrodrip (15 / 20 gtt/mL)", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(
-                                "${ClinicalCalculators.fmt(rate.macro15DropsPerMin, 1)}  /  ${ClinicalCalculators.fmt(rate.macro20DropsPerMin, 1)} drops/min",
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 13.sp
-                            )
+                            Text("${ClinicalCalculators.fmt(rate.macro15DropsPerMin, 1)}  /  ${ClinicalCalculators.fmt(rate.macro20DropsPerMin, 1)} drops/min", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                         }
                     }
                 }
@@ -335,47 +380,45 @@ fun DrugDetailScreen(
                 if (inf.monitoring.isNotEmpty()) {
                     Spacer(Modifier.height(10.dp))
                     Text("Monitoring & Safety", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = DangerRed)
-                    inf.monitoring.forEach { m ->
-                        Text("• $m", fontSize = 12.5.sp, modifier = Modifier.padding(top = 3.dp))
-                    }
+                    inf.monitoring.forEach { m -> Text("• $m", fontSize = 12.5.sp, modifier = Modifier.padding(top = 3.dp)) }
                 }
             }
         }
 
-        // ==================== INDICATIONS & ADULT DOSE ====================
+        // INDICATIONS & ADULT DOSE
         if (drug.indications.isNotEmpty()) {
             SectionCard(title = "INDICATIONS & ADULT DOSE") {
                 drug.indications.forEachIndexed { idx, ind ->
                     if (idx > 0) HorizontalDivider(modifier = Modifier.padding(vertical = 7.dp), color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
                     Text(ind.indication, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
                     Spacer(Modifier.height(2.dp))
-                    Text(
-                        ind.adultDose,
-                        fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 13.5.sp,
-                        color = MaterialTheme.colorScheme.primary
-                    )
+                    Text(ind.adultDose, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = MaterialTheme.colorScheme.primary)
                     val meta = listOfNotNull(
                         ind.route.takeIf { it.isNotBlank() }?.let { "Route: $it" },
                         ind.duration.takeIf { it.isNotBlank() }?.let { "Duration: $it" },
                         ind.maxDaily.takeIf { it.isNotBlank() }?.let { "Max: $it" }
                     ).joinToString("  ·  ")
-                    if (meta.isNotBlank()) {
-                        Text(meta, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+                    if (meta.isNotBlank()) Text(meta, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
 
-        // ==================== PEDIATRIC CALCULATOR ====================
+        // PEDIATRIC CALCULATOR + 1-TAP COPY
         drug.pediatric?.let { ped ->
-            var pedWeightText by remember(patient.weightKg) {
-                mutableStateOf(patient.weightKg?.let { ClinicalCalculators.fmt(it, 1) } ?: "")
-            }
+            var pedWeightText by remember(patient.weightKg) { mutableStateOf(patient.weightKg?.let { ClinicalCalculators.fmt(it, 1) } ?: "") }
             val wKg = pedWeightText.toDoubleOrNull()?.takeIf { it > 0 }
+            val calc = wKg?.let { ClinicalCalculators.calculatePediatricDose(it, ped) }
+            val pedCopyLine = if (calc != null && wKg != null) {
+                val sText = if (kotlin.math.abs(calc.singleMaxMg - calc.singleMinMg) < 0.05) "${ClinicalCalculators.fmt(calc.singleMinMg, 1)} mg"
+                else "${ClinicalCalculators.fmt(calc.singleMinMg, 1)}-${ClinicalCalculators.fmt(calc.singleMaxMg, 1)} mg"
+                val syr = calc.syrupVolumes.firstOrNull()?.let { " (${it.first}: ${it.second})" } ?: ""
+                "${drug.name} (${ClinicalCalculators.fmt(wKg, 1)} kg): $sText × ${ped.dosesPerDay}/day$syr"
+            } else null
 
-            SectionCard(title = "PEDIATRIC DOSE & SYRUP CALCULATOR") {
+            SectionCard(
+                title = "PEDIATRIC DOSE & SYRUP",
+                trailing = { pedCopyLine?.let { CopyBedsideButton(it, "Copy Dose") } }
+            ) {
                 Text(ped.ruleText, fontSize = 13.sp)
                 if (ped.mgPerKgPerDayMin > 0) {
                     Spacer(Modifier.height(8.dp))
@@ -387,30 +430,14 @@ fun DrugDetailScreen(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth()
                     )
-                    if (wKg != null) {
-                        val calc = ClinicalCalculators.calculatePediatricDose(wKg, ped)
+                    if (calc != null) {
                         Spacer(Modifier.height(8.dp))
-                        Surface(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(10.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer
-                        ) {
+                        Surface(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.primaryContainer) {
                             Column(modifier = Modifier.padding(11.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                if (calc.cappedAtAdultMax) {
-                                    StatusPill("CAPPED AT ADULT MAX DOSE", "CAUTION", isDark)
-                                }
-                                val singleText = if (kotlin.math.abs(calc.singleMaxMg - calc.singleMinMg) < 0.05) {
-                                    "${ClinicalCalculators.fmt(calc.singleMinMg, 1)} mg / dose"
-                                } else {
-                                    "${ClinicalCalculators.fmt(calc.singleMinMg, 1)}–${ClinicalCalculators.fmt(calc.singleMaxMg, 1)} mg / dose"
-                                }
-                                Text(
-                                    "$singleText  (${ped.dosesPerDay}×/day)",
-                                    fontFamily = FontFamily.Monospace,
-                                    fontWeight = FontWeight.Bold,
-                                    fontSize = 15.sp,
-                                    color = MaterialTheme.colorScheme.primary
-                                )
+                                if (calc.cappedAtAdultMax) StatusPill("CAPPED AT ADULT MAX DOSE", "CAUTION", isDark)
+                                val singleText = if (kotlin.math.abs(calc.singleMaxMg - calc.singleMinMg) < 0.05) "${ClinicalCalculators.fmt(calc.singleMinMg, 1)} mg / dose"
+                                else "${ClinicalCalculators.fmt(calc.singleMinMg, 1)}–${ClinicalCalculators.fmt(calc.singleMaxMg, 1)} mg / dose"
+                                Text("$singleText  (${ped.dosesPerDay}×/day)", fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = MaterialTheme.colorScheme.primary)
                                 calc.syrupVolumes.forEach { (label, vol) ->
                                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                         Text(label, fontSize = 12.sp)
@@ -424,15 +451,11 @@ fun DrugDetailScreen(
             }
         }
 
-        // ==================== RENAL DOSE ====================
+        // RENAL DOSE (WITH PLAIN-ENGLISH BEDSIDE LABELS)
         if (drug.renalBands.isNotEmpty()) {
             SectionCard(
                 title = "RENAL DOSE (CrCl / eGFR)",
-                trailing = {
-                    TextButton(onClick = { onJumpToScore("Cockcroft-Gault (CrCl)") }) {
-                        Text("Calc CrCl", fontSize = 12.sp)
-                    }
-                }
+                trailing = { TextButton(onClick = { onJumpToScore("Cockcroft-Gault (CrCl)") }) { Text("Calc CrCl", fontSize = 12.sp) } }
             ) {
                 drug.renalBands.forEach { rb ->
                     val isActive = patient.crCl != null && patient.crCl >= rb.minCrCl && patient.crCl < rb.maxCrCl
@@ -442,16 +465,15 @@ fun DrugDetailScreen(
                         rb.status == "CAUTION" -> if (isDark) CautionAmberBgDark else CautionAmberBgLight
                         else -> if (isDark) SafeGreenBgDark else SafeGreenBgLight
                     }
+                    val plain = renalPlainLabel(rb.band)
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(rowBg)
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(rowBg).padding(horizontal = 8.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.Top
                     ) {
-                        Column(modifier = Modifier.width(74.dp)) {
-                            Text(rb.band, fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                        Column(modifier = Modifier.width(86.dp)) {
+                            Text(rb.band, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            if (plain.isNotBlank()) Text(plain, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Spacer(Modifier.height(2.dp))
                             StatusPill(rb.status, rb.status, isDark)
                         }
                         Spacer(Modifier.width(8.dp))
@@ -466,15 +488,11 @@ fun DrugDetailScreen(
             }
         }
 
-        // ==================== HEPATIC DOSE ====================
+        // HEPATIC DOSE (WITH PLAIN-ENGLISH BEDSIDE LABELS)
         if (drug.hepaticBands.isNotEmpty()) {
             SectionCard(
                 title = "HEPATIC DOSE (Child-Pugh)",
-                trailing = {
-                    TextButton(onClick = { onJumpToScore("Child-Pugh") }) {
-                        Text("Calc Child-Pugh", fontSize = 12.sp)
-                    }
-                }
+                trailing = { TextButton(onClick = { onJumpToScore("Child-Pugh") }) { Text("Calc Child-Pugh", fontSize = 12.sp) } }
             ) {
                 drug.hepaticBands.forEach { hb ->
                     val isActive = patient.childPugh != null && hb.childPugh.equals(patient.childPugh, ignoreCase = true)
@@ -484,16 +502,15 @@ fun DrugDetailScreen(
                         hb.status == "CAUTION" -> if (isDark) CautionAmberBgDark else CautionAmberBgLight
                         else -> if (isDark) SafeGreenBgDark else SafeGreenBgLight
                     }
+                    val plain = hepaticPlainLabel(hb.childPugh)
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(rowBg)
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(rowBg).padding(horizontal = 8.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.Top
                     ) {
-                        Column(modifier = Modifier.width(74.dp)) {
-                            Text("Class ${hb.childPugh}", fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                        Column(modifier = Modifier.width(86.dp)) {
+                            Text("Class ${hb.childPugh}", fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            if (plain.isNotBlank()) Text(plain, fontSize = 10.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Spacer(Modifier.height(2.dp))
                             StatusPill(hb.status, hb.status, isDark)
                         }
                         Spacer(Modifier.width(8.dp))
@@ -508,7 +525,7 @@ fun DrugDetailScreen(
             }
         }
 
-        // ==================== PREGNANCY, LACTATION, GERIATRIC & SAFE SWAPS ====================
+        // PREGNANCY, LACTATION, GERIATRIC & SAFE SWAPS
         SectionCard(title = "PREGNANCY · LACTATION · ELDERLY") {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 StatusPill("Preg: ${drug.pregnancyStatus}", drug.pregnancyStatus, isDark)
@@ -531,27 +548,22 @@ fun DrugDetailScreen(
                 Spacer(Modifier.height(4.dp))
                 drug.safeSwaps.forEach { sw ->
                     Surface(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 3.dp)
-                            .clickable(enabled = sw.targetDrugId.isNotBlank()) {
-                                if (sw.targetDrugId.isNotBlank()) onOpenDrugById(sw.targetDrugId)
-                            },
+                        modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp).clickable(enabled = sw.targetDrugId.isNotBlank()) {
+                            if (sw.targetDrugId.isNotBlank()) onOpenDrugById(sw.targetDrugId)
+                        },
                         shape = RoundedCornerShape(8.dp),
                         color = if (isDark) SafeGreenBgDark else SafeGreenBgLight
                     ) {
                         Column(modifier = Modifier.padding(9.dp)) {
                             Text("${sw.context}  →  ${sw.insteadGive}", fontWeight = FontWeight.Bold, fontSize = 12.5.sp, color = if (isDark) Color(0xFF4ADE80) else SafeGreen)
-                            if (sw.reason.isNotBlank()) {
-                                Text(sw.reason, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
+                            if (sw.reason.isNotBlank()) Text(sw.reason, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
             }
         }
 
-        // ==================== STEP-DOWN, COUNSELING & PEARLS ====================
+        // STEP-DOWN, COUNSELING & PEARLS
         if (drug.ivToOralStepDown.isNotBlank() || drug.counselingPearl.isNotBlank() || drug.bedsidePearls.isNotEmpty()) {
             SectionCard(title = "BEDSIDE PEARLS & TIMING") {
                 if (drug.ivToOralStepDown.isNotBlank()) {
@@ -562,13 +574,11 @@ fun DrugDetailScreen(
                     Text("Patient Timing / Counseling: ${drug.counselingPearl}", fontSize = 12.5.sp)
                     Spacer(Modifier.height(5.dp))
                 }
-                drug.bedsidePearls.forEach { p ->
-                    Text("• $p", fontSize = 12.5.sp, modifier = Modifier.padding(top = 2.dp))
-                }
+                drug.bedsidePearls.forEach { p -> Text("• $p", fontSize = 12.5.sp, modifier = Modifier.padding(top = 2.dp)) }
             }
         }
 
-        // ==================== PERSONAL HOSPITAL NOTE ====================
+        // PERSONAL HOSPITAL NOTE
         SectionCard(title = "MY HOSPITAL / OPD NOTE") {
             OutlinedTextField(
                 value = noteDraft,
@@ -578,22 +588,9 @@ fun DrugDetailScreen(
                 minLines = 2
             )
             Spacer(Modifier.height(6.dp))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    if (noteSavedFeedback) "Saved offline." else "Stored privately on this phone.",
-                    fontSize = 11.5.sp,
-                    color = if (noteSavedFeedback) SafeGreen else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Button(onClick = {
-                    onSaveNote(noteDraft)
-                    noteSavedFeedback = true
-                }) {
-                    Text("Save Note", fontSize = 12.sp)
-                }
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text(if (noteSavedFeedback) "Saved offline." else "Stored privately on this phone.", fontSize = 11.5.sp, color = if (noteSavedFeedback) SafeGreen else MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = { onSaveNote(noteDraft); noteSavedFeedback = true }) { Text("Save Note", fontSize = 12.sp) }
             }
         }
 

@@ -152,6 +152,18 @@ class MedicaRepository(private val context: Context) {
         }
     }
 
+    // Recent 5 Lookups (stored as "drug:<id>" or "proto:<id>")
+    fun getRecentKeys(): List<String> {
+        val raw = prefs.getString("recent_keys", "") ?: ""
+        return raw.split("|").filter { it.isNotBlank() }.take(5)
+    }
+
+    fun recordRecent(key: String): List<String> {
+        val next = (listOf(key) + getRecentKeys().filter { it != key }).take(5)
+        prefs.edit().putString("recent_keys", next.joinToString("|")).apply()
+        return next
+    }
+
     fun isDarkTheme(): Boolean = prefs.getBoolean("amoled_dark", false)
 
     fun setDarkTheme(dark: Boolean) {

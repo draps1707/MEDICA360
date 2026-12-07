@@ -88,6 +88,7 @@ fun Medica360App(repo: MedicaRepository) {
     var allProtocols by remember { mutableStateOf(repo.getAllProtocols()) }
     var favorites by remember { mutableStateOf(repo.getFavorites()) }
     var personalNotes by remember { mutableStateOf(repo.getPersonalNotes()) }
+    var recentKeys by remember { mutableStateOf(repo.getRecentKeys()) }
 
     var activeDrug by remember { mutableStateOf<Drug?>(null) }
     var activeProtocol by remember { mutableStateOf<Protocol?>(null) }
@@ -220,11 +221,12 @@ fun Medica360App(repo: MedicaRepository) {
                             drugs = allDrugs,
                             protocols = allProtocols,
                             favorites = favorites,
+                            recentKeys = recentKeys,
                             patient = patient,
                             isDark = isDark,
                             onUpdatePatient = { patient = it },
-                            onOpenDrug = { activeDrug = it },
-                            onOpenProtocol = { activeProtocol = it },
+                            onOpenDrug = { recentKeys = repo.recordRecent("drug:${it.id}"); activeDrug = it },
+                            onOpenProtocol = { recentKeys = repo.recordRecent("proto:${it.id}"); activeProtocol = it },
                             onJumpToScores = { scoreName ->
                                 pendingScoreJump = scoreName
                                 currentTab = 2
@@ -242,7 +244,7 @@ fun Medica360App(repo: MedicaRepository) {
                             patient = patient,
                             isDark = isDark,
                             onUpdatePatient = { patient = it },
-                            onOpenProtocol = { activeProtocol = it }
+                            onOpenProtocol = { recentKeys = repo.recordRecent("proto:${it.id}"); activeProtocol = it }
                         )
                     }
 

@@ -4,11 +4,17 @@ import kotlinx.serialization.Serializable
 
 data class PatientContext(
     val weightKg: Double? = null,
+    val isEstimatedWeight: Boolean = false,
     val crCl: Double? = null,
-    val childPugh: String? = null // "A", "B", "C", or null
+    val renalPresetLabel: String? = null, // e.g., "Mod CKD", "Severe CKD", "Dialysis"
+    val childPugh: String? = null, // "A", "B", "C", or null
+    val isPregnant: Boolean = false,
+    val isBreastfeeding: Boolean = false,
+    val isElderly: Boolean = false,
+    val updatedAtMs: Long = System.currentTimeMillis()
 ) {
     val hasAny: Boolean
-        get() = weightKg != null || crCl != null || !childPugh.isNullOrBlank()
+        get() = weightKg != null || crCl != null || !childPugh.isNullOrBlank() || isPregnant || isBreastfeeding || isElderly
 }
 
 @Serializable

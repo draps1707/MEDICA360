@@ -45,6 +45,7 @@ import com.medica360.app.data.DrugInteraction
 import com.medica360.app.data.FluidProtocol
 import com.medica360.app.data.PatientContext
 import com.medica360.app.data.VaccineEntry
+import com.medica360.app.ui.components.CopyBedsideButton
 import com.medica360.app.ui.components.PatientContextStrip
 import com.medica360.app.ui.components.SectionCard
 import com.medica360.app.ui.components.StatusPill
@@ -201,6 +202,7 @@ fun DripsFluidsScreen(
                             RateLine("Per Hour", "${ClinicalCalculators.fmt(rates.mlPerHour, 1)} mL / hr")
                             RateLine("Microdrip (60 gtt/mL)", "${ClinicalCalculators.fmt(rates.microDropsPerMin, 1)} microdrops / min")
                             RateLine("Macrodrip (15 / 20 gtt/mL)", "${ClinicalCalculators.fmt(rates.macro15DropsPerMin, 1)}  /  ${ClinicalCalculators.fmt(rates.macro20DropsPerMin, 1)} drops / min")
+                            CopyBedsideButton("IV Fluids: ${ClinicalCalculators.fmt(rates.mlPerDay, 0)} mL/day (${ClinicalCalculators.fmt(rates.bottles500MlPerDay, 1)} bottles) = ${ClinicalCalculators.fmt(rates.mlPerHour, 1)} mL/hr (${ClinicalCalculators.fmt(rates.microDropsPerMin, 1)} microdrops/min)", "Copy Fluid Order")
                         }
                     }
                 }
