@@ -1,0 +1,122 @@
+[
+  {
+    "ageGroup": "At Birth",
+    "category": "NIS",
+    "vaccineName": "BCG, OPV-0, Hepatitis B (Birth dose)",
+    "doseAndRoute": "BCG 0.05 mL ID (<1 mo) · OPV 2 drops PO · Hep B 0.5 mL IM",
+    "site": "Left upper arm (BCG) · Anterolateral mid-thigh (Hep B)",
+    "notes": "Give Hep B within 24 hours of birth."
+  },
+  {
+    "ageGroup": "6 Weeks",
+    "category": "NIS",
+    "vaccineName": "OPV-1, Pentavalent-1, Rotavirus-1, fIPV-1, PCV-1",
+    "doseAndRoute": "Penta & PCV 0.5 mL IM · fIPV 0.1 mL ID · OPV/Rota Oral",
+    "site": "Left thigh (Penta) · Right thigh (PCV) · Right upper arm (fIPV)",
+    "notes": "Pentavalent = DPT + Hep B + Hib."
+  },
+  {
+    "ageGroup": "10 Weeks",
+    "category": "NIS",
+    "vaccineName": "OPV-2, Pentavalent-2, Rotavirus-2",
+    "doseAndRoute": "Penta 0.5 mL IM · OPV/Rota Oral",
+    "site": "Anterolateral mid-thigh",
+    "notes": "Minimum 4-week gap from 6-week doses."
+  },
+  {
+    "ageGroup": "14 Weeks",
+    "category": "NIS",
+    "vaccineName": "OPV-3, Pentavalent-3, Rotavirus-3, fIPV-2, PCV-2",
+    "doseAndRoute": "Penta & PCV 0.5 mL IM · fIPV 0.1 mL ID",
+    "site": "Thighs (Penta/PCV) · Right upper arm (fIPV)",
+    "notes": "Completes primary infant series."
+  },
+  {
+    "ageGroup": "9–12 Months",
+    "category": "NIS",
+    "vaccineName": "MR-1, JE-1 (endemic), PCV-Booster, fIPV-3, Vitamin A (1st)",
+    "doseAndRoute": "MR 0.5 mL SC · PCV 0.5 mL IM · Vit A 1 lakh IU PO",
+    "site": "Right upper arm (MR) · Left upper arm (JE) · Thigh (PCV)",
+    "notes": "JE given in endemic districts (including parts of Odisha)."
+  },
+  {
+    "ageGroup": "16–24 Months",
+    "category": "NIS",
+    "vaccineName": "MR-2, JE-2, DPT Booster-1, OPV Booster, Vitamin A (2nd)",
+    "doseAndRoute": "DPT 0.5 mL IM · MR 0.5 mL SC · Vit A 2 lakh IU PO q6mo till 5 yrs",
+    "site": "Anterolateral thigh (DPT) · Upper arm (MR/JE)",
+    "notes": "Catch-up MR allowed up to 5 years."
+  },
+  {
+    "ageGroup": "5–6 Years",
+    "category": "NIS",
+    "vaccineName": "DPT Booster-2",
+    "doseAndRoute": "0.5 mL IM",
+    "site": "Upper arm (Deltoid)",
+    "notes": "School-entry booster."
+  },
+  {
+    "ageGroup": "10 & 16 Years",
+    "category": "NIS",
+    "vaccineName": "Td (Tetanus & adult Diphtheria)",
+    "doseAndRoute": "0.5 mL IM",
+    "site": "Deltoid",
+    "notes": "Replaces TT under India NIS."
+  },
+  {
+    "ageGroup": "Pregnancy",
+    "category": "ADULT",
+    "vaccineName": "Td-1 & Td-2 (or Td Booster) + Influenza",
+    "doseAndRoute": "0.5 mL IM (Td-1 early pregnancy, Td-2 after 4 wks; Tdap ideal 27–36 wks)",
+    "site": "Deltoid",
+    "notes": "Only 1 Td booster needed if 2 doses received within last 3 years. Avoid live vaccines (MMR, Varicella)!"
+  },
+  {
+    "ageGroup": "Elderly (≥60 yrs) / Chronic Disease",
+    "category": "ADULT",
+    "vaccineName": "Influenza (Annual) + Pneumococcal (PCV13/15/20 + PPSV23)",
+    "doseAndRoute": "0.5 mL IM",
+    "site": "Deltoid",
+    "notes": "Essential for DM, COPD, Asthma, Heart Failure, CKD, Cirrhosis, and Splenectomy."
+  },
+  {
+    "ageGroup": "Healthcare Workers / CKD",
+    "category": "ADULT",
+    "vaccineName": "Hepatitis B (0, 1, 6 months)",
+    "doseAndRoute": "20 mcg (1 mL) IM (40 mcg double-dose in Dialysis/CKD!)",
+    "site": "Deltoid (never gluteal)",
+    "notes": "Check anti-HBs titer 1–2 months after 3rd dose (protective ≥10 mIU/mL)."
+  },
+  {
+    "ageGroup": "Adults ≥50 yrs",
+    "category": "ADULT",
+    "vaccineName": "Recombinant Zoster Vaccine (Shingrix)",
+    "doseAndRoute": "0.5 mL IM — 2 doses (0 and 2–6 months)",
+    "site": "Deltoid",
+    "notes": "Prevents Herpes Zoster & post-herpetic neuralgia."
+  },
+  {
+    "ageGroup": "Rabies Category II (Minor scratch, no bleed)",
+    "category": "PEP",
+    "vaccineName": "Anti-Rabies Vaccine ONLY (No RIG)",
+    "doseAndRoute": "Intradermal (Updated Thai Red Cross): 0.1 mL × 2 sites on Days 0, 3, 7, 28  |  IM (Essen): 1 vial Deltoid on Days 0, 3, 7, 14, 28",
+    "site": "Deltoid (NEVER gluteal!)",
+    "notes": "Wash wound thoroughly with soap & running water for 15 minutes FIRST!"
+  },
+  {
+    "ageGroup": "Rabies Category III (Transdermal bite/bleed/lick on broken skin)",
+    "category": "PEP",
+    "vaccineName": "Anti-Rabies Vaccine + RIG (HRIG 20 IU/kg or ERIG 40 IU/kg)",
+    "doseAndRoute": "Infiltrate as much RIG as possible directly into & around wounds on Day 0 (within 7 days of 1st vaccine). Use calculator above for exact mL!",
+    "site": "Wound infiltration (RIG) + Separate Deltoid (Vaccine)",
+    "notes": "NEVER inject RIG and vaccine in the same syringe or same limb. Previously vaccinated: 2 boosters (Day 0 & Day 3), NO RIG."
+  },
+  {
+    "ageGroup": "Tetanus Wound Prophylaxis",
+    "category": "PEP",
+    "vaccineName": "Td Vaccine ± TIG (250–500 IU IM)",
+    "doseAndRoute": "Clean wound: Td if ≥10 yrs since last dose (no TIG). Dirty/crush wound: Td if ≥5 yrs since last dose + TIG 250 IU IM if <3 prior doses or unknown.",
+    "site": "Deltoid (Td) + Opposite site (TIG)",
+    "notes": "Thorough wound debridement is equally critical."
+  }
+]

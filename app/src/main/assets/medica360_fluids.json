@@ -1,0 +1,58 @@
+[
+  {
+    "condition": "Septic Shock / Sepsis",
+    "fluidOfChoice": "Balanced Crystalloid (Ringer's Lactate / Plasmalyte) or 0.9% NS",
+    "avoidFluid": "Avoid Starches (HES) & Hypotonic fluids.",
+    "bolusAndRate": "30 mL/kg IV within first 3 hours; reassess dynamic responsiveness.",
+    "monitoring": "MAP ≥65, lactate clearance, lung crackles, urine output ≥0.5 mL/kg/hr."
+  },
+  {
+    "condition": "Dengue (Warning Signs / Shock)",
+    "fluidOfChoice": "0.9% NS or Ringer's Lactate (Isotonic only)",
+    "avoidFluid": "Avoid 0.45% NS / D5W alone; stop IV fluids promptly after 24–48h critical phase.",
+    "bolusAndRate": "Warning signs: 5–7 → 3–5 → 2–3 mL/kg/hr. Shock: 10–20 mL/kg over 15–30 min.",
+    "monitoring": "Serial Hematocrit, pulse pressure, urine output 0.5 mL/kg/hr."
+  },
+  {
+    "condition": "Diabetic Ketoacidosis (DKA)",
+    "fluidOfChoice": "0.9% NS initially → switch to 0.45% NS if corrected Na⁺ ≥135 → add D5W when BG <250",
+    "avoidFluid": "Avoid hypotonic fluid before hemodynamic stability.",
+    "bolusAndRate": "15–20 mL/kg (1–1.5 L) in 1st hour, then 250–500 mL/hr.",
+    "monitoring": "Hourly BG, q2–4h K⁺ & Corrected Na⁺."
+  },
+  {
+    "condition": "Hemorrhagic / Ischemic Stroke",
+    "fluidOfChoice": "0.9% Normal Saline (Isotonic)",
+    "avoidFluid": "STRICTLY AVOID D5W, 0.45% NS, and excess RL (worsen cerebral edema!).",
+    "bolusAndRate": "Euvolemic maintenance ~1.5–2 L/day (60–80 mL/hr).",
+    "monitoring": "Serum Na⁺ (avoid hyponatremia), GCS, BP target."
+  },
+  {
+    "condition": "Burns (Parkland Formula)",
+    "fluidOfChoice": "Ringer's Lactate (RL)",
+    "avoidFluid": "Avoid colloids in first 24 hours; avoid dextrose in adults.",
+    "bolusAndRate": "4 mL × Weight(kg) × %TBSA in 24h: give HALF in first 8h from time of burn, HALF in next 16h.",
+    "monitoring": "Titrate to urine output 0.5 mL/kg/hr (1 mL/kg/hr in children)."
+  },
+  {
+    "condition": "Cirrhosis / Ascites / SBP",
+    "fluidOfChoice": "20% Human Albumin (for LVP >5 L or SBP) + cautious 0.9% NS only if hypovolemic",
+    "avoidFluid": "Avoid excess NS (worsens ascites & edema).",
+    "bolusAndRate": "SBP: Albumin 1.5 g/kg Day 1, 1 g/kg Day 3. LVP >5 L: 6–8 g Albumin per liter removed.",
+    "monitoring": "Creatinine, Na⁺, urine output."
+  },
+  {
+    "condition": "Pediatric Severe Dehydration (WHO Plan C)",
+    "fluidOfChoice": "Ringer's Lactate (or 0.9% NS)",
+    "avoidFluid": "NEVER use plain D5W for shock resuscitation.",
+    "bolusAndRate": "100 mL/kg total: Infants (<12 mo) 30 mL/kg over 1h then 70 mL/kg over 5h; Children (≥1 yr) 30 mL/kg over 30 min then 70 mL/kg over 2.5h.",
+    "monitoring": "Capillary refill, sensorium, urine output; switch to ORS as soon as child can drink."
+  },
+  {
+    "condition": "Hyponatremia (Severe Symptomatic)",
+    "fluidOfChoice": "3% Hypertonic Saline",
+    "avoidFluid": "NEVER exceed Na⁺ rise >8 mEq/L in 24 hours (Osmotic Demyelination Syndrome!).",
+    "bolusAndRate": "100 mL of 3% NaCl IV over 10 min (may repeat ×2 if seizing/comatose to raise Na⁺ by 4–6 mEq/L quickly).",
+    "monitoring": "Check serum Na⁺ every 2–4 hours; watch for brisk water diuresis."
+  }
+]

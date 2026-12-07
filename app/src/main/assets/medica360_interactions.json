@@ -1,0 +1,128 @@
+[
+  {
+    "drugA": "Meropenem",
+    "drugB": "Valproate",
+    "severity": "CONTRAINDICATED",
+    "effect": "Drops Valproate serum levels by 60–90% within 24–48h → breakthrough seizures.",
+    "action": "Switch antibiotic (e.g., Pip-Tazo) or add alternative AED (Levetiracetam)."
+  },
+  {
+    "drugA": "Ceftriaxone",
+    "drugB": "IV Calcium (RL / Ca-Gluconate)",
+    "severity": "CONTRAINDICATED",
+    "effect": "Fatal Ceftriaxone-Calcium precipitation in lungs & kidneys in neonates.",
+    "action": "Strictly contraindicated in neonates (use Cefotaxime); flush line thoroughly in adults."
+  },
+  {
+    "drugA": "Nitroglycerin",
+    "drugB": "Sildenafil / Tadalafil",
+    "severity": "CONTRAINDICATED",
+    "effect": "Severe, refractory life-threatening hypotension & MI.",
+    "action": "Avoid nitrates for 24h after Sildenafil and 48h after Tadalafil."
+  },
+  {
+    "drugA": "Telmisartan",
+    "drugB": "Spironolactone",
+    "severity": "MAJOR",
+    "effect": "Severe hyperkalemia (especially in CKD or elderly).",
+    "action": "Monitor serum K⁺ and Creatinine closely within 1 week."
+  },
+  {
+    "drugA": "Telmisartan",
+    "drugB": "Ibuprofen / NSAIDs",
+    "severity": "MAJOR",
+    "effect": "Triple-whammy AKI risk (with diuretics) + loss of BP control + hyperkalemia.",
+    "action": "Use Paracetamol instead of NSAIDs."
+  },
+  {
+    "drugA": "Piperacillin-Tazobactam",
+    "drugB": "Vancomycin",
+    "severity": "MAJOR",
+    "effect": "Significantly increased risk of Acute Kidney Injury (AKI).",
+    "action": "Monitor daily creatinine or consider Cefepime/Meropenem if appropriate."
+  },
+  {
+    "drugA": "Azithromycin",
+    "drugB": "Ondansetron",
+    "severity": "MAJOR",
+    "effect": "Additive QTc prolongation → Torsades de Pointes risk.",
+    "action": "Check baseline QTc and serum K⁺/Mg²⁺; avoid in QTc >480 ms."
+  },
+  {
+    "drugA": "Azithromycin",
+    "drugB": "Ciprofloxacin",
+    "severity": "MAJOR",
+    "effect": "Additive QTc prolongation.",
+    "action": "Avoid combination; pick single appropriate class or use Doxycycline."
+  },
+  {
+    "drugA": "Ciprofloxacin",
+    "drugB": "Prednisolone / Steroids",
+    "severity": "MAJOR",
+    "effect": "Markedly increased risk of Achilles tendonitis and tendon rupture (especially >60 yrs).",
+    "action": "Switch fluoroquinolone to Cefuroxime or Amox-Clav if possible."
+  },
+  {
+    "drugA": "Metronidazole",
+    "drugB": "Alcohol",
+    "severity": "MAJOR",
+    "effect": "Disulfiram-like reaction (flushing, severe vomiting, hypotension).",
+    "action": "Avoid alcohol during course and 48 hours after."
+  },
+  {
+    "drugA": "Metronidazole",
+    "drugB": "Warfarin",
+    "severity": "MAJOR",
+    "effect": "Inhibits Warfarin metabolism → sharp INR spike & bleeding.",
+    "action": "Monitor INR closely within 3–5 days; reduce Warfarin dose empirically if needed."
+  },
+  {
+    "drugA": "Apixaban",
+    "drugB": "Ibuprofen / Aspirin",
+    "severity": "MAJOR",
+    "effect": "Substantially increases major GI and intracranial bleeding.",
+    "action": "Avoid NSAIDs; stop Aspirin unless recent ACS/stent; add Pantoprazole."
+  },
+  {
+    "drugA": "Metformin",
+    "drugB": "IV Iodinated Contrast",
+    "severity": "MAJOR",
+    "effect": "Risk of contrast-associated AKI leading to Metformin lactic acidosis.",
+    "action": "Hold Metformin on day of contrast and 48h after if eGFR <45 or acute illness; recheck Cr."
+  },
+  {
+    "drugA": "Doxycycline",
+    "drugB": "Iron / Calcium / Antacids",
+    "severity": "MODERATE",
+    "effect": "Chelation reduces Doxycycline absorption by >50% → treatment failure.",
+    "action": "Separate doses by at least 2 hours."
+  },
+  {
+    "drugA": "Levothyroxine",
+    "drugB": "Iron / Calcium / Pantoprazole",
+    "severity": "MODERATE",
+    "effect": "Markedly reduces Levothyroxine absorption → persistent high TSH.",
+    "action": "Take Levothyroxine empty stomach; separate Iron/Calcium by ≥4 hours."
+  },
+  {
+    "drugA": "Labetalol",
+    "drugB": "Salbutamol",
+    "severity": "MAJOR",
+    "effect": "Non-selective beta-blockade antagonizes bronchodilation → severe bronchospasm.",
+    "action": "Avoid Labetalol in asthma/COPD; use Nicardipine or Amlodipine."
+  },
+  {
+    "drugA": "Dobutamine",
+    "drugB": "Sodium Bicarbonate",
+    "severity": "MAJOR",
+    "effect": "Alkaline solution inactivates catecholamines in IV tubing.",
+    "action": "Infuse through separate IV lumens."
+  },
+  {
+    "drugA": "Furosemide",
+    "drugB": "Gentamicin / Amikacin",
+    "severity": "MAJOR",
+    "effect": "Additive ototoxicity and nephrotoxicity.",
+    "action": "Avoid if possible; monitor creatinine and hearing."
+  }
+]

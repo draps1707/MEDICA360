@@ -1,0 +1,369 @@
+package com.medica360.app.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CloudDownload
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.medica360.app.data.Drug
+import com.medica360.app.data.PatientContext
+import com.medica360.app.data.Protocol
+import com.medica360.app.net.OpenFdaClient
+import com.medica360.app.ui.components.PatientContextStrip
+import com.medica360.app.ui.components.StatusPill
+import kotlinx.coroutines.launch
+
+@Composable
+fun DrugsHomeScreen(
+    drugs: List<Drug>,
+    protocols: List<Protocol>,
+    favorites: Set<String>,
+    patient: PatientContext,
+    isDark: Boolean,
+    onUpdatePatient: (PatientContext) -> Unit,
+    onOpenDrug: (Drug) -> Unit,
+    onOpenProtocol: (Protocol) -> Unit,
+    onJumpToScores: (String) -> Unit,
+    onOnlineDrugSaved: (Drug) -> Unit
+) {
+    var query by remember { mutableStateOf("") }
+    var selectedCategory by remember { mutableStateOf("All") }
+    var isFetching by remember { mutableStateOf(false) }
+    var fetchError by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+
+    val categories = listOf("All", "Pinned", "Antibiotic", "ICU Infusion", "Analgesic", "Cardiovascular", "Endocrine", "Emergency / Antidote", "Saved Online")
+    val q = query.trim().lowercase()
+
+    val matchedDrugs = remember(drugs, q, selectedCategory, favorites) {
+        drugs.filter { d ->
+            val catMatch = when {
+                q.isNotBlank() -> true
+                selectedCategory == "All" -> true
+                selectedCategory == "Pinned" -> favorites.contains(d.id)
+                selectedCategory == "Saved Online" -> d.isOnlineFetched
+                else -> d.category.equals(selectedCategory, ignoreCase = true) || d.category.contains(selectedCategory, ignoreCase = true)
+            }
+            val queryMatch = q.isBlank() ||
+                d.name.lowercase().contains(q) ||
+                d.drugClass.lowercase().contains(q) ||
+                d.indianBrands.any { it.lowercase().contains(q) } ||
+                d.indications.any { it.indication.lowercase().contains(q) }
+            catMatch && queryMatch
+        }
+    }
+
+    val matchedProtocols = remember(protocols, q) {
+        if (q.isBlank()) emptyList()
+        else protocols.filter { p ->
+            p.name.lowercase().contains(q) ||
+                p.category.lowercase().contains(q) ||
+                p.firstLineAdult.lowercase().contains(q)
+        }
+    }
+
+    val scoreShortcuts = listOf(
+        "CKD-EPI (eGFR)", "Cockcroft-Gault (CrCl)", "Child-Pugh", "MELD-Na",
+        "CHA2DS2-VASc", "HAS-BLED", "CURB-65", "Wells DVT", "Wells PE",
+        "HEART Score", "Centor / McIsaac", "qSOFA & MAP", "GCS", "QTc",
+        "Corrected Ca / Na", "Anion Gap", "BMI & BSA", "Steroid Converter"
+    )
+    val matchedScores = remember(q) {
+        if (q.isBlank()) emptyList()
+        else scoreShortcuts.filter { it.lowercase().contains(q) }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 14.dp, vertical = 10.dp)
+    ) {
+        // Universal Search Bar
+        OutlinedTextField(
+            value = query,
+            onValueChange = {
+                query = it
+                fetchError = null
+            },
+            placeholder = { Text("Search drug, brand, disease, drip, or score…", fontSize = 14.sp) },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+            trailingIcon = {
+                if (query.isNotBlank()) {
+                    IconButton(onClick = { query = ""; fetchError = null }) {
+                        Icon(Icons.Default.Close, contentDescription = "Clear")
+                    }
+                }
+            },
+            singleLine = true,
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(Modifier.height(8.dp))
+
+        // Slim Active Patient Strip
+        PatientContextStrip(patient = patient, onUpdate = onUpdatePatient)
+
+        if (q.isBlank()) {
+            Spacer(Modifier.height(8.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                categories.forEach { cat ->
+                    FilterChip(
+                        selected = selectedCategory == cat,
+                        onClick = { selectedCategory = cat },
+                        label = { Text(cat, fontSize = 12.sp) }
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(8.dp))
+
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            contentPadding = PaddingValues(bottom = 20.dp)
+        ) {
+            if (matchedProtocols.isNotEmpty()) {
+                item {
+                    Text(
+                        "TREATMENT PROTOCOLS",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+                items(matchedProtocols, key = { "proto_${it.id}" }) { proto ->
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onOpenProtocol(proto) },
+                        shape = RoundedCornerShape(10.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(proto.name, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                                Text(proto.source, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            StatusPill("Protocol", "SAFE", isDark)
+                        }
+                    }
+                }
+            }
+
+            if (matchedScores.isNotEmpty()) {
+                item {
+                    Text(
+                        "CLINICAL SCORES",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
+                items(matchedScores, key = { "score_$it" }) { scoreName ->
+                    Surface(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onJumpToScores(scoreName) },
+                        shape = RoundedCornerShape(10.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(scoreName, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                            StatusPill("Open Calculator", "INFO", isDark)
+                        }
+                    }
+                }
+            }
+
+            if (matchedDrugs.isNotEmpty()) {
+                item {
+                    Text(
+                        if (q.isBlank()) "${selectedCategory.uppercase()} (${matchedDrugs.size})" else "DRUGS (${matchedDrugs.size})",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                items(matchedDrugs, key = { it.id }) { drug ->
+                    DrugListRow(
+                        drug = drug,
+                        isFavorite = favorites.contains(drug.id),
+                        isDark = isDark,
+                        onClick = { onOpenDrug(drug) }
+                    )
+                }
+            }
+
+            // Hybrid Online Official FDA Label Fetch (Auto-Saves Permanently Offline)
+            if (q.length >= 3) {
+                item {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp)) {
+                            Text(
+                                text = "Not in your offline vault?",
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 14.sp
+                            )
+                            Text(
+                                text = "Fetch official openFDA label for \"${query.trim()}\" online — automatically saves permanently offline.",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            if (fetchError != null) {
+                                Spacer(Modifier.height(6.dp))
+                                Text(fetchError!!, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
+                            }
+                            Spacer(Modifier.height(10.dp))
+                            Button(
+                                onClick = {
+                                    isFetching = true
+                                    fetchError = null
+                                    scope.launch {
+                                        val res = OpenFdaClient.fetchDrugLabelOnline(query.trim())
+                                        isFetching = false
+                                        res.onSuccess { fetched ->
+                                            onOnlineDrugSaved(fetched)
+                                            onOpenDrug(fetched)
+                                        }.onFailure { err ->
+                                            fetchError = err.message ?: "Could not fetch label online."
+                                        }
+                                    }
+                                },
+                                enabled = !isFetching,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                if (isFetching) {
+                                    CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                                    Spacer(Modifier.width(8.dp))
+                                    Text("Fetching Official Label…")
+                                } else {
+                                    Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text("Fetch Official FDA Label & Save Offline")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DrugListRow(
+    drug: Drug,
+    isFavorite: Boolean,
+    isDark: Boolean,
+    onClick: () -> Unit
+) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(11.dp),
+        color = MaterialTheme.colorScheme.surface,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.45f))
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 13.dp, vertical = 11.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(drug.name, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    if (isFavorite) {
+                        Spacer(Modifier.width(5.dp))
+                        Icon(
+                            Icons.Default.Star,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
+                }
+                Text(
+                    text = buildString {
+                        append(drug.drugClass)
+                        if (drug.indianBrands.isNotEmpty()) {
+                            append(" · ")
+                            append(drug.indianBrands.take(3).joinToString(", "))
+                        }
+                    },
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1
+                )
+            }
+            Spacer(Modifier.width(8.dp))
+            if (drug.isInfusion) {
+                StatusPill("IV Drip", "CAUTION", isDark)
+            } else if (drug.isOnlineFetched && !drug.isVerified) {
+                StatusPill("Online", "CAUTION", isDark)
+            } else {
+                StatusPill(drug.category.take(10), "INFO", isDark)
+            }
+        }
+    }
+}

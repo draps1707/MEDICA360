@@ -1,0 +1,500 @@
+[
+  {
+    "id": "scrub_typhus",
+    "name": "Scrub Typhus",
+    "category": "Tropical & Infectious",
+    "source": "ICMR / DHR India Guidelines",
+    "doNotGive": [
+      "Do NOT delay empiric treatment waiting for IgM ELISA or Weil-Felix if clinically suspected (eschar / acute febrile illness).",
+      "Do NOT give Doxycycline in pregnancy (use Azithromycin)."
+    ],
+    "targets": [
+      "Expect defervescence within 48 hours of starting Doxycycline/Azithromycin.",
+      "Admit immediately if SpO₂ <94%, hypotension, altered sensorium, AKI, or jaundice."
+    ],
+    "firstLineAdult": "Doxycycline 100 mg PO BD × 7 days  (Alt: Azithromycin 500 mg PO OD × 5 days).",
+    "firstLinePediatric": "Doxycycline 2.2 mg/kg/dose PO BD (max 100 mg/dose) × 7 days  OR  Azithromycin 10 mg/kg/day PO OD × 5 days.",
+    "pediatricCalc": {
+      "drugLabel": "Doxycycline (Pediatric)",
+      "mgPerKgPerDose": 2.2,
+      "frequencyLabel": "PO BD × 7 days",
+      "maxSingleDoseMg": 100.0
+    },
+    "pregnancyRegimen": "Azithromycin 500 mg PO OD × 5 days (Safe in all trimesters).",
+    "severeRegimen": "ICU / Complicated (ARDS, AKI, Meningoencephalitis, Shock): IV Doxycycline 200 mg load then 100 mg IV q12h  +  IV Azithromycin 500 mg OD (combination therapy improves survival in severe scrub typhus — INTREST trial).",
+    "supportiveCare": [
+      "Monitor SpO₂ closely (early ARDS), platelets, LFTs, serum creatinine.",
+      "If fever persists >48h despite therapy, re-evaluate for Malaria, Enteric Fever, or Leptospirosis."
+    ],
+    "linkedDrugIds": [
+      "doxycycline",
+      "azithromycin",
+      "paracetamol"
+    ]
+  },
+  {
+    "id": "malaria",
+    "name": "Malaria (Vivax, Falciparum & Severe)",
+    "category": "Tropical & Infectious",
+    "source": "NVBDCP India / WHO Malaria",
+    "doNotGive": [
+      "NEVER give Primaquine in Pregnancy, infants <6 months, or severe G6PD deficiency!",
+      "Do NOT use Chloroquine for P. falciparum in India (widespread resistance)."
+    ],
+    "targets": [
+      "Confirm species via RDT / Peripheral Smear, but NEVER delay IV Artesunate in severe malaria.",
+      "Monitor blood glucose q4h (severe malaria & quinine cause hypoglycemia)."
+    ],
+    "firstLineAdult": "P. vivax: Chloroquine (10 mg/kg Day 1, 10 mg/kg Day 2, 5 mg/kg Day 3 — total 25 mg base/kg) + Primaquine 0.25 mg/kg OD × 14 days.\nP. falciparum: ACT (Artesunate + SP × 3 days, or Artemether-Lumefantrine in North-East India) + Primaquine 0.75 mg/kg single dose Day 2.",
+    "firstLinePediatric": "Same mg/kg Chloroquine / ACT weight-pack; Severe Malaria (<20 kg): IV Artesunate 3.0 mg/kg at 0, 12, 24h.",
+    "pediatricCalc": {
+      "drugLabel": "IV Artesunate (Severe Malaria)",
+      "mgPerKgPerDose": 2.4,
+      "frequencyLabel": "IV at 0, 12, 24h (use 3 mg/kg if <20 kg)",
+      "maxSingleDoseMg": 240.0
+    },
+    "pregnancyRegimen": "P. vivax: Chloroquine only (defer Primaquine until after delivery/lactation).\nP. falciparum: 1st trimester → Artemether-Lumefantrine (WHO updated) or Quinine + Clindamycin; 2nd/3rd trimester → ACT.\nSevere Malaria (ALL trimesters): IV Artesunate immediately.",
+    "severeRegimen": "IV Artesunate 2.4 mg/kg (3.0 mg/kg if <20 kg) IV at 0, 12, 24 hrs, then OD (min 24h) → switch to full 3-day oral ACT once stable.",
+    "supportiveCare": [
+      "Check G6PD status before 14-day Primaquine if available; warn patient to stop if dark cola-colored urine appears.",
+      "Treat seizures with IV Lorazepam; avoid fluid overload in severe falciparum (pulmonary edema risk)."
+    ],
+    "linkedDrugIds": [
+      "artesunate",
+      "paracetamol",
+      "lorazepam"
+    ]
+  },
+  {
+    "id": "tuberculosis_ntep",
+    "name": "Tuberculosis (Drug-Sensitive — NTEP India)",
+    "category": "Tropical & Infectious",
+    "source": "NTEP India Guidelines",
+    "isNtepTb": true,
+    "doNotGive": [
+      "STOP H, R, Z immediately if ALT >3× ULN with symptoms (jaundice/vomiting) OR >5× ULN asymptomatic!",
+      "Do NOT add a single new drug to a failing TB regimen."
+    ],
+    "targets": [
+      "Baseline LFTs, Creatinine, HIV, Blood Sugar, and CBNAAT/Truenat (to rule out Rifampicin resistance).",
+      "Daily FDC dosing strictly by body weight band + Pyridoxine (Vitamin B6) 10–25 mg OD."
+    ],
+    "firstLineAdult": "Intensive Phase (2 months): Daily 4-FDC (HRZE) by weight band.\nContinuation Phase (4 months): Daily 3-FDC (HRE) by weight band.\n(Enter Weight in top bar above to see exact daily tablet count!)",
+    "firstLinePediatric": "Pediatric dispersible FDCs by weight band (H 10, R 15, Z 35, E 20 mg/kg/day) + Pyridoxine.",
+    "pregnancyRegimen": "Standard 2HRZE / 4HRE is SAFE and mandatory in pregnancy + Pyridoxine 25 mg OD (avoid Streptomycin — fetal ototoxicity).",
+    "severeRegimen": "CNS / TB Meningitis: 2HRZE + 7–10 HRE + Dexamethasone taper over 6–8 weeks.\nRenal Failure (CrCl <30): Isoniazid & Rifampicin full daily dose; space Ethambutol & Pyrazinamide to 3×/week (post-HD).\nATT-Induced Hepatitis: Switch temporarily to liver-safe regimen (Ethambutol + Levofloxacin + Streptomycin/Amikacin) until LFTs normalize, then reintroduce R → H → Z one by one.",
+    "supportiveCare": [
+      "Counsel patient that harmless orange-red urine/tears from Rifampicin is expected.",
+      "Screen household contacts and check baseline vision/color vision for Ethambutol."
+    ],
+    "linkedDrugIds": [
+      "dexamethasone"
+    ]
+  },
+  {
+    "id": "hemorrhagic_stroke",
+    "name": "Hemorrhagic Stroke (Intracerebral Hemorrhage)",
+    "category": "ER & Critical Care",
+    "source": "AHA/ASA ICH Guidelines",
+    "doNotGive": [
+      "NEVER give Aspirin, Clopidogrel, Heparin, or Thrombolytics!",
+      "AVOID rapid BP drop >60 mmHg in 1 hour (causes cerebral ischemia & AKI).",
+      "AVOID hypotonic fluids (D5W, 0.45% NS) — worsens cerebral edema!"
+    ],
+    "targets": [
+      "BP Target: Smoothly lower SBP to 130–140 mmHg within 1 hour (if presenting SBP 150–220 mmHg).",
+      "Airway: Intubate immediately if GCS ≤8 or unable to protect airway.",
+      "Urgent Neurosurgery Referral: Cerebellar hemorrhage >3 cm, brainstem compression, hydrocephalus, or deteriorating GCS."
+    ],
+    "firstLineAdult": "1. BP Control: IV Labetalol 20 mg slow bolus → 40–80 mg q10min (or infusion 0.5–2 mg/min) OR IV Nicardipine 5 mg/hr.\n2. Reversal (if on Warfarin): Vitamin K 10 mg IV slow + 4-Factor PCC (or FFP 15 mL/kg).\n3. Raised ICP: Head elevation 30°, 0.9% NS euvolemia, Mannitol 0.5–1 g/kg IV over 20 min (or 3% Hypertonic Saline).",
+    "severeRegimen": "Seizures (treat ONLY if clinical/EEG seizures — no routine prophylactic AEDs): IV Lorazepam 4 mg → IV Levetiracetam 60 mg/kg load.",
+    "supportiveCare": [
+      "Keep normoglycemic (BG 140–180 mg/dL) and normothermic (treat fever aggressively with IV Paracetamol).",
+      "Start intermittent pneumatic compression (IPC) on Day 1 for DVT prophylaxis."
+    ],
+    "linkedDrugIds": [
+      "labetalol",
+      "vitamin_k",
+      "levetiracetam",
+      "lorazepam",
+      "paracetamol"
+    ]
+  },
+  {
+    "id": "uti",
+    "name": "Urinary Tract Infection (UTI)",
+    "category": "Daily OPD & Ward",
+    "source": "ICMR / IDSA Guidelines",
+    "doNotGive": [
+      "NEVER use Nitrofurantoin if CrCl <30 mL/min, at term pregnancy (≥38 wks), or for Pyelonephritis!",
+      "Do NOT treat asymptomatic bacteriuria EXCEPT in pregnancy or before urologic procedures."
+    ],
+    "targets": [
+      "Send urine culture BEFORE antibiotics in pregnancy, men, recurrent UTI, and pyelonephritis.",
+      "Differentiate lower UTI (dysuria only) vs. Pyelonephritis (fever, chills, flank pain)."
+    ],
+    "firstLineAdult": "Uncomplicated Cystitis (Female): Nitrofurantoin 100 mg SR PO BD × 5 days  OR  Fosfomycin 3 g PO single dose.\nMale UTI / Prostatitis: Cefuroxime 500 mg BD × 7d or Ciprofloxacin 500 mg BD (if sensitive).",
+    "firstLinePediatric": "OPD Cystitis: Cefixime 8 mg/kg/day × 5–7d or Amox-Clav 40 mg/kg/day; Febrile UTI (<3 mo or sick): IV Ceftriaxone 75 mg/kg/day.",
+    "pregnancyRegimen": "1st/2nd Trimester: Nitrofurantoin 100 mg SR BD × 5–7d OR Fosfomycin 3 g stat OR Cefuroxime 250–500 mg BD × 5–7d.\nTerm (≥38 weeks): Cefuroxime or Fosfomycin (avoid Nitrofurantoin!).",
+    "severeRegimen": "Acute Pyelonephritis / Urosepsis: IV Ceftriaxone 1–2 g OD (or IV Pip-Tazo 4.5 g q8h / Meropenem 1 g q8h if ESBL risk or septic shock) → step down to oral based on culture for total 7–14 days.",
+    "supportiveCare": [
+      "Hydration + Paracetamol for fever/pain; ultrasound KUB if poor response at 48–72h (rule out obstructed stone/abscess)."
+    ],
+    "linkedDrugIds": [
+      "nitrofurantoin",
+      "fosfomycin",
+      "cefuroxime",
+      "ceftriaxone",
+      "pip_tazo",
+      "meropenem"
+    ]
+  },
+  {
+    "id": "dengue",
+    "name": "Dengue Fever (OPD, Warning Signs & Shock)",
+    "category": "Tropical & Infectious",
+    "source": "NVBDCP India / WHO Dengue",
+    "doNotGive": [
+      "NEVER give NSAIDs (Ibuprofen, Diclofenac, Aspirin), IM injections, or Steroids!",
+      "Do NOT transfuse platelets prophylactically if platelet >10,000–20,000 without active bleeding!"
+    ],
+    "targets": [
+      "Watch Critical Phase (Day 3–7 when fever drops!): abdominal pain, persistent vomiting, mucosal bleed, lethargy, rising Hematocrit + falling platelets.",
+      "Target Urine Output ≥0.5 mL/kg/hr and stabilizing Hematocrit."
+    ],
+    "firstLineAdult": "Group A (No Warning Signs — OPD): Oral hydration (ORS, coconut water, fluids 2.5–3 L/day) + Paracetamol 500–650 mg PO q6h PRN + daily CBC/Hct.",
+    "firstLinePediatric": "Paracetamol 15 mg/kg/dose q6h + oral fluids; teach parents Warning Signs strictly.",
+    "pediatricCalc": {
+      "drugLabel": "Paracetamol (Dengue Fever)",
+      "mgPerKgPerDose": 15.0,
+      "frequencyLabel": "PO q6h PRN (NO NSAIDs!)",
+      "maxSingleDoseMg": 1000.0
+    },
+    "severeRegimen": "Group B (Warning Signs): Isotonic crystalloid (0.9% NS or RL) 5–7 mL/kg/hr × 1–2h → 3–5 mL/kg/hr × 2–4h → 2–3 mL/kg/hr; reassess Hct & vitals.\nGroup C (Dengue Shock): 10–20 mL/kg isotonic crystalloid bolus over 15–30 min → titrate down strictly as Hct & perfusion improve (stop IV fluids after 24–48h critical phase to avoid pulmonary edema!).",
+    "supportiveCare": [
+      "Transfuse PRBC if sudden Hct drop with shock (occult bleed).",
+      "Transfuse Platelets only for active bleeding or platelet <10,000/µL."
+    ],
+    "linkedDrugIds": [
+      "paracetamol",
+      "ondansetron"
+    ]
+  },
+  {
+    "id": "cap",
+    "name": "Community-Acquired Pneumonia (CAP)",
+    "category": "Daily OPD & Ward",
+    "source": "ICMR / IDSA CAP Guidelines",
+    "doNotGive": [
+      "Do NOT use Azithromycin monotherapy alone in India where macrolide resistance is high.",
+      "Check CURB-65 score before deciding OPD vs. Ward vs. ICU!"
+    ],
+    "targets": [
+      "CURB-65 0–1 → OPD; CURB-65 2 → Ward; CURB-65 ≥3 → ICU.",
+      "Keep SpO₂ 92–96% (88–92% in COPD)."
+    ],
+    "firstLineAdult": "OPD (CURB-65 0–1): Amoxicillin-Clavulanate 625 mg PO TDS (or 1 g BD) + Azithromycin 500 mg OD × 5 days (or Doxycycline 100 mg BD).",
+    "firstLinePediatric": "OPD: High-dose Amoxicillin / Amox-Clav 80–90 mg/kg/day divided BD × 5 days; Severe/Admitted: IV Ceftriaxone 75 mg/kg/day.",
+    "pregnancyRegimen": "Amox-Clav (or IV Ceftriaxone) + Azithromycin (avoid Doxycycline & Fluoroquinolones).",
+    "severeRegimen": "Ward (CURB-65 2): IV Ceftriaxone 1–2 g OD + Azithromycin 500 mg OD.\nICU (CURB-65 ≥3): IV Ceftriaxone (or Pip-Tazo 4.5 g q6–8h if Pseudomonas risk) + IV Azithromycin 500 mg OD; add Hydrocortisone 200 mg/day if severe septic shock.",
+    "supportiveCare": [
+      "Step down to oral once afebrile ≥48h, HR <100, RR <24, SpO₂ ≥90% on room air."
+    ],
+    "linkedDrugIds": [
+      "amox_clav",
+      "azithromycin",
+      "ceftriaxone",
+      "doxycycline",
+      "pip_tazo"
+    ]
+  },
+  {
+    "id": "enteric_fever",
+    "name": "Enteric Fever (Typhoid)",
+    "category": "Tropical & Infectious",
+    "source": "ICMR / IAP India Guidelines",
+    "doNotGive": [
+      "Do NOT rely on Widal test in Week 1 — send Blood Culture before starting antibiotics!",
+      "Avoid empirical Ciprofloxacin in India (high fluoroquinolone resistance)."
+    ],
+    "targets": [
+      "Expect fever defervescence in 4–6 days; complete full course to prevent relapse."
+    ],
+    "firstLineAdult": "OPD Uncomplicated: Azithromycin 1 g PO OD × 5–7 days  OR  Cefixime 200 mg PO BD × 10–14 days.",
+    "firstLinePediatric": "Azithromycin 20 mg/kg/day PO OD × 5–7 days  OR  Cefixime 20 mg/kg/day divided BD × 14 days.",
+    "pediatricCalc": {
+      "drugLabel": "Azithromycin (Typhoid)",
+      "mgPerKgPerDose": 20.0,
+      "frequencyLabel": "PO OD × 5–7 days",
+      "maxSingleDoseMg": 1000.0
+    },
+    "pregnancyRegimen": "Azithromycin 1 g PO OD × 5–7d or IV Ceftriaxone 2 g OD × 10–14d.",
+    "severeRegimen": "Admitted / Complicated / Severe: IV Ceftriaxone 2 g IV OD (75–100 mg/kg/day in children) × 10–14 days. Add Dexamethasone (3 mg/kg load then 1 mg/kg q6h × 48h) ONLY if delirium, obtundation, or shock.",
+    "supportiveCare": [
+      "Watch for GI bleed / intestinal perforation in Week 2–3."
+    ],
+    "linkedDrugIds": [
+      "azithromycin",
+      "cefixime",
+      "ceftriaxone",
+      "dexamethasone"
+    ]
+  },
+  {
+    "id": "dka",
+    "name": "Diabetic Ketoacidosis (DKA)",
+    "category": "ER & Critical Care",
+    "source": "ADA DKA Guidelines 2024",
+    "doNotGive": [
+      "NEVER start Insulin if serum K⁺ <3.3 mEq/L — replace K⁺ first!",
+      "Do NOT give Sodium Bicarbonate unless arterial pH <6.9."
+    ],
+    "targets": [
+      "Target BG drop 50–75 mg/dL/hr; add D5W when BG <250 mg/dL (maintain BG 150–200 until anion gap closes).",
+      "Resolution: BG <200 + HCO₃ ≥18 + pH >7.30 + closed Anion Gap."
+    ],
+    "firstLineAdult": "1. Fluids FIRST: 0.9% NS 1–1.5 L in 1st hour (15–20 mL/kg), then 250–500 mL/hr (switch to 0.45% NS if corrected Na⁺ normal/high).\n2. Potassium: K⁺ <3.3 → Hold insulin & give 20–40 mEq/hr; K⁺ 3.3–5.2 → Add 20–30 mEq KCl per L fluid; K⁺ >5.2 → Hold KCl, recheck q2h.\n3. Insulin: Regular Insulin 0.1 U/kg/hr IV infusion.",
+    "severeRegimen": "Search & treat precipitating cause (sepsis, MI, missed insulin, SGLT2i euglycemic DKA). Overlap SC basal insulin 2h before stopping IV drip.",
+    "supportiveCare": [
+      "Hourly capillary BG; serum K⁺, Na⁺, and venous pH/bicarbonate every 2–4 hours."
+    ],
+    "linkedDrugIds": [
+      "insulin_regular",
+      "kcl"
+    ]
+  },
+  {
+    "id": "hyperkalemia",
+    "name": "Acute Hyperkalemia (K⁺ >5.5 / ECG Changes)",
+    "category": "ER & Critical Care",
+    "source": "KDIGO / AHA Emergency",
+    "doNotGive": [
+      "NEVER wait for repeat lab if ECG shows peaked T waves, wide QRS, or sine wave — give IV Calcium IMMEDIATELY!",
+      "Stop ACEi/ARB, Spironolactone, NSAIDs, and K⁺-containing fluids."
+    ],
+    "targets": [
+      "1. Stabilize Heart (1–3 min) → 2. Shift K⁺ In (15–30 min) → 3. Eliminate K⁺ Out (hours)."
+    ],
+    "firstLineAdult": "1. STABILIZE (if ECG changes or K⁺ ≥6.5): 10% Calcium Gluconate 10 mL IV over 3–5 min (repeat in 5 min if ECG unchanged).\n2. SHIFT: Regular Insulin 10 Units IV + 50 mL 50% Dextrose (or 100 mL 25% Dextrose) + Salbutamol 10–20 mg nebulization.\n3. ELIMINATE: IV Furosemide 40–80 mg (if making urine) + Sodium Zirconium Cyclosilicate / Potassium binder. Urgent Hemodialysis if anuric/refractory.",
+    "supportiveCare": [
+      "Monitor capillary BG q1h for 4h after Insulin-Dextrose (delayed hypoglycemia common in CKD!)."
+    ],
+    "linkedDrugIds": [
+      "insulin_regular",
+      "salbutamol",
+      "furosemide"
+    ]
+  },
+  {
+    "id": "anaphylaxis",
+    "name": "Anaphylaxis",
+    "category": "ER & Critical Care",
+    "source": "WAO / Resuscitation Council",
+    "doNotGive": [
+      "NEVER give Antihistamines or Steroids BEFORE IM Adrenaline!",
+      "NEVER give undiluted IV Adrenaline bolus in a conscious patient (causes fatal arrhythmia/stroke)."
+    ],
+    "targets": [
+      "IM Adrenaline within seconds → Supine position with legs elevated → High-flow O₂ → Rapid NS bolus."
+    ],
+    "firstLineAdult": "Adrenaline 1:1000 — 0.5 mg (0.5 mL) IM into anterolateral mid-thigh IMMEDIATELY. Repeat every 5–15 min if symptoms persist.\n+ 0.9% NS 500–1000 mL rapid IV bolus + High-flow O₂ + Salbutamol neb if bronchospasm.",
+    "firstLinePediatric": "Adrenaline 1:1000 — 0.01 mg/kg (0.01 mL/kg) IM anterolateral thigh (max 0.3 mg if <30 kg; 0.5 mg if ≥30 kg).",
+    "pediatricCalc": {
+      "drugLabel": "Adrenaline 1:1000 (IM)",
+      "mgPerKgPerDose": 0.01,
+      "frequencyLabel": "IM Anterolateral Thigh q5–15min PRN",
+      "maxSingleDoseMg": 0.5
+    },
+    "severeRegimen": "Refractory shock after 2–3 IM doses: Start IV Adrenaline infusion (0.05–0.1 mcg/kg/min) + IV Hydrocortisone 100–200 mg (adjunct only).",
+    "supportiveCare": [
+      "Observe for minimum 4–6 hours (up to 12–24h if severe) for biphasic reaction."
+    ],
+    "linkedDrugIds": [
+      "adrenaline",
+      "hydrocortisone",
+      "salbutamol"
+    ]
+  },
+  {
+    "id": "status_epilepticus",
+    "name": "Status Epilepticus (>5 min Seizure)",
+    "category": "ER & Critical Care",
+    "source": "AES / ILAE Guidelines",
+    "doNotGive": [
+      "Do NOT delay checking capillary blood glucose (treat hypoglycemia immediately!)."
+    ],
+    "targets": [
+      "0–5 min: Airway, O₂, BG → 5–20 min: Benzodiazepine → 20–40 min: 2nd-line IV AED load."
+    ],
+    "firstLineAdult": "1st-Line (5 min): IV Lorazepam 0.1 mg/kg (max 4 mg) over 2 min (repeat once in 5 min) — OR IM Midazolam 10 mg if no IV access.\n2nd-Line (20 min): IV Levetiracetam 60 mg/kg (max 4,500 mg) over 10–15 min  OR  IV Valproate 40 mg/kg  OR  IV Fosphenytoin 20 mg PE/kg.",
+    "firstLinePediatric": "IV Lorazepam 0.1 mg/kg (max 4 mg) → IV Levetiracetam 60 mg/kg (max 4,500 mg).",
+    "pediatricCalc": {
+      "drugLabel": "IV Lorazepam",
+      "mgPerKgPerDose": 0.1,
+      "frequencyLabel": "IV over 2 min (repeat ×1 in 5 min)",
+      "maxSingleDoseMg": 4.0
+    },
+    "severeRegimen": "Refractory (>40 min): ICU intubation + Midazolam or Propofol infusion.",
+    "supportiveCare": [
+      "Give IV Thiamine 100 mg before Dextrose if chronic alcohol use suspected."
+    ],
+    "linkedDrugIds": [
+      "lorazepam",
+      "levetiracetam"
+    ]
+  },
+  {
+    "id": "eclampsia",
+    "name": "Eclampsia & Severe Preeclampsia",
+    "category": "OBG & Pediatrics",
+    "source": "FOGSI / WHO Maternal Guidelines",
+    "doNotGive": [
+      "NEVER give ACEi, ARBs, or Atenolol in pregnancy!",
+      "Do NOT give next MgSO₄ maintenance dose if Patellar Reflex absent, RR <16, or Urine Output <30 mL/hr."
+    ],
+    "targets": [
+      "Lower severe BP (≥160/110) smoothly to 140–150 / 90–100 mmHg.",
+      "Definitive cure is DELIVERY after maternal stabilization."
+    ],
+    "firstLineAdult": "1. Seizure Control (Pritchard): MgSO₄ 4 g IV (20% over 10–15 min) + 5 g IM each buttock (total 14 g load) → 5 g IM q4h alternate buttocks for 24h after delivery/last fit.\n2. Acute BP Control (BP ≥160/110): IV Labetalol 20 mg → 40 mg → 80 mg q10min (OR Oral Nifedipine 10 mg IR, repeat q20min).",
+    "severeRegimen": "Recurrent fit on MgSO₄: Extra 2 g IV MgSO₄ over 5 min. MgSO₄ Toxicity Antidote: 10 mL of 10% Calcium Gluconate IV over 3 min.",
+    "supportiveCare": [
+      "Left lateral tilt, airway protection, Foley catheter (strict hourly urine output), CBC/LFT/Cr for HELLP."
+    ],
+    "linkedDrugIds": [
+      "mgso4",
+      "labetalol"
+    ]
+  },
+  {
+    "id": "pph",
+    "name": "Postpartum Hemorrhage (PPH)",
+    "category": "OBG & Pediatrics",
+    "source": "WHO / FOGSI PPH Bundle",
+    "doNotGive": [
+      "Avoid Methylergometrine (Methergine) in Hypertension / Preeclampsia!"
+    ],
+    "targets": [
+      "Act within the Golden Hour: Call for help, 2 large-bore IVs, uterine massage, uterotonics + Tranexamic Acid within 3 hrs."
+    ],
+    "firstLineAdult": "1. Oxytocin 10 IU IM/IV slow + 20–40 IU in 1 L NS/RL infusion.\n2. Tranexamic Acid 1 g IV over 10 min (repeat 1 g after 30 min if bleeding continues).\n3. Misoprostol 800 mcg sublingual/rectal + Carboprost 250 mcg IM q15min (avoid in asthma) / Methergine 0.2 mg IM (avoid in HTN).",
+    "severeRegimen": "Uterine balloon tamponade (Bakri/condom catheter), massive transfusion (1:1:1 PRBC:FFP:Platelets), surgical/uterine artery ligation.",
+    "supportiveCare": [
+      "Check the 4 Ts: Tone (atony), Trauma (tears), Tissue (retained placenta), Thrombin (coagulopathy)."
+    ],
+    "linkedDrugIds": [
+      "tranexamic_acid"
+    ]
+  },
+  {
+    "id": "op_poisoning",
+    "name": "Organophosphate (OP) Poisoning",
+    "category": "ER & Critical Care",
+    "source": "WHO / Indian Toxicology Guidelines",
+    "doNotGive": [
+      "Do NOT stop Atropine just because pupils dilate — titrate to CLEAR LUNGS (no bronchorrhea)!"
+    ],
+    "targets": [
+      "Endpoint of Atropinization: Clear chest on auscultation, HR >80 bpm, SBP >80 mmHg, dry axillae."
+    ],
+    "firstLineAdult": "1. Decontaminate (remove clothes, wash skin with soap/water) + O₂ + Airway.\n2. Atropine Doubling Regimen: 2 mg IV stat → double every 5 min (2 → 4 → 8 → 16 mg) until lungs are clear → start continuous infusion at 10–20%/hr of total loading dose.\n3. Pralidoxime (2-PAM): 30 mg/kg (1–2 g) IV over 30 min, then 8–10 mg/kg/hr infusion (most effective within 24–48h).",
+    "severeRegimen": "Seizures: IV Lorazepam/Diazepam. Watch for Intermediate Syndrome (neck flexor weakness & respiratory failure at 24–96h) — keep ventilator ready.",
+    "supportiveCare": [
+      "Avoid Succinylcholine if intubating (prolonged paralysis)."
+    ],
+    "linkedDrugIds": [
+      "atropine",
+      "lorazepam"
+    ]
+  },
+  {
+    "id": "snakebite",
+    "name": "Snakebite Envenomation (India Big Four)",
+    "category": "ER & Critical Care",
+    "source": "MoHFW / WHO SEARO India Guidelines",
+    "doNotGive": [
+      "NEVER apply tight tourniquets, make incisions, or suck the wound!",
+      "NEVER give a routine ASV skin test dose (unreliable & delays life-saving therapy)."
+    ],
+    "targets": [
+      "Perform 20-Minute Whole Blood Clotting Test (20WBCT) at 0h, 6h, 12h, 24h; watch for ptosis/neurotoxicity."
+    ],
+    "firstLineAdult": "Initial Polyvalent ASV (if 20WBCT unclotted, bleeding, ptosis/neurotoxicity, or rapid local swelling >half limb): 10 vials (100 mL) diluted in 250–500 mL NS/D5W infused over 1 hour (same dose for children & adults!).\nNeurotoxic (Cobra): Add Atropine 0.6 mg IV + Neostigmine 1.5 mg IV (trial) if ptosis present.",
+    "severeRegimen": "Repeat 10 vials ASV if 20WBCT remains unclotted at 6 hours (max usually 20–30 vials). Keep IM Adrenaline 0.5 mg ready at bedside for ASV anaphylaxis!",
+    "supportiveCare": [
+      "Immobilize limb lightly; Tetanus prophylaxis once coagulopathy corrects; monitor urine output for AKI (Russell's viper)."
+    ],
+    "linkedDrugIds": [
+      "adrenaline",
+      "atropine",
+      "hydrocortisone"
+    ]
+  },
+  {
+    "id": "acute_asthma",
+    "name": "Acute Severe Asthma Exacerbation",
+    "category": "ER & Critical Care",
+    "source": "GINA Guidelines",
+    "doNotGive": [
+      "NEVER give sedatives or beta-blockers; avoid routine antibiotics unless bacterial infection proven."
+    ],
+    "targets": [
+      "Target SpO₂ 93–95% (94–98% in children); silent chest, cyanosis, or rising CO₂ = life-threatening!"
+    ],
+    "firstLineAdult": "1. O₂ to keep SpO₂ 93–95%.\n2. Salbutamol 2.5–5 mg + Ipratropium 500 mcg nebulization q20min × 3 doses.\n3. Systemic Steroid early: Prednisolone 40–50 mg PO OD × 5 days OR IV Hydrocortisone 100 mg q6h.",
+    "severeRegimen": "Poor response after 1 hour: IV Magnesium Sulfate 2 g in 100 mL NS over 20 min; prepare for ICU / NIV / intubation if exhausting.",
+    "supportiveCare": [
+      "Discharge on ICS-Formoterol controller + inhaler technique check."
+    ],
+    "linkedDrugIds": [
+      "salbutamol",
+      "hydrocortisone",
+      "mgso4"
+    ]
+  },
+  {
+    "id": "acs_stemi",
+    "name": "Acute Coronary Syndrome (ACS / STEMI)",
+    "category": "ER & Critical Care",
+    "source": "AHA/ACC / CSI India",
+    "doNotGive": [
+      "Do NOT give Nitrates if SBP <90 mmHg, RV infarct (inferior STEMI), or PDE-5 inhibitor use in 24–48h."
+    ],
+    "targets": [
+      "12-lead ECG within 10 minutes! Primary PCI door-to-balloon <90 min, or Fibrinolysis (Tenecteplase/Streptokinase) <30 min if PCI >120 min away."
+    ],
+    "firstLineAdult": "Loading Stat:\n• Aspirin 300–325 mg CHEWED\n• Clopidogrel 300–600 mg (or Ticagrelor 180 mg)\n• Atorvastatin 80 mg PO\n• Anticoagulation (Enoxaparin / UFH)\n• Sublingual NTG 0.5 mg q5min × 3 (if SBP >90 & no RV MI) + O₂ only if SpO₂ <90%.",
+    "supportiveCare": [
+      "Continuous ECG defibrillator readiness; check Troponin, Creatinine, Electrolytes."
+    ],
+    "linkedDrugIds": [
+      "aspirin",
+      "atorvastatin",
+      "ntg"
+    ]
+  },
+  {
+    "id": "septic_shock",
+    "name": "Sepsis & Septic Shock (Hour-1 Bundle)",
+    "category": "ER & Critical Care",
+    "source": "Surviving Sepsis Campaign",
+    "doNotGive": [
+      "Do NOT delay broad-spectrum IV antibiotics >1 hour for imaging or cultures."
+    ],
+    "targets": [
+      "Target MAP ≥65 mmHg, lactate clearance, urine output ≥0.5 mL/kg/hr."
+    ],
+    "firstLineAdult": "Hour-1 Bundle:\n1. Measure Lactate + 2 sets Blood Cultures.\n2. Broad-spectrum IV Antibiotics immediately (e.g., Pip-Tazo 4.5 g or Meropenem 1 g ± Azithromycin/Vancomycin).\n3. Crystalloid 30 mL/kg (RL or NS) for hypotension or lactate ≥4.\n4. Start Noradrenaline infusion if MAP stays <65 mmHg.",
+    "severeRegimen": "Refractory shock on escalating Noradrenaline: Add Vasopressin 0.03 U/min + IV Hydrocortisone 50 mg q6h (200 mg/day) + Dobutamine if low cardiac output.",
+    "supportiveCare": [
+      "Urgent source control (drain abscess, relieve obstructed stone/cholangitis, remove infected line)."
+    ],
+    "linkedDrugIds": [
+      "noradrenaline",
+      "pip_tazo",
+      "meropenem",
+      "hydrocortisone",
+      "dobutamine"
+    ]
+  }
+]
