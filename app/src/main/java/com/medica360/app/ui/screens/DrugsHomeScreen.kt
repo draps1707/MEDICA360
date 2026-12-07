@@ -73,7 +73,7 @@ fun DrugsHomeScreen(
     var fetchError by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
 
-    val categories = listOf("All", "Pinned", "Antibiotic", "ICU Infusion", "Analgesic", "Cardiovascular", "Endocrine", "Emergency / Antidote", "Saved Online")
+    val categories = listOf("All", "Pinned", "Antibiotic", "ICU Infusion", "Cardiovascular", "GI", "Endocrine", "Respiratory", "CNS / Psych", "Derm / ENT / Eye", "Analgesic", "OBG", "Emergency / Antidote", "Saved Online")
     val q = query.trim().lowercase()
 
     val matchedDrugs = remember(drugs, q, selectedCategory, favorites) {

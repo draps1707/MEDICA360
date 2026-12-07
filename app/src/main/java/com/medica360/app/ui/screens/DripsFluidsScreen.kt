@@ -165,6 +165,30 @@ fun DripsFluidsScreen(
                                 modifier = Modifier.fillMaxWidth()
                             )
                             Spacer(Modifier.height(6.dp))
+                            var selectedRegions by remember { mutableStateOf(setOf<String>()) }
+                            val ruleOf9s = listOf(
+                                "Head 9%" to 9, "R Arm 9%" to 9, "L Arm 9%" to 9,
+                                "Front Trunk 18%" to 18, "Back Trunk 18%" to 18,
+                                "R Leg 18%" to 18, "L Leg 18%" to 18, "Perineum 1%" to 1
+                            )
+                            Text("Tap Burned Regions (Rule of 9s Auto-Sum):", fontSize = 11.5.sp, fontWeight = FontWeight.SemiBold)
+                            Row(
+                                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(5.dp)
+                            ) {
+                                ruleOf9s.forEach { (lbl, pct) ->
+                                    val picked = selectedRegions.contains(lbl)
+                                    FilterChip(
+                                        selected = picked,
+                                        onClick = {
+                                            selectedRegions = if (picked) selectedRegions - lbl else selectedRegions + lbl
+                                            val sum = ruleOf9s.filter { selectedRegions.contains(it.first) }.sumOf { it.second }
+                                            if (sum > 0) tbsaText = sum.toString()
+                                        },
+                                        label = { Text(lbl, fontSize = 11.sp) }
+                                    )
+                                }
+                            }
                             OutlinedTextField(
                                 value = tbsaText,
                                 onValueChange = { tbsaText = it },

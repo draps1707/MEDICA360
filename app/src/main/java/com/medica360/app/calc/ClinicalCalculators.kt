@@ -576,6 +576,86 @@ object ClinicalCalculators {
         return if (y <= 5.0) (y * 2.0) + 8.0 else (y * 3.0) + 7.0
     }
 
+    // --- v2.0.0 Additional Bedside Calculators ---
+    fun osmolarGap(measuredOsm: Double, na: Double, glucoseMgDl: Double, bunMgDl: Double): ScoreResult {
+        val calcOsm = 2.0 * na + (glucoseMgDl / 18.0) + (bunMgDl / 2.8)
+        val gap = measuredOsm - calcOsm
+        val (risk, interp, action) = when {
+            gap > 20.0 -> Triple("HIGH", "Markedly Elevated Osmolar Gap (>20)", "Strongly suspect Toxic Alcohol (Methanol / Ethylene Glycol) — start Fomepizole/Ethanol + NaHCO₃ + Dialysis!")
+            gap > 10.0 -> Triple("MODERATE", "Elevated Osmolar Gap (>10)", "Consider toxic alcohols, ethanol, mannitol, or severe lactic/ketoacidosis.")
+            else -> Triple("LOW", "Normal Osmolar Gap (≤10)", "Calculated Osm: ${fmt(calcOsm, 1)} mOsm/kg.")
+        }
+        return ScoreResult("Gap ${fmt(gap, 1)} (Calc ${fmt(calcOsm, 0)})", risk, interp, action)
+    }
+
+    fun fenaAndFeurea(uNa: Double, sNa: Double, uCr: Double, sCr: Double, uUrea: Double = 0.0, sUrea: Double = 0.0): ScoreResult {
+        val fena = if (sNa > 0 && uCr > 0) ((uNa * sCr) / (sNa * uCr)) * 100.0 else 0.0
+        val feurea = if (sUrea > 0 && uCr > 0 && uUrea > 0) ((uUrea * sCr) / (sUrea * uCr)) * 100.0 else null
+        val (risk, interp, action) = when {
+            fena < 1.0 -> Triple("LOW", "FENa <1% — Suggests Pre-Renal AKI (or HRS / Contrast / GN)", "Assess fluid responsiveness; give balanced crystalloid if dry. Note: Diuretics falsely raise FENa (use FEurea <35%!).")
+            fena > 2.0 -> Triple("HIGH", "FENa >2% — Suggests Intrinsic ATN (or Diuretic Effect)", "Avoid nephrotoxins, check urine muddy brown casts, adjust renal drug doses.")
+            else -> Triple("MODERATE", "Indeterminate FENa (1–2%)", "Correlate with urine microscopy and clinical volume status.")
+        }
+        val feText = if (feurea != null) "FENa ${fmt(fena, 2)}% | FEurea ${fmt(feurea, 1)}%" else "FENa ${fmt(fena, 2)}%"
+        return ScoreResult(feText, risk, interp, action)
+    }
+
+    fun correctedPhenytoin(measuredLevel: Double, albumin: Double, isEsrd: Boolean): ScoreResult {
+        val coeff = if (isEsrd) 0.1 else 0.2
+        val denom = (coeff * albumin) + 0.1
+        val corr = if (denom > 0) measuredLevel / denom else measuredLevel
+        val (risk, interp) = when {
+            corr > 20.0 -> "HIGH" to "Toxic Range (>20 mcg/mL) — watch nystagmus, ataxia, lethargy!"
+            corr < 10.0 -> "MODERATE" to "Subtherapeutic (<10 mcg/mL)"
+            else -> "LOW" to "Therapeutic Range (10–20 mcg/mL)"
+        }
+        return ScoreResult("Corrected ${fmt(corr, 1)} mcg/mL", risk, interp, "Adjusted for Albumin ${fmt(albumin, 1)} g/dL${if (isEsrd) " (ESRD/CrCl <10)" else ""}.")
+    }
+
+    fun bisapScore(bunOver25: Boolean, impairedMental: Boolean, sirs2: Boolean, ageOver60: Boolean, pleuralEffusion: Boolean): ScoreResult {
+        val pts = listOf(bunOver25, impairedMental, sirs2, ageOver60, pleuralEffusion).count { it }
+        val (risk, interp, action) = when {
+            pts <= 1 -> Triple("LOW", "Low Mortality (<1%)", "Ward management with moderate Ringer's Lactate (1.5 mL/kg/hr) & early oral feeding.")
+            pts == 2 -> Triple("MODERATE", "Moderate Risk (~2% mortality)", "Close HDU monitoring of vitals, urine output, and organ function.")
+            else -> Triple("HIGH", "Severe Pancreatitis Risk (≥3 — 5–22% mortality)", "ICU monitoring, aggressive organ support, check CT at 48–72h if not improving.")
+        }
+        return ScoreResult("BISAP $pts / 5", risk, interp, action)
+    }
+
+    fun percRule(age50: Boolean, hr100: Boolean, spo2Under95: Boolean, legSwelling: Boolean, hemoptysis: Boolean, surgery4w: Boolean, priorVte: Boolean, estrogen: Boolean): ScoreResult {
+        val anyPos = listOf(age50, hr100, spo2Under95, legSwelling, hemoptysis, surgery4w, priorVte, estrogen).any { it }
+        return if (!anyPos) {
+            ScoreResult("PERC Negative (0/8)", "LOW", "PE Ruled Out (<2% risk) IF low pre-test gestalt!", "No D-dimer or CTPA needed when clinical gestalt is low (<15%).")
+        } else {
+            ScoreResult("PERC Positive", "MODERATE", "Cannot rule out PE by PERC alone", "Proceed to Wells PE score + D-dimer / CTPA.")
+        }
+    }
+
+    fun pediatricDehydrationPlan(weightKg: Double, isInfantUnder12Mo: Boolean): Pair<String, String> {
+        val w = max(1.0, weightKg)
+        val planB = 75.0 * w
+        val planC1 = 30.0 * w
+        val planC2 = 70.0 * w
+        val bStr = "WHO Plan B (Some Dehydration): ${fmt(planB, 0)} mL ORS over 4 hours (${fmt(planB / 4.0, 0)} mL/hr)."
+        val cStr = if (isInfantUnder12Mo) {
+            "WHO Plan C (<12 mo): ${fmt(planC1, 0)} mL IV RL over 1 hr, then ${fmt(planC2, 0)} mL IV RL over 5 hrs (total ${fmt(planC1 + planC2, 0)} mL)."
+        } else {
+            "WHO Plan C (≥1 yr): ${fmt(planC1, 0)} mL IV RL over 30 min, then ${fmt(planC2, 0)} mL IV RL over 2.5 hrs (total ${fmt(planC1 + planC2, 0)} mL)."
+        }
+        return bStr to cStr
+    }
+
+    fun rsiDrugDoses(weightKg: Double): List<Pair<String, String>> {
+        val w = max(1.0, weightKg)
+        return listOf(
+            "Ketamine (Induction — Best in Shock/Asthma)" to "${fmt(1.5 * w, 0)} mg IV (1.5 mg/kg)",
+            "Etomidate (Induction — Hemodynamically Neutral)" to "${fmt(0.3 * w, 0)} mg IV (0.3 mg/kg)",
+            "Propofol (Induction — Avoid in Hypotension!)" to "${fmt(1.5 * w, 0)} mg IV (1.5 mg/kg)",
+            "Succinylcholine (Paralytic — NO HyperK⁺/Burns >48h!)" to "${fmt(1.5 * w, 0)} mg IV (1.5 mg/kg)",
+            "Rocuronium (Paralytic — Safe in HyperK⁺)" to "${fmt(1.2 * w, 0)} mg IV (1.2 mg/kg)"
+        )
+    }
+
     fun hba1cToEagMgDl(hba1cPercent: Double): Double = 28.7 * hba1cPercent - 46.7
     fun ureaToBun(ureaMgDl: Double): Double = ureaMgDl / 2.1428
     fun crMgDlToUmol(crMgDl: Double): Double = crMgDl * 88.4

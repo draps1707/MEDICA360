@@ -123,4 +123,23 @@ class ClinicalCalculatorsTest {
         // 8-year child: 8*3 + 7 = 31 kg
         assertEquals(31.0, ClinicalCalculators.estimateWeightFromYears(8.0), 0.01)
     }
+
+    @Test
+    fun testV20OsmolarGapFenaPhenytoinAndPlanC() {
+        val og = ClinicalCalculators.osmolarGap(325.0, 140.0, 90.0, 14.0)
+        // Calc = 280 + 5 + 5 = 290 -> Gap = 35
+        assertEquals("HIGH", og.riskLevel)
+
+        val fena = ClinicalCalculators.fenaAndFeurea(10.0, 140.0, 100.0, 2.0)
+        // (10*2)/(140*100)*100 = 0.14%
+        assertEquals("LOW", fena.riskLevel)
+
+        val phen = ClinicalCalculators.correctedPhenytoin(8.0, 2.0, false)
+        // 8 / (0.2*2 + 0.1) = 8 / 0.5 = 16.0
+        assertEquals("Corrected 16 mcg/mL", phen.scoreText)
+
+        val (pb, pc) = ClinicalCalculators.pediatricDehydrationPlan(10.0, false)
+        assertTrue(pb.contains("750 mL"))
+        assertTrue(pc.contains("300 mL"))
+    }
 }

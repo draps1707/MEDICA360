@@ -80,6 +80,14 @@ private val ALL_SCORES = listOf(
     ScoreItem("qtc", "QTc Calculator (Bazett & Fridericia)", "Cardiology", "Torsades risk before Macrolide/Ondansetron"),
     ScoreItem("bmibsa", "BMI (Indian Cutoffs) & BSA", "General", "Asian-Indian BMI + Mosteller BSA"),
     ScoreItem("steroid", "Steroid & Loop Diuretic Converter", "Converters", "Hydrocortisone ↔ Pred ↔ Methylpred ↔ Dexa; Furosemide ↔ Torsemide"),
+    ScoreItem("fluids_ecg", "Body Fluids (CSF · Light's · SAAG) & ECG Cheat-Card", "Cheat-Card", "CSF Meningitis · Pleural · Ascitic · Urine Casts · ECG Red Flags"),
+    ScoreItem("iv_compat", "High-Alert IV Compatibility & Electrolyte Guide", "Cheat-Card", "Never-Mix IV Tubing + Safe K⁺/Mg²⁺/Ca²⁺/Na⁺/PO₄ Rates"),
+    ScoreItem("ped_dehyd", "WHO Pediatric Dehydration (Plan B & Plan C)", "Pediatrics", "Weight → Exact 4h ORS & IV RL 30m/2.5h Volumes"),
+    ScoreItem("osmgap", "Osmolar Gap (Toxic Alcohols)", "Emergency", "Methanol / Ethylene Glycol poisoning screen"),
+    ScoreItem("fena", "FENa & FEurea (AKI Differentiator)", "Renal", "Pre-Renal vs. Intrinsic ATN"),
+    ScoreItem("phenytoin", "Corrected Phenytoin Level", "Neurology", "Adjust total Phenytoin for low albumin & ESRD"),
+    ScoreItem("bisap", "BISAP Score (Acute Pancreatitis)", "GI / ER", "Early mortality & ICU risk in pancreatitis"),
+    ScoreItem("perc", "PERC Rule (PE Rule-Out)", "Pulmonology", "Exclude PE without D-dimer when low gestalt"),
     ScoreItem("labconv", "Lab Converters · Pediatric Vitals · Transfusion", "Converters", "HbA1c↔eAG, Urea↔BUN, Age Vitals, PRBC/Platelet Triggers")
 )
 
@@ -271,6 +279,140 @@ private fun ScoreCalculatorDetail(
         }
 
         when (item.id) {
+            "fluids_ecg" -> {
+                SectionCard("CSF INTERPRETATION (MENINGITIS)") {
+                    Text("• Normal: Clear · WBC <5 · Protein 15–45 · Glucose >60% blood.", fontSize = 12.5.sp)
+                    Text("• Bacterial: Turbid · PMN >1000 · Protein >100 · Glucose <40% blood · High Lactate.", fontSize = 12.5.sp)
+                    Text("• TB Meningitis (India): Cobweb coagulum · Lymphocytes 50–500 · Very High Protein (>100–500) · Low Glucose (<40%) · High ADA (>10) · CBNAAT!", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text("• Viral: Clear · Lymphocytes 10–300 · Normal/Mild Protein · NORMAL Glucose!", fontSize = 12.5.sp)
+                }
+                SectionCard("PLEURAL (LIGHT'S CRITERIA) & ASCITIC (SAAG)") {
+                    Text("• Pleural Exudate (ANY 1 of 3): Fluid/Serum Protein >0.5  OR  Fluid/Serum LDH >0.6  OR  Fluid LDH >2/3 Serum ULN. (India: ADA >40 U/L + Lymphocytes = TB Pleuritis!)", fontSize = 12.5.sp)
+                    Spacer(Modifier.height(5.dp))
+                    Text("• Ascitic SAAG = Serum Albumin − Ascitic Albumin: ≥1.1 g/dL = Portal Hypertension (Cirrhosis, CHF); <1.1 = TB Peritonitis, Malignancy, Pancreatitis, Nephrotic.", fontSize = 12.5.sp)
+                    Text("• SBP Diagnostic Cutoff: Ascitic PMN ≥250 cells/µL → IV Cefotaxime/Ceftriaxone + Albumin!", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                }
+                SectionCard("URINE MICROSCOPY CASTS") {
+                    Text("• Muddy Brown Granular Casts → Acute Tubular Necrosis (ATN)", fontSize = 12.5.sp)
+                    Text("• RBC Casts / Dysmorphic RBCs → Glomerulonephritis (PSGN / RPGN)", fontSize = 12.5.sp)
+                    Text("• WBC Casts → Acute Pyelonephritis / Interstitial Nephritis", fontSize = 12.5.sp)
+                }
+                SectionCard("ECG RED-FLAG TERRITORIES & PATTERNS") {
+                    Text("• Inferior STEMI: II, III, aVF (Check Right-Sided V4R for RV MI — NO NTG if RV MI!)", fontSize = 12.5.sp)
+                    Text("• Anterior STEMI: V1–V4  |  Lateral: I, aVL, V5–V6  |  Posterior: ST depression V1–V3 + tall R", fontSize = 12.5.sp)
+                    Text("• Hyperkalemia Progression: Tall Peaked T → Prolonged PR / Flat P → Wide QRS → Sine Wave → VF!", fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold)
+                    Text("• Wellens (Deep biphasic/inverted T in V2–V3) = Critical Proximal LAD stenosis — NO stress test!", fontSize = 12.5.sp)
+                    Text("• Mobitz I (Wenckebach — PR lengthens then drops) vs. Mobitz II / 3rd-Degree Complete HB → Pacing!", fontSize = 12.5.sp)
+                }
+            }
+
+            "iv_compat" -> {
+                SectionCard("NEVER-MIX IV TUBING (FATAL PRECIPITATION / INACTIVATION)") {
+                    Text("• Phenytoin + D5W / Dextrose → Instant crystal precipitate (Use 0.9% NS ONLY!)", fontSize = 12.5.sp)
+                    Text("• Ceftriaxone + IV Calcium / RL → Fatal neonatal lung/kidney precipitate!", fontSize = 12.5.sp)
+                    Text("• Sodium Bicarbonate + Catecholamines (Dobutamine / Noradrenaline / Adrenaline) or Calcium → Inactivates pressor / precipitates!", fontSize = 12.5.sp)
+                    Text("• Amiodarone + Normal Saline → Precipitates (Dilute in D5W ONLY!)", fontSize = 12.5.sp)
+                    Text("• Furosemide + Dobutamine / Midazolam → Precipitates in line.", fontSize = 12.5.sp)
+                }
+                SectionCard("SAFE IV ELECTROLYTE REPLACEMENT RATES") {
+                    Text("• Potassium (KCl): Max 10 mEq/hr Peripheral (≤40 mEq/L); Max 20 mEq/hr Central + ECG. NEVER bolus!", fontSize = 12.5.sp)
+                    Text("• Magnesium (MgSO₄): 2 g in 100 mL NS over 30–60 min (5–15 min in Torsades/Asthma).", fontSize = 12.5.sp)
+                    Text("• Calcium (10% Ca-Gluconate): 10 mL (1 g) IV slow over 5–10 min (ECG monitor; avoid in Digoxin toxicity!).", fontSize = 12.5.sp)
+                    Text("• Sodium (3% Saline): Severe symptomatic hyponatremia → 100 mL over 10 min; MAX +8 mEq/L in 24 hrs!", fontSize = 12.5.sp)
+                }
+            }
+
+            "ped_dehyd" -> {
+                var wt by remember(patient.weightKg) { mutableStateOf(patient.weightKg?.let { ClinicalCalculators.fmt(it, 1) } ?: "10") }
+                var infant by remember { mutableStateOf(false) }
+                SectionCard("CHILD INPUTS") {
+                    NumField("Child Weight (kg)", wt) { wt = it }
+                    Spacer(Modifier.height(6.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FilterChip(selected = !infant, onClick = { infant = false }, label = { Text("Child ≥1 year") })
+                        FilterChip(selected = infant, onClick = { infant = true }, label = { Text("Infant <12 months") })
+                    }
+                }
+                wt.toDoubleOrNull()?.takeIf { it > 0 }?.let { w ->
+                    val (pb, pc) = ClinicalCalculators.pediatricDehydrationPlan(w, infant)
+                    SectionCard("WHO REHYDRATION VOLUMES (${ClinicalCalculators.fmt(w, 1)} KG)") {
+                        Text(pb, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 13.sp, color = MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.height(8.dp))
+                        Text(pc, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                        Spacer(Modifier.height(6.dp))
+                        Text("Add Zinc × 14 days: ${if (infant) "10 mg OD (<6m) or 20 mg OD (≥6m)" else "20 mg OD"}.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+
+            "osmgap" -> {
+                var mosm by remember { mutableStateOf("320") }; var na by remember { mutableStateOf("140") }
+                var glu by remember { mutableStateOf("100") }; var bun by remember { mutableStateOf("14") }
+                SectionCard("OSMOLALITY INPUTS") {
+                    NumField("Measured Serum Osmolality (mOsm/kg)", mosm) { mosm = it }; Spacer(Modifier.height(6.dp))
+                    NumField("Serum Na⁺ (mEq/L)", na) { na = it }; Spacer(Modifier.height(6.dp))
+                    NumField("Blood Glucose (mg/dL)", glu) { glu = it }; Spacer(Modifier.height(6.dp))
+                    NumField("BUN (mg/dL — Urea ÷ 2.14)", bun) { bun = it }
+                }
+                val m = mosm.toDoubleOrNull(); val n = na.toDoubleOrNull(); val g = glu.toDoubleOrNull(); val b = bun.toDoubleOrNull()
+                if (m != null && n != null && g != null && b != null) ScoreResultCard(ClinicalCalculators.osmolarGap(m, n, g, b), isDark, patient, onApplyPatient)
+            }
+
+            "fena" -> {
+                var uNa by remember { mutableStateOf("18") }; var sNa by remember { mutableStateOf("138") }
+                var uCr by remember { mutableStateOf("90") }; var sCr by remember { mutableStateOf("2.4") }
+                var uUrea by remember { mutableStateOf("") }; var sUrea by remember { mutableStateOf("") }
+                SectionCard("URINE & SERUM INPUTS") {
+                    NumField("Urine Na⁺ (mEq/L)", uNa) { uNa = it }; Spacer(Modifier.height(6.dp))
+                    NumField("Serum Na⁺ (mEq/L)", sNa) { sNa = it }; Spacer(Modifier.height(6.dp))
+                    NumField("Urine Creatinine (mg/dL)", uCr) { uCr = it }; Spacer(Modifier.height(6.dp))
+                    NumField("Serum Creatinine (mg/dL)", sCr) { sCr = it }; Spacer(Modifier.height(6.dp))
+                    NumField("Optional Urine Urea (mg/dL — for FEurea)", uUrea) { uUrea = it }; Spacer(Modifier.height(6.dp))
+                    NumField("Optional Serum Urea (mg/dL)", sUrea) { sUrea = it }
+                }
+                val un = uNa.toDoubleOrNull(); val sn = sNa.toDoubleOrNull(); val uc = uCr.toDoubleOrNull(); val sc = sCr.toDoubleOrNull()
+                if (un != null && sn != null && uc != null && sc != null) {
+                    ScoreResultCard(ClinicalCalculators.fenaAndFeurea(un, sn, uc, sc, uUrea.toDoubleOrNull() ?: 0.0, sUrea.toDoubleOrNull() ?: 0.0), isDark, patient, onApplyPatient)
+                }
+            }
+
+            "phenytoin" -> {
+                var lvl by remember { mutableStateOf("9.0") }; var alb by remember { mutableStateOf("2.2") }; var esrd by remember { mutableStateOf(false) }
+                SectionCard("PHENYTOIN INPUTS") {
+                    NumField("Measured Total Phenytoin (mcg/mL)", lvl) { lvl = it }; Spacer(Modifier.height(6.dp))
+                    NumField("Serum Albumin (g/dL)", alb) { alb = it }
+                    CheckRow("ESRD / CrCl <10 mL/min", esrd) { esrd = it }
+                }
+                lvl.toDoubleOrNull()?.let { l -> alb.toDoubleOrNull()?.let { a -> ScoreResultCard(ClinicalCalculators.correctedPhenytoin(l, a, esrd), isDark, patient, onApplyPatient) } }
+            }
+
+            "bisap" -> {
+                var b by remember { mutableStateOf(false) }; var i by remember { mutableStateOf(false) }
+                var s by remember { mutableStateOf(false) }; var a by remember { mutableStateOf(false) }; var p by remember { mutableStateOf(false) }
+                SectionCard("BISAP CRITERIA (1 PT EACH)") {
+                    CheckRow("B — BUN >25 mg/dL (Urea >53)", b) { b = it }
+                    CheckRow("I — Impaired Mental Status (GCS <15)", i) { i = it }
+                    CheckRow("S — SIRS ≥2 criteria", s) { s = it }
+                    CheckRow("A — Age >60 years", a) { a = it }
+                    CheckRow("P — Pleural Effusion on CXR/CT", p) { p = it }
+                }
+                ScoreResultCard(ClinicalCalculators.bisapScore(b, i, s, a, p), isDark, patient, onApplyPatient)
+            }
+
+            "perc" -> {
+                var a by remember { mutableStateOf(false) }; var hr by remember { mutableStateOf(false) }
+                var sp by remember { mutableStateOf(false) }; var leg by remember { mutableStateOf(false) }
+                var hem by remember { mutableStateOf(false) }; var surg by remember { mutableStateOf(false) }
+                var vte by remember { mutableStateOf(false) }; var est by remember { mutableStateOf(false) }
+                SectionCard("PERC RULE (FOR LOW PRE-TEST PE RISK)") {
+                    CheckRow("Age ≥50 years", a) { a = it }; CheckRow("HR ≥100 bpm", hr) { hr = it }
+                    CheckRow("SpO₂ <95% on room air", sp) { sp = it }; CheckRow("Unilateral leg swelling", leg) { leg = it }
+                    CheckRow("Hemoptysis", hem) { hem = it }; CheckRow("Recent surgery / trauma (<4 wks)", surg) { surg = it }
+                    CheckRow("Prior DVT or PE", vte) { vte = it }; CheckRow("Estrogen / OCP use", est) { est = it }
+                }
+                ScoreResultCard(ClinicalCalculators.percRule(a, hr, sp, leg, hem, surg, vte, est), isDark, patient, onApplyPatient)
+            }
+
             "abg" -> {
                 var ph by remember { mutableStateOf("7.28") }
                 var pco2 by remember { mutableStateOf("28") }

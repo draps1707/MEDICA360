@@ -22,6 +22,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -30,6 +32,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -66,7 +71,7 @@ fun ProtocolsListScreen(
 ) {
     var query by remember { mutableStateOf("") }
     var selectedCat by remember { mutableStateOf("All") }
-    val cats = listOf("All", "ER & Critical Care", "Tropical & Infectious", "Daily OPD & Ward", "OBG & Pediatrics")
+    val cats = listOf("All", "Resuscitation", "ER & Critical Care", "Tropical & Infectious", "Daily OPD & Ward", "GI & Hepatology", "Neurology", "Nephrology", "Pulmonary Medicine", "Psychiatry", "Dermatology", "ENT & Eye", "OBG & Pediatrics", "Surgery & Burns", "Ortho & Rheum", "Procedures", "Palliative")
 
     val filtered = remember(protocols, query, selectedCat) {
         val q = query.trim().lowercase()
@@ -128,7 +133,7 @@ fun ProtocolsListScreen(
                             Text(p.name, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.weight(1f))
                             Spacer(Modifier.width(8.dp))
                             val pillStatus = if (p.first5Minutes.isNotEmpty()) "AVOID" else "SAFE"
-                            val pillLabel = if (p.first5Minutes.isNotEmpty()) "ER Code" else p.category.substringBefore(" ")
+                            val pillLabel = when { p.category == "Resuscitation" -> "CODE"; p.first5Minutes.isNotEmpty() -> "ER"; else -> p.category.substringBefore(" ") }
                             StatusPill(pillLabel, pillStatus, isDark)
                         }
                         Spacer(Modifier.height(3.dp))
@@ -174,6 +179,71 @@ fun ProtocolDetailScreen(
 
         TrustHeaderBadge(isVerified = protocol.isVerified, source = protocol.source, isDark = isDark)
         PatientContextStrip(patient = patient, onUpdate = onUpdatePatient)
+
+        // LIVE INLINE CODE TIMER (BLS / ACLS / PALS / NRP)
+        if (protocol.category == "Resuscitation") {
+            var presetSec by remember(protocol.id) { mutableIntStateOf(if (protocol.id == "resus_nrp") 60 else 120) }
+            var remainingSec by remember(protocol.id) { mutableIntStateOf(if (protocol.id == "resus_nrp") 60 else 120) }
+            var running by remember(protocol.id) { mutableStateOf(false) }
+
+            LaunchedEffect(running, remainingSec) {
+                if (running && remainingSec > 0) {
+                    delay(1000L)
+                    remainingSec -= 1
+                } else if (remainingSec == 0) {
+                    running = false
+                }
+            }
+
+            SectionCard(title = "LIVE CODE TIMER (CPR · ADRENALINE · GOLDEN MINUTE)") {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(60 to "NRP 60s", 120 to "CPR 2m", 180 to "Adren 3m").forEach { (sec, lbl) ->
+                        FilterChip(
+                            selected = presetSec == sec,
+                            onClick = { presetSec = sec; remainingSec = sec; running = false },
+                            label = { Text(lbl, fontSize = 11.5.sp) }
+                        )
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    val mm = remainingSec / 60
+                    val ss = remainingSec % 60
+                    Text(
+                        text = String.format(java.util.Locale.US, "%02d:%02d", mm, ss) + if (remainingSec == 0) " — CHECK RHYTHM / DOSE!" else "",
+                        fontFamily = FontFamily.Monospace,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 22.sp,
+                        color = if (remainingSec <= 10) DangerRed else MaterialTheme.colorScheme.primary
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Button(onClick = { running = !running }) {
+                            Text(if (running) "Pause" else "Start", fontSize = 12.sp)
+                        }
+                        OutlinedButton(onClick = { running = false; remainingSec = presetSec }) {
+                            Text("Reset", fontSize = 12.sp)
+                        }
+                    }
+                }
+            }
+        }
+
+        // LIVE WEIGHT-BASED RSI INTUBATION DRUG CALCULATOR
+        if (protocol.id == "proc_rsi") {
+            val w = patient.weightKg ?: 60.0
+            SectionCard(title = "LIVE RSI DRUG DOSES (${ClinicalCalculators.fmt(w, 1)} KG)") {
+                ClinicalCalculators.rsiDrugDoses(w).forEach { (lbl, dose) ->
+                    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text(lbl, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                        Text(dose, fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
+            }
+        }
 
         // ==================== ER "FIRST 5 MINUTES" ACTION BOX ====================
         if (protocol.first5Minutes.isNotEmpty()) {

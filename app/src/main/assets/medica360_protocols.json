@@ -955,28 +955,6 @@
     ]
   },
   {
-    "id": "febrile_seizures",
-    "name": "Pediatric Febrile Seizures & Croup / AOM",
-    "category": "OBG & Pediatrics",
-    "source": "IAP India Guidelines",
-    "doNotGive": [
-      "Do NOT start daily prophylactic Phenytoin/Valproate for Simple Febrile Seizures!",
-      "Do NOT force anything into the child's mouth during a fit."
-    ],
-    "targets": [
-      "Simple febrile seizure: 6 mo–5 yrs, generalized, <15 min, once in 24h, quick recovery. Rule out meningitis if <12 mo or neck stiffness!"
-    ],
-    "firstLineAdult": "• Active Seizure >5 min: IV Lorazepam 0.1 mg/kg (or Intranasal/IM Midazolam 0.2 mg/kg).\n• Fever comfort: Paracetamol 15 mg/kg/dose q6h (tepid sponging; treat underlying focus).\n• Croup (Barking cough + stridor): Single-dose Dexamethasone 0.6 mg/kg PO/IM (max 16 mg) + Nebulized Adrenaline if stridor at rest.\n• Acute Otitis Media: High-dose Amox-Clav 80–90 mg/kg/day divided BD × 5–7d.",
-    "dischargeRedFlags": "Counsel parents calmly: simple febrile seizures do NOT cause brain damage; return if fit >5 min, repeat fit in 24h, or child stays drowsy.",
-    "linkedDrugIds": [
-      "lorazepam",
-      "midazolam",
-      "paracetamol",
-      "dexamethasone",
-      "amox_clav"
-    ]
-  },
-  {
     "id": "iron_deficiency_anemia",
     "name": "Iron Deficiency Anemia (Anemia Mukt Bharat)",
     "category": "Daily OPD & Ward",
@@ -999,5 +977,1601 @@
       "ferrous_sulfate",
       "albendazole"
     ]
+  },
+  {
+    "id": "resus_bls",
+    "name": "BLS — Basic Life Support (Adult / Child / Infant)",
+    "category": "Resuscitation",
+    "source": "AHA BLS Guidelines",
+    "first5Minutes": [
+      "1. Scene Safe → Check Response → Shout for Help + Call Code / Get AED immediately!",
+      "2. Check Breathing & Carotid Pulse SIMULTANEOUSLY (max 10 seconds).",
+      "3. No pulse / gasping → Start HIGH-QUALITY CPR immediately (30:2 compressions:breaths):",
+      "4. Adult: 100–120/min, depth 5–6 cm, full recoil, <10s pauses. Attach AED as soon as it arrives & follow prompts!"
+    ],
+    "doNotGive": [
+      "NEVER interrupt chest compressions for >10 seconds (even for pulse checks or intubation!).",
+      "Do NOT hyperventilate (causes high intrathoracic pressure & drops venous return — 1 breath q6s once intubated!)."
+    ],
+    "targets": [
+      "Adult: 30:2 (1 or 2 rescuers), depth 5–6 cm.",
+      "Child (1 yr–puberty): 30:2 (1 rescuer) / 15:2 (2 rescuers), depth ~5 cm (1/3 AP chest).",
+      "Infant (<1 yr): 30:2 (1 rescuer) / 15:2 (2 rescuers, 2-thumb encircling hands), depth ~4 cm."
+    ],
+    "firstLineAdult": "Push hard (5–6 cm), push fast (100–120/min), allow complete chest recoil, switch compressor every 2 minutes to prevent fatigue, and shock immediately if AED advises shock.",
+    "alternativeTreatment": "Choking (Severe / Silent): Conscious Adult/Child → Abdominal thrusts (Heimlich); Pregnant/Obese → Chest thrusts; Infant → 5 Back slaps + 5 Chest thrusts; Unconscious → Start CPR & check mouth before breaths.",
+    "linkedDrugIds": [
+      "adrenaline"
+    ]
+  },
+  {
+    "id": "resus_acls",
+    "name": "ACLS — Adult Cardiac Arrest Algorithm",
+    "category": "Resuscitation",
+    "source": "AHA ACLS Guidelines",
+    "first5Minutes": [
+      "1. Start High-Quality CPR + Attach Monitor/Defibrillator + Give O₂.",
+      "2. SHOCKABLE (VF / Pulseless VT): SHOCK IMMEDIATELY (200 J biphasic) → CPR 2 min → IV/IO access → Rhythm check → Shock #2 → Adrenaline 1 mg IV q3–5min → Shock #3 → Amiodarone 300 mg IV!",
+      "3. NON-SHOCKABLE (PEA / Asystole): NO SHOCK! Give Adrenaline 1 mg IV ASAP (repeat q3–5min) + CPR 2 min cycles + aggressively hunt H's & T's!",
+      "4. Check Waveform Capnography (ETCO₂ <10 mmHg = improve CPR quality; sudden jump >40 mmHg = ROSC!)."
+    ],
+    "doNotGive": [
+      "NEVER shock Asystole or PEA!",
+      "Do NOT give routine Atropine, Calcium, or Sodium Bicarbonate in cardiac arrest unless specific indication (Hyperkalemia / TCA overdose)!"
+    ],
+    "targets": [
+      "5 H's: Hypovolemia, Hypoxia, Hydrogen ion (Acidosis), Hypo/Hyperkalemia, Hypothermia.",
+      "5 T's: Tension Pneumothorax, Tamponade (Cardiac), Toxins, Thrombosis (Pulmonary PE), Thrombosis (Coronary MI)."
+    ],
+    "firstLineAdult": "• Adrenaline: 1 mg IV/IO every 3–5 minutes.\n• Refractory VF/pVT (after 3rd shock): Amiodarone 300 mg IV/IO push (2nd dose 150 mg) OR Lidocaine 1–1.5 mg/kg.\n• Post-ROSC: SpO₂ 92–98%, SBP ≥90 (MAP ≥65), 12-lead ECG (PCI if STEMI), avoid fever (<37.5°C).",
+    "linkedDrugIds": [
+      "adrenaline",
+      "amiodarone",
+      "calcium_gluconate",
+      "sodium_bicarbonate"
+    ]
+  },
+  {
+    "id": "resus_atls",
+    "name": "ATLS — Trauma Primary Survey (ABCDE)",
+    "category": "Resuscitation",
+    "source": "ATLS 10th Ed / Trauma Guidelines",
+    "first5Minutes": [
+      "1. A — Airway + C-Spine Protection (jaw thrust, suction, intubate if GCS ≤8; keep cervical collar!).",
+      "2. B — Breathing & Ventilation: High-flow O₂; immediately decompress TENSION PNEUMOTHORAX (needle 4th/5th ICS mid-axillary → ICD tube!) & seal open pneumothorax (3-sided dressing).",
+      "3. C — Circulation & Hemorrhage Control: Direct pressure/tourniquet on external bleed + Pelvic binder if unstable pelvis + 2 large-bore IVs (16–18G) + 1 L warm RL/NS + Tranexamic Acid 1 g IV (<3h) + eFAST scan!",
+      "4. D — Disability (GCS + Pupils + Blood Glucose) & E — Exposure (log-roll, strip, check back, PREVENT HYPOTHERMIA with warm blankets!)."
+    ],
+    "doNotGive": [
+      "NEVER give massive crystalloids (>1–2 L) in hemorrhagic trauma shock — causes dilutional coagulopathy & hypothermia! Switch early to 1:1:1 Blood (PRBC:FFP:Platelets)!",
+      "NEVER insert a Foley catheter if blood at urethral meatus, perineal hematoma, or high-riding prostate (urethral injury!)."
+    ],
+    "targets": [
+      "Permissive hypotension (SBP 80–90) in penetrating trauma without TBI; if Traumatic Brain Injury (TBI), strictly maintain SBP ≥100–110 & SpO₂ >95%!"
+    ],
+    "firstLineAdult": "• Tranexamic Acid: 1 g IV over 10 min within 3 hours of trauma, then 1 g over 8 hours (CRASH-2).\n• Massive Transfusion: 1:1:1 PRBC : FFP : Platelets + IV Calcium Gluconate 1 g per 4 units blood.\n• Lethal Triad to Prevent: Hypothermia + Acidosis + Coagulopathy.",
+    "linkedDrugIds": [
+      "tranexamic_acid",
+      "calcium_gluconate",
+      "mannitol",
+      "hypertonic_saline"
+    ]
+  },
+  {
+    "id": "resus_pals",
+    "name": "PALS — Pediatric Resuscitation & Shock",
+    "category": "Resuscitation",
+    "source": "AHA PALS Guidelines",
+    "first5Minutes": [
+      "1. Pediatric Assessment Triangle (Appearance · Work of Breathing · Circulation) — children arrest from HYPOXIA & SHOCK first!",
+      "2. Pulseless Arrest OR HR <60 with poor perfusion despite O₂/ventilation → START CPR IMMEDIATELY (15:2 with 2 rescuers; 100–120/min)!",
+      "3. Shockable (VF/pVT): Defib 2 J/kg → 4 J/kg → ≥4 J/kg (max 10 J/kg) + Adrenaline 0.01 mg/kg IV/IO q3–5min + Amiodarone 5 mg/kg IV/IO!",
+      "4. Pediatric Shock (Non-arrest): 20 mL/kg isotonic crystalloid (NS/RL) bolus over 5–20 min (reassess liver edge & crackles after EACH bolus!) + check Blood Glucose STAT (D10W 2 mL/kg if <60!)."
+    ],
+    "doNotGive": [
+      "Do NOT delay Intraosseous (IO) access if IV fails after 2 attempts or 90 seconds in a crashing child!"
+    ],
+    "targets": [
+      "Use the Pediatric Emergency Tape (Broselow) in the Scores tab for instant weight-based ETT, Adrenaline, Bolus & Joules!"
+    ],
+    "firstLineAdult": "• Arrest Adrenaline: 0.01 mg/kg IV/IO (0.1 mL/kg of 1:10,000), max 1 mg, q3–5min.\n• Hypoglycemia: 2 mL/kg of 10% Dextrose (D10W) IV.\n• Pediatric Bradycardia (HR <60 with poor perfusion): Oxygenate/Ventilate FIRST → CPR → Adrenaline 0.01 mg/kg IV.",
+    "linkedDrugIds": [
+      "adrenaline",
+      "amiodarone",
+      "lorazepam"
+    ]
+  },
+  {
+    "id": "resus_nrp",
+    "name": "NRP — Neonatal Resuscitation (Golden Minute)",
+    "category": "Resuscitation",
+    "source": "AAP / NNF India NRP Guidelines",
+    "first5Minutes": [
+      "1. AT BIRTH (3 Questions): Term? Good Tone? Breathing/Crying? If YES → skin-to-skin with mother. If NO → Radiant Warmer!",
+      "2. INITIAL STEPS (0–30 sec): Warm, Dry, Position airway (sniffing), Clear secretions ONLY if obstructing, Stimulate gently.",
+      "3. GOLDEN MINUTE (30–60 sec): If Apneic, Gasping, OR HR <100 bpm → Start POSITIVE PRESSURE VENTILATION (PPV — Bag & Mask, 40–60 breaths/min, Room Air 21% for ≥35 wks; 21–30% for <35 wks!) + Pulse Oximeter on RIGHT hand!",
+      "4. MR SOPA corrective steps if chest not rising → Intubate → If HR STILL <60 bpm after 30 sec effective PPV → Start CHEST COMPRESSIONS (3:1 ratio = 90 comp + 30 breaths/min) + 100% O₂ → If HR <60 after 60 sec → IV/UVC Adrenaline 0.02 mg/kg (0.2 mL/kg of 1:10,000)!"
+    ],
+    "doNotGive": [
+      "Do NOT start with 100% Oxygen in term newborns (causes oxidative lung/brain injury — start with 21% Room Air!).",
+      "Do NOT routinely intubate/suction vigorous meconium-stained babies!"
+    ],
+    "targets": [
+      "Pre-ductal SpO₂ (Right Hand): 1 min 60–65% · 2 min 65–70% · 3 min 70–75% · 5 min 80–85% · 10 min 85–95%."
+    ],
+    "firstLineAdult": "• PPV is the SINGLE MOST IMPORTANT step in neonatal resuscitation (90% of depressed newborns respond to effective ventilation alone!).\n• Umbilical Venous Catheter (UVC) Adrenaline: 0.02 mg/kg (0.2 mL/kg of 1:10,000) + 3 mL NS flush.\n• Volume expander (if acute blood loss/pale shock): 10 mL/kg 0.9% NS IV over 5–10 min.",
+    "linkedDrugIds": [
+      "adrenaline"
+    ]
+  },
+  {
+    "id": "methanol_poisoning",
+    "name": "Methanol / Hooch (Toxic Alcohol) Poisoning",
+    "category": "ER & Critical Care",
+    "source": "WHO / Indian Toxicology",
+    "first5Minutes": [
+      "1. Suspect in ANY patient with Severe High Anion Gap Metabolic Acidosis (HAGMA) + Visual blurring ('snowfield vision') / blindness / coma!",
+      "2. Block Alcohol Dehydrogenase IMMEDIATELY: Fomepizole 15 mg/kg IV load (if available) OR Oral/IV Ethanol (10% IV or 40% spirits PO: 2 mL/kg load → 0.2–0.4 mL/kg/hr)!",
+      "3. IV Sodium Bicarbonate (if pH <7.30 — prevents formic acid entering optic nerve!) + IV Folinic Acid / Folic Acid 50 mg q4–6h.",
+      "4. URGENT HEMODIALYSIS if visual symptoms, pH <7.25, AKI, or severe ingestion!"
+    ],
+    "doNotGive": [
+      "Do NOT wait for serum methanol levels to start Ethanol/Fomepizole & Bicarbonate — optic nerve necrosis happens rapidly!"
+    ],
+    "targets": [
+      "Correct acidosis (pH >7.35), urgent hemodialysis, protect vision."
+    ],
+    "firstLineAdult": "Fomepizole (or Ethanol) + IV Sodium Bicarbonate + Folic Acid 50 mg IV/PO q4h + Urgent Hemodialysis.",
+    "linkedDrugIds": [
+      "sodium_bicarbonate",
+      "thiamine"
+    ]
+  },
+  {
+    "id": "alcohol_withdrawal",
+    "name": "Alcohol Withdrawal & Delirium Tremens (DT)",
+    "category": "Psychiatry",
+    "source": "IPS India / ASAM Guidelines",
+    "first5Minutes": [
+      "1. Give IV THIAMINE 100–500 mg BEFORE any Dextrose!",
+      "2. Check Blood Glucose, Serum K⁺, Mg²⁺, and LFTs (severe hypomagnesemia & hypoglycemia are universal!).",
+      "3. Symptom-triggered Benzodiazepine (CIWA-Ar ≥8): IV/PO Lorazepam 2–4 mg (preferred in liver disease!) or Diazepam 10 mg q15–30min until calm & lightly drowsy."
+    ],
+    "doNotGive": [
+      "NEVER give IV Dextrose before Thiamine (triggers acute Wernicke encephalopathy!).",
+      "NEVER use Haloperidol/Antipsychotics ALONE for Delirium Tremens (lowers seizure threshold — Benzodiazepines are the ONLY life-saving cure!)."
+    ],
+    "targets": [
+      "Calm, awake or lightly rousable; correct Mg²⁺, K⁺, and hydration."
+    ],
+    "firstLineAdult": "Gold Standard: Lorazepam (preferred in cirrhosis — 2–4 mg IV/PO q1–4h CIWA-guided) OR Chlordiazepoxide/Diazepam (if liver normal) + IV Thiamine 100–500 mg + MgSO₄ 2 g IV if low Mg²⁺.",
+    "alternativeTreatment": "Refractory DT (high-dose benzo failure): ICU Phenobarbital or Propofol + intubation.",
+    "linkedDrugIds": [
+      "lorazepam",
+      "thiamine",
+      "mgso4",
+      "haloperidol"
+    ]
+  },
+  {
+    "id": "ugib",
+    "name": "Upper GI Bleed (Variceal vs. Non-Variceal)",
+    "category": "GI & Hepatology",
+    "source": "AASLD / ACG / Baveno VII",
+    "first5Minutes": [
+      "1. 2 Large-Bore IVs (16–18G) + Crystalloid resuscitation + Type & Crossmatch (use Glasgow-Blatchford Score!).",
+      "2. Restrictive Transfusion: Transfuse PRBC ONLY if Hb <7 g/dL (over-transfusion raises portal pressure & restarts variceal bleed!).",
+      "3. Start IV Pantoprazole 80 mg bolus → 8 mg/hr infusion (or 40 mg IV q12h).",
+      "4. IF CIRRHOSIS / SUSPECTED VARICEAL BLEED → Start IV Octreotide 50 mcg bolus + 50 mcg/hr (or Terlipressin) + IV Ceftriaxone 1 g OD IMMEDIATELY before endoscopy!"
+    ],
+    "doNotGive": [
+      "Do NOT over-transfuse variceal bleeds (keep Hb 7–8 g/dL); stop NSAIDs, Aspirin, Anticoagulants!"
+    ],
+    "targets": [
+      "Endoscopy within 12 hours for Variceal bleed, within 24 hours for Non-Variceal ulcer bleed."
+    ],
+    "firstLineAdult": "Non-Variceal: IV Pantoprazole + Endoscopic hemostasis + test/treat H. pylori.\nVariceal: IV Octreotide/Terlipressin + IV Ceftriaxone × 5–7d + Endoscopic Band Ligation (EVL) → secondary prophylaxis with Propranolol/Carvedilol.",
+    "linkedDrugIds": [
+      "pantoprazole",
+      "octreotide",
+      "terlipressin",
+      "ceftriaxone",
+      "propranolol"
+    ]
+  },
+  {
+    "id": "acute_pancreatitis",
+    "name": "Acute Pancreatitis",
+    "category": "GI & Hepatology",
+    "source": "ACG 2024 / WATERFALL Trial",
+    "doNotGive": [
+      "Do NOT give prophylactic antibiotics in sterile pancreatitis (antibiotics ONLY if proven infected necrosis or cholangitis!).",
+      "Do NOT give aggressive overload fluids (WATERFALL trial showed moderate RL reduces pulmonary edema!)."
+    ],
+    "targets": [
+      "Moderate Ringer's Lactate (1.5 mL/kg/hr; 10 mL/kg bolus ONLY if hypovolemic) + early oral feeding within 24–48h as pain settles!"
+    ],
+    "firstLineAdult": "1. Ringer's Lactate (preferred over NS — lowers SIRS) at 1.5 mL/kg/hr.\n2. Multimodal analgesia: IV Paracetamol + IV Tramadol/Fentanyl + IV Ondansetron.\n3. Ultrasound abdomen within 24h (gallstones → ERCP <24h ONLY if concurrent cholangitis; cholecystectomy before discharge in mild gallstone pancreatitis!).",
+    "linkedDrugIds": [
+      "paracetamol",
+      "tramadol",
+      "ondansetron",
+      "meropenem"
+    ]
+  },
+  {
+    "id": "cirrhosis_ascites_sbp",
+    "name": "Cirrhosis · Ascites · SBP · Hepatic Encephalopathy",
+    "category": "GI & Hepatology",
+    "source": "AASLD / EASL Guidelines",
+    "doNotGive": [
+      "NEVER give NSAIDs, Aminoglycosides, or excess IV Normal Saline in Cirrhosis!",
+      "Stop Diuretics & Beta-blockers if AKI, Na⁺ <125, SBP, or SBP <90 mmHg develops!"
+    ],
+    "targets": [
+      "Diagnostic Paracentesis in EVERY admitted cirrhotic with ascites! SBP = Ascitic PMN ≥250 cells/µL."
+    ],
+    "firstLineAdult": "• Ascites: Salt restriction (<2 g Na/day) + Spironolactone 100 mg + Furosemide 40 mg OD (100:40 ratio).\n• SBP (PMN ≥250): IV Cefotaxime 2 g q8h (or Ceftriaxone 2 g OD) × 5 days + IV Albumin 1.5 g/kg Day 1 & 1 g/kg Day 3!\n• Hepatic Encephalopathy: Search trigger (SBP, GI bleed, hypokalemia, constipation!) + Lactulose 30 mL q2h → titrate to 2–3 soft stools/day + Rifaximin 550 mg BD!",
+    "linkedDrugIds": [
+      "spironolactone",
+      "furosemide",
+      "cefotaxime",
+      "ceftriaxone",
+      "lactulose",
+      "rifaximin",
+      "terlipressin"
+    ]
+  },
+  {
+    "id": "h_pylori_gerd",
+    "name": "GERD · Peptic Ulcer · H. pylori Eradication",
+    "category": "GI & Hepatology",
+    "source": "ACG / ISG India Guidelines",
+    "doNotGive": [
+      "Red Flags requiring Urgent Endoscopy: Age >50–55 new onset, dysphagia, weight loss, persistent vomiting, anemia/melena!"
+    ],
+    "targets": [
+      "Take PPI 30–60 min BEFORE breakfast; confirm H. pylori eradication 4 weeks post-therapy."
+    ],
+    "firstLineAdult": "• GERD / Ulcer: Pantoprazole 40 mg PO OD empty stomach × 4–8 weeks + lifestyle (head elevation, avoid late meals).\n• H. pylori (14-Day Triple/Quadruple): Pantoprazole 40 mg BD + Amoxicillin 1 g BD + Clarithromycin 500 mg BD × 14 days (or Bismuth Quadruple: PPI + Bismuth + Doxycycline + Metronidazole in high macrolide resistance).",
+    "linkedDrugIds": [
+      "pantoprazole",
+      "amox_clav",
+      "doxycycline",
+      "metronidazole"
+    ]
+  },
+  {
+    "id": "bacterial_meningitis",
+    "name": "Acute Bacterial Meningitis",
+    "category": "Neurology",
+    "source": "IDSA / ICMR Guidelines",
+    "first5Minutes": [
+      "1. DO NOT DELAY ANTIBIOTICS FOR CT BRAIN OR LUMBAR PUNCTURE! Draw 2 blood cultures → give IV Dexamethasone + IV Antibiotics IMMEDIATELY!",
+      "2. IV Dexamethasone 10 mg (0.15 mg/kg) BEFORE or WITH the 1st antibiotic dose (reduces mortality & deafness in Pneumococcal meningitis!).",
+      "3. Empiric IV Ceftriaxone 2 g q12h + IV Vancomycin 15–20 mg/kg q8–12h (+ IV Ampicillin 2 g q4h if age >50, pregnant, or immunocompromised for Listeria!)."
+    ],
+    "doNotGive": [
+      "Do NOT perform LP before CT Brain if papilledema, focal neuro deficit, new seizure, GCS <10, or immunocompromised!"
+    ],
+    "targets": [
+      "Antibiotics within 30–60 min of ER arrival; add IV Acyclovir 10 mg/kg q8h if viral HSV encephalitis suspected (temporal lobe/personality change)."
+    ],
+    "firstLineAdult": "IV Dexamethasone 10 mg q6h × 4d + IV Ceftriaxone 2 g q12h + IV Vancomycin (add Ampicillin if >50y/pregnant/immunocompromised).",
+    "linkedDrugIds": [
+      "dexamethasone",
+      "ceftriaxone",
+      "vancomycin",
+      "acyclovir",
+      "meropenem"
+    ]
+  },
+  {
+    "id": "aki_nephro",
+    "name": "Acute Kidney Injury (AKI) & Dialysis Triggers",
+    "category": "Nephrology",
+    "source": "KDIGO AKI Guidelines",
+    "doNotGive": [
+      "STOP all nephrotoxins immediately: NSAIDs, Aminoglycosides, Vancomycin+PipTazo, ACEi/ARB, Metformin, IV contrast!",
+      "Do NOT give Furosemide to 'convert' oliguric AKI — use diuretics ONLY for true volume overload / pulmonary edema!"
+    ],
+    "targets": [
+      "AEIOU Urgent Dialysis Triggers: Acidosis (pH <7.1), Electrolytes (Refractory K⁺ >6.5), Intoxications (Methanol/Lithium), Overload (Pulmonary edema), Uremia (Pericarditis/Encephalopathy)."
+    ],
+    "firstLineAdult": "1. Classify: Pre-renal (give balanced crystalloid if dry), Intrinsic (ATN/AIN/GN — urinalysis + casts), Post-renal (Bedside Bladder/KUB Ultrasound → Foley catheter!).\n2. Switch all ward drugs to renal-safe doses using the Patient Strip!\n3. Monitor strict hourly urine output, daily Cr/K⁺/HCO₃.",
+    "linkedDrugIds": [
+      "furosemide",
+      "calcium_gluconate",
+      "sodium_bicarbonate",
+      "ceftriaxone"
+    ]
+  },
+  {
+    "id": "pe_dvt",
+    "name": "Acute Pulmonary Embolism (PE) & DVT",
+    "category": "Pulmonary Medicine",
+    "source": "ESC / CHEST VTE Guidelines",
+    "first5Minutes": [
+      "1. Check Hemodynamic Stability + Wells Score (in Scores tab)!",
+      "2. MASSIVE PE (SBP <90 / Shock): Immediate Systemic Thrombolysis (IV Alteplase 100 mg / Tenecteplase) + UFH + Noradrenaline (cautious fluids — max 500 mL, overload worsens RV failure!).",
+      "3. STABLE PE / DVT: Start Anticoagulation immediately (Enoxaparin 1 mg/kg SC q12h OR Apixaban 10 mg BD × 7d / Rivaroxaban 15 mg BD × 21d)."
+    ],
+    "doNotGive": [
+      "Do NOT give large fluid boluses in PE with RV strain (over-distends RV and drops cardiac output!)."
+    ],
+    "targets": [
+      "Confirm via CTPA (PE) or Venous Doppler (DVT); minimum 3 months anticoagulation for provoked VTE."
+    ],
+    "firstLineAdult": "Gold Standard (Stable): Apixaban 10 mg PO BD × 7d → 5 mg BD  OR  Rivaroxaban 15 mg BD × 21d → 20 mg OD (with food)  OR  Enoxaparin 1 mg/kg SC q12h (use UFH if CrCl <30!).",
+    "linkedDrugIds": [
+      "apixaban",
+      "rivaroxaban",
+      "enoxaparin",
+      "warfarin",
+      "noradrenaline"
+    ]
+  },
+  {
+    "id": "major_burns",
+    "name": "Burn Centre: Major Burns Resuscitation & Wound Care",
+    "category": "Surgery & Burns",
+    "source": "ATLS / NABI India Burn Guidelines",
+    "first5Minutes": [
+      "1. Stop burning process → Cool with room-temp tap water 15–20 min (NEVER ICE!) → Remove rings/bangles/burnt clothes.",
+      "2. AIRWAY CHECK: Singed nasal hairs, carbonaceous sputum, hoarseness, facial burn in enclosed space → EARLY INTUBATION before airway swells shut!",
+      "3. Calculate %TBSA (Rule of 9s — exclude simple 1st-degree erythema) → Start PARKLAND FORMULA Ringer's Lactate (use Drips & IV → Burns Parkland calculator!): 4 mL × kg × %TBSA (HALF in 1st 8 hrs from TIME OF BURN!).",
+      "4. IV Analgesia (Tramadol/Morphine) + Tetanus Prophylaxis (Td ± TIG) + Foley catheter!"
+    ],
+    "doNotGive": [
+      "NEVER apply ice, toothpaste, ink, or raw egg to burns!",
+      "Do NOT give routine prophylactic systemic IV antibiotics in fresh burns (increases resistant Pseudomonas!)."
+    ],
+    "targets": [
+      "Titrate RL strictly to Urine Output: Adult 0.5 mL/kg/hr (30–50 mL/hr); Child 1 mL/kg/hr; Electrical burn with myoglobinuria 1–1.5 mL/kg/hr!"
+    ],
+    "firstLineAdult": "Ringer's Lactate (Parkland) + IV Paracetamol/Tramadol + IV Pantoprazole (Curling ulcer prophylaxis) + Topical Silver Sulfadiazine 1% / Collagen dressing + early Escharotomy if circumferential chest/limb burn compromises breathing or distal pulses.",
+    "linkedDrugIds": [
+      "paracetamol",
+      "tramadol",
+      "pantoprazole"
+    ]
+  },
+  {
+    "id": "tinea",
+    "name": "Tinea / Dermatophytosis (Ringworm)",
+    "category": "Dermatology",
+    "source": "IADVL ITART India",
+    "first5Minutes": [],
+    "doNotGive": [
+      "NEVER prescribe Steroid-Antifungal creams (Betnovate-GM / Quadriderm / Panderm) — ruins the rash!",
+      "Stop PPIs (Pantoprazole) during Itraconazole capsules!"
+    ],
+    "targets": [
+      "Continue topical cream for 2 full weeks AFTER rash visually clears; wash clothes in hot water & dry in sun."
+    ],
+    "firstLineAdult": "Localized: Topical Luliconazole 1% OD or Terbinafine 1% BD × 4 weeks (apply 2 cm beyond margin!).\nExtensive / Recalcitrant / Steroid-Modified: Oral Itraconazole 100 mg PO BD WITH FULL MEAL × 2–4 weeks + topical antifungal.",
+    "alternativeTreatment": "Oral Terbinafine 250 mg PO OD × 2–4 weeks (avoid Itraconazole in Heart Failure).",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "Topical Clotrimazole or Terbinafine only (NO oral Itraconazole/Fluconazole!).",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "itraconazole",
+      "mupirocin",
+      "cetirizine"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "scabies",
+    "name": "Scabies",
+    "category": "Dermatology",
+    "source": "IADVL / CDC",
+    "first5Minutes": [],
+    "doNotGive": [
+      "NEVER treat only the patient — ALL household contacts must apply Permethrin the SAME night!"
+    ],
+    "targets": [
+      "Post-scabetic itch lasts 2–4 weeks even after mites are dead — treat with Cetirizine + moisturizer, do NOT keep reapplying Permethrin!"
+    ],
+    "firstLineAdult": "Permethrin 5% Cream applied NECK-TO-TOE at bedtime (8–14 hours), washed off in morning — REPEAT once on Day 8.\n+ Oral Ivermectin 200 mcg/kg (12 mg adult) single dose Day 1 & Day 14 (empty stomach) in non-pregnant ≥15 kg.",
+    "alternativeTreatment": "Pregnant / Breastfeeding / Infants 2 mo–5 yrs: Permethrin 5% cream ALONE (include scalp/face in infants <2 yrs!).",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "permethrin",
+      "ivermectin",
+      "cetirizine"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "urticaria",
+    "name": "Urticaria & Angioedema",
+    "category": "Dermatology",
+    "source": "EAACI / IADVL",
+    "first5Minutes": [],
+    "doNotGive": [
+      "Check tongue/uvula/voice/BP immediately — if stridor, hoarseness, or hypotension, treat as ANAPHYLAXIS with IM Adrenaline 0.5 mg!"
+    ],
+    "targets": [],
+    "firstLineAdult": "2nd-Gen Antihistamine: Cetirizine 10 mg or Levocetirizine 5 mg PO HS (safe to updose up to 4× daily in refractory chronic urticaria!).",
+    "alternativeTreatment": "Short burst Oral Prednisolone 30–40 mg OD × 3–5 days ONLY if severe acute angioedema/extensive hives.",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "cetirizine",
+      "prednisolone",
+      "adrenaline"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "cellulitis",
+    "name": "Cellulitis & Impetigo",
+    "category": "Dermatology",
+    "source": "ICMR / IDSA",
+    "first5Minutes": [],
+    "doNotGive": [
+      "Mark border with a pen to track spread! Pain out of proportion, bullae, crepitus, or shock = NECROTIZING FASCIITIS (surgical emergency!)."
+    ],
+    "targets": [],
+    "firstLineAdult": "Localized Impetigo: Topical Mupirocin 2% TDS × 5–7 days.\nNon-Purulent Cellulitis: Amoxicillin-Clavulanate 625 mg PO TDS (or Cefuroxime) × 5–7 days + limb elevation.\nPurulent / Abscess / MRSA Risk: Incision & Drainage (I&D) + Clindamycin 300 mg PO TDS (or Co-trimoxazole DS BD / Linezolid).",
+    "alternativeTreatment": "Ward / Severe Cellulitis: IV Ceftriaxone + Clindamycin (or IV Amox-Clav 1.2 g q8h).",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "amox_clav",
+      "clindamycin",
+      "mupirocin",
+      "cotrimoxazole",
+      "ceftriaxone"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "herpes_zoster",
+    "name": "Herpes Zoster (Shingles)",
+    "category": "Dermatology",
+    "source": "CDC / IADVL",
+    "first5Minutes": [],
+    "doNotGive": [
+      "Vesicles on TIP OF NOSE (Hutchinson's Sign) = Herpes Zoster Ophthalmicus → URGENT Ophthalmology referral same day!"
+    ],
+    "targets": [],
+    "firstLineAdult": "Start within 72 hours of rash: Acyclovir 800 mg PO 5×/day × 7 days (or Valacyclovir 1 g TDS × 7d) + Paracetamol + Pregabalin 75 mg HS for neuropathic pain.",
+    "alternativeTreatment": "Immunocompromised / Disseminated / Ophthalmic: IV Acyclovir 10 mg/kg q8h + vigorous hydration.",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "acyclovir",
+      "pregabalin",
+      "paracetamol"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "sjs_ten",
+    "name": "Stevens-Johnson Syndrome (SJS / TEN)",
+    "category": "Dermatology",
+    "source": "IADVL / BJD Emergency",
+    "first5Minutes": [
+      "1. Identify & STOP offending drug immediately!",
+      "2. Check airway/oral mucosa & calculate % BSA skin detachment (<10% SJS, >30% TEN).",
+      "3. Start warm IV RL/NS + IV analgesia + URGENT Ophthalmology consult (Day 1!).",
+      "4. Transfer to Burn Unit / sterile isolation — NO routine prophylactic antibiotics!"
+    ],
+    "doNotGive": [
+      "NEVER re-challenge the offending drug (document allergy in bold red forever!).",
+      "Do NOT peel intact blister roofs (they act as natural biological dressings!)."
+    ],
+    "targets": [],
+    "firstLineAdult": "1. STOP ALL SUSPECTED DRUGS IMMEDIATELY (Carbamazepine, Phenytoin, Allopurinol, Co-trimoxazole, NSAIDs, Lamotrigine!).\n2. Admit to Burn Unit / ICU: Gentle crystalloid resuscitation, non-adherent dressings (NO aggressive debridement!), strict thermoregulation & enteral nutrition.\n3. URGENT Ophthalmology consult on Day 1 (lubricating drops q2h prevents permanent blindness!).",
+    "alternativeTreatment": "Immunomodulation (specialist): Cyclosporine 3–5 mg/kg/day or IVIG / short early IV steroids per dermatology.",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "paracetamol",
+      "morphine",
+      "moxifloxacin_eye"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "acne_eczema",
+    "name": "Acne Vulgaris & Eczema (Atopic Dermatitis)",
+    "category": "Dermatology",
+    "source": "IADVL",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• Mild Acne: Topical Adapalene 0.1% HS + Benzoyl Peroxide 2.5% wash.\n• Moderate-Severe Inflammatory Acne: Add Oral Doxycycline 100 mg OD × 6–12 wks (NEVER topical antibiotic alone — resistance!).\n• Eczema: Liberal bland emollient (2–3×/day) + Topical Steroid matched to body site (Hydrocortisone 1% face/infants; Mometasone 0.1% body × 1–2 wks) + Cetirizine HS.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "doxycycline",
+      "topical_steroid_ladder",
+      "cetirizine"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "vertigo_bppv",
+    "name": "Vertigo & BPPV",
+    "category": "ENT & Eye",
+    "source": "AAO-HNS",
+    "first5Minutes": [],
+    "doNotGive": [
+      "Always screen HINTS / Central Stroke Red Flags (severe imbalance unable to walk, diplopia, dysarthria, dysphagia, vertical nystagmus → Urgent MRI/Stroke code!).",
+      "Never keep elderly on Cinnarizine chronically (causes Parkinsonism!)."
+    ],
+    "targets": [],
+    "firstLineAdult": "• BPPV (brief <1 min spinning on rolling in bed): Dix-Hallpike → EPLEY MANEUVER (curative without pills!).\n• Acute Vestibular Neuronitis: Short-term Betahistine 16 mg TDS (or Cinnarizine 25 mg TDS × 3 days MAX) + Ondansetron for vomiting + early vestibular exercises.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "betahistine",
+      "ondansetron"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "sinusitis_epistaxis",
+    "name": "Acute Sinusitis · Otitis Externa · Quinsy · Epistaxis · SSNHL",
+    "category": "ENT & Eye",
+    "source": "AAO-HNS / ENT India",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• Acute Bacterial Sinusitis (>10d / severe): Amox-Clav 625 mg TDS × 5–7d + saline spray + Oxymetazoline (max 3d!).\n• Acute Otitis Externa (Tender tragus): Ciprofloxacin+Dexamethasone ear drops + keep ear dry (check DM for malignant otitis externa!).\n• Epistaxis: Sit leaning FORWARD + pinch soft nose 15 FULL min + topical Oxymetazoline/TXA cotton + check BP/INR.\n• Quinsy (Hot-potato voice + deviated uvula): IV Amox-Clav/Clindamycin + IV Dexamethasone + ENT needle aspiration.\n• Sudden Sensorineural Hearing Loss (<2 wks): URGENT Oral Prednisolone 60 mg OD × 7–14d + ENT audiogram!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "amox_clav",
+      "doxycycline",
+      "clindamycin",
+      "tranexamic_acid",
+      "prednisolone",
+      "dexamethasone"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "chemical_eye_burn",
+    "name": "Chemical Eye Burn (Acid / Alkali / Chuna)",
+    "category": "ENT & Eye",
+    "source": "AAO / AIOS ER",
+    "first5Minutes": [
+      "1. DO NOT WAIT FOR VISUAL ACUITY — START SALINE IRRIGATION IMMEDIATELY!",
+      "2. Instill 1 drop Proparacaine if available to relieve blepharospasm, then irrigate 1–2 L NS/RL over 30 min!",
+      "3. Evert eyelids & remove every hidden lime/chuna particle!",
+      "4. Check pH until neutral (7.0–7.4) → Urgent Ophthalmology!"
+    ],
+    "doNotGive": [
+      "NEVER attempt chemical neutralization (acid on alkali causes heat burn!)."
+    ],
+    "targets": [],
+    "firstLineAdult": "1. IMMEDIATE CONTINUOUS IRRIGATION with 1–2 Liters of 0.9% NS or RL for 30 FULL MINUTES (evert upper & lower eyelids, sweep out solid lime/chuna particles with moist cotton swab!).\n2. Topical Moxifloxacin 0.5% QID + preservative-free lubricants q1h + Oral Vitamin C + Cycloplegic + URGENT Ophthalmology!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "moxifloxacin_eye"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "acute_glaucoma",
+    "name": "Acute Angle-Closure Glaucoma (ER!)",
+    "category": "ENT & Eye",
+    "source": "AAO / AIOS ER",
+    "first5Minutes": [
+      "1. Recognize: Rock-hard painful red eye + mid-dilated fixed pupil + halos + severe headache/vomiting!",
+      "2. Oral Acetazolamide 500 mg STAT + IV Mannitol 1 g/kg!",
+      "3. Timolol 0.5% + Pilocarpine 2% drops (check Asthma before Timolol!).",
+      "4. Urgent Ophthalmology same day to save sight!"
+    ],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "1. Oral Acetazolamide 500 mg STAT (then 250 mg q6h).\n2. IV Mannitol 20% 1 g/kg over 20–30 min (if no CHF/anuria).\n3. Timolol 0.5% eye drop 1 drop STAT (avoid in Asthma/Bradycardia!) + Pilocarpine 2% q15min × 2 once IOP starts dropping.\n4. IV Ondansetron + Analgesia + URGENT Ophthalmology for Laser Peripheral Iridotomy (LPI)!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "acetazolamide",
+      "mannitol",
+      "timolol_pilocarpine_eye",
+      "ondansetron"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "conjunctivitis_orbital",
+    "name": "Conjunctivitis · Corneal Abrasion · Orbital Cellulitis · CRAO",
+    "category": "ENT & Eye",
+    "source": "AAO / AIOS",
+    "first5Minutes": [],
+    "doNotGive": [
+      "NEVER give topical steroid drops or take-home anesthetic drops in a red eye!"
+    ],
+    "targets": [],
+    "firstLineAdult": "• Bacterial Conjunctivitis: Moxifloxacin 0.5% drops QID × 5–7d.\n• Viral / Allergic: Cold compress + lubricants (add Olopatadine drops + Cetirizine if itchy).\n• Corneal Abrasion: Moxifloxacin drops QID × 5d + oral analgesia (NO eye patch in contact-lens wearers — Pseudomonas!).\n• ORBITAL Cellulitis (Painful eye movement, proptosis, vision drop = ER!): IV Ceftriaxone + Vancomycin + Metronidazole + Urgent CT Orbit & Ophthalmology!\n• CRAO (Sudden painless vision loss + cherry-red spot): Ocular Stroke — Urgent Stroke/Ophthalmology ER!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "moxifloxacin_eye",
+      "ceftriaxone",
+      "vancomycin",
+      "metronidazole",
+      "cetirizine"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "thyroid_storm",
+    "name": "Thyroid Storm & Myxedema Coma",
+    "category": "Daily OPD & Ward",
+    "source": "ATA / ITS India",
+    "first5Minutes": [
+      "1. Thyroid Storm: Propranolol + PTU/Carbimazole + IV Hydrocortisone IMMEDIATELY!",
+      "2. WAIT 1 full hour after Thionamide before giving Lugol's Iodine!",
+      "3. Myxedema Coma: Give IV Hydrocortisone FIRST, then Levothyroxine load + passive rewarming!"
+    ],
+    "doNotGive": [
+      "NEVER give Aspirin in Thyroid Storm (displaces bound T4 → worsens storm!).",
+      "NEVER give Iodine BEFORE Thionamide in Thyroid Storm!"
+    ],
+    "targets": [],
+    "firstLineAdult": "• THYROID STORM (Fever, HR >140, agitation/delirium, Burch-Wartofsky ≥45):\n  1. Beta-blocker: Propranolol 60–80 mg PO q4–6h.\n  2. Thionamide FIRST: PTU 200 mg q4h (preferred — blocks T4→T3) OR Carbimazole 20–30 mg q6h.\n  3. Iodine (WAIT 1 HOUR AFTER Thionamide!): Lugol's Iodine 5–10 drops q6–8h.\n  4. Steroid: IV Hydrocortisone 100 mg q8h + cooling + Paracetamol (NO Aspirin!).\n• MYXEDEMA COMA (Hypothermia, bradycardia, hyponatremia, coma):\n  1. IV Hydrocortisone 100 mg q8h FIRST (covers adrenal crisis!).\n  2. IV/NG Levothyroxine 200–400 mcg load → 50–100 mcg OD + passive rewarming + airway support.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "propranolol",
+      "carbimazole",
+      "hydrocortisone",
+      "levothyroxine",
+      "paracetamol"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "adrenal_crisis",
+    "name": "Adrenal Crisis (Acute Adrenal Insufficiency)",
+    "category": "ER & Critical Care",
+    "source": "Endocrine Society",
+    "first5Minutes": [
+      "1. Suspect in unexplained refractory shock + hyponatremia + hyperkalemia + hypoglycemia or abrupt steroid stop!",
+      "2. IV Hydrocortisone 100 mg STAT immediately!",
+      "3. Rapid 0.9% NS 1–2 L + check/correct Blood Glucose!"
+    ],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "1. IV Hydrocortisone 100 mg STAT bolus → 50 mg IV q6h (200 mg/day) — DO NOT WAIT FOR SERUM CORTISOL!\n2. Rapid IV 0.9% NS 1 L in 1st hour (add D5W if hypoglycemic — check BG STAT!).\n3. Monitor K⁺ (hyperkalemia resolves with steroids + NS) & treat precipitating sepsis!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "hydrocortisone"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "hhs",
+    "name": "HHS (Hyperosmolar Hyperglycemic State)",
+    "category": "ER & Critical Care",
+    "source": "ADA 2024",
+    "first5Minutes": [],
+    "doNotGive": [
+      "Do NOT drop Serum Osmolality faster than 3–8 mOsm/kg/hr (cerebral edema risk!)."
+    ],
+    "targets": [],
+    "firstLineAdult": "1. Aggressive Fluids FIRST (deficit is HUGE: 8–10 Liters!): 0.9% NS 1–1.5 L in 1st hour → switch to 0.45% NS if corrected Na⁺ >145.\n2. Replace K⁺ (hold insulin if K⁺ <3.3).\n3. Lower-dose IV Regular Insulin: 0.05–0.1 units/kg/hr ONLY AFTER initial fluid resuscitation.\n4. Add D5W when BG <300 mg/dL (keep BG 250–300 until osmolality <300 & mental status clears!).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "insulin_regular",
+      "kcl"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "electrolyte_emergencies",
+    "name": "Hypokalemia · Hypercalcemia · Hypocalcemia (Tetany)",
+    "category": "Nephrology",
+    "source": "KDIGO / Harrison's",
+    "first5Minutes": [],
+    "doNotGive": [
+      "NEVER give IV KCl bolus (fatal arrest!) and NEVER give loop diuretics for Hypercalcemia unless truly volume-overloaded!"
+    ],
+    "targets": [],
+    "firstLineAdult": "• HYPOKALEMIA: Mild (3.0–3.4) → Oral KCl 40–80 mEq/day. Severe (<2.5 / ECG U-waves) → IV KCl max 10 mEq/hr peripheral (20 mEq/hr central + ECG) + ALWAYS replace Magnesium (2 g IV MgSO₄)!\n• SEVERE HYPERCALCEMIA (Ca >14 or symptomatic): Aggressive 0.9% NS 200–300 mL/hr (target UOP 100–150 mL/hr) + Calcitonin 4 IU/kg SC q12h (fast 4h onset) + IV Zoledronic Acid 4 mg (lasts weeks; check CrCl!).\n• HYPOCALCEMIA / TETANY (Chvostek/Trousseau/Seizure/Long QT): 10 mL of 10% Calcium Gluconate IV over 10 min → infusion + replace Mg²⁺!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "kcl",
+      "mgso4",
+      "calcium_gluconate",
+      "furosemide"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "febrile_neutropenia_ie",
+    "name": "Febrile Neutropenia & Infective Endocarditis",
+    "category": "Daily OPD & Ward",
+    "source": "IDSA / ICMR",
+    "first5Minutes": [
+      "1. Febrile Neutropenia = 1-HOUR ANTIBIOTIC EMERGENCY!",
+      "2. Draw 2 sets blood cultures → start IV Pip-Tazo or Meropenem immediately!"
+    ],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• FEBRILE NEUTROPENIA (ANC <500 + Fever ≥38.3°C): Draw 2 sets blood cultures → IV Antipseudomonal Beta-lactam WITHIN 60 MINUTES: IV Pip-Tazo 4.5 g q6h OR IV Meropenem 1 g q8h (add Vancomycin if catheter infection, MRSA, mucositis, or shock!).\n• INFECTIVE ENDOCARDITIS (Draw 3 sets blood cultures from 3 sites BEFORE antibiotics if stable!): Native valve empiric → IV Ceftriaxone 2 g OD + IV Vancomycin (or Ampicillin + Gentamicin) for 4–6 weeks.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "pip_tazo",
+      "meropenem",
+      "vancomycin",
+      "ceftriaxone",
+      "ampicillin",
+      "gentamicin"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "acute_liver_failure",
+    "name": "Acute Liver Failure (ALF) & Viral Hepatitis",
+    "category": "GI & Hepatology",
+    "source": "AASLD / INASL",
+    "first5Minutes": [],
+    "doNotGive": [
+      "Do NOT give routine FFP just to 'fix' INR unless active bleeding or invasive procedure (destroys INR as your key prognostic marker!)."
+    ],
+    "targets": [],
+    "firstLineAdult": "1. Admit ICU if INR ≥1.5 + ANY Hepatic Encephalopathy!\n2. Start IV N-Acetylcysteine (NAC 3-bag regimen — improves transplant-free survival even in NON-Paracetamol ALF like Viral Hepatitis E/A or Ratol!).\n3. Watch Hypoglycemia (q2h BG + D10W infusion), Cerebral Edema (head 30°, target Na⁺ 145–150 with 3% Saline / Mannitol if Grade 3–4 HE), and early Liver Transplant referral!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "nac",
+      "hypertonic_saline",
+      "mannitol",
+      "lactulose",
+      "rifaximin"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "hiv_oi",
+    "name": "HIV Opportunistic Infections (PCP · Crypto · Toxo)",
+    "category": "Tropical & Infectious",
+    "source": "NACO India / WHO",
+    "first5Minutes": [],
+    "doNotGive": [
+      "Delay starting ART by 2–4 weeks in TB Meningitis & Cryptococcal Meningitis to prevent fatal CNS IRIS!"
+    ],
+    "targets": [],
+    "firstLineAdult": "• PCP Pneumonia (Hypoxia + bilateral infiltrates + CD4 <200): High-dose Co-trimoxazole (15–20 mg/kg/day TMP divided q6–8h × 21d) + Prednisolone 40 mg BD (taper over 21d) IF PaO₂ <70 or SpO₂ <92%!\n• Cryptococcal Meningitis: Liposomal Amphotericin B + Flucytosine (or high-dose Fluconazole 800–1200 mg) + daily therapeutic LP if CSF pressure >25 cm H₂O!\n• Cerebral Toxoplasmosis: Co-trimoxazole (or Pyrimethamine+Sulfadiazine) × 6 wks.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "cotrimoxazole",
+      "prednisolone",
+      "fluconazole"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "symptomatic_bradycardia",
+    "name": "Symptomatic Bradycardia (ACLS)",
+    "category": "ER & Critical Care",
+    "source": "AHA ACLS",
+    "first5Minutes": [
+      "1. Check stability (Hypotension, altered mental status, shock, chest pain, pulmonary edema?).",
+      "2. Give IV Atropine 1 mg STAT (max 3 mg).",
+      "3. Prepare Transcutaneous Pacing + Dopamine/Adrenaline infusion immediately if Mobitz II or 3rd-degree AV block!"
+    ],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "1. Airway + O₂ + IV Access + 12-lead ECG (check Inferior STEMI, Hyperkalemia, Beta-blocker/Digoxin overdose!).\n2. IV Atropine 1 mg bolus (repeat q3–5min up to MAX 3 mg).\n3. If Atropine fails (or Mobitz II / 3rd-Degree Complete Heart Block with wide QRS): IMMEDIATE Transcutaneous Pacing (TCP) + sedation OR IV Dopamine (5–20 mcg/kg/min) OR IV Adrenaline (2–10 mcg/min)!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "atropine",
+      "dopamine",
+      "adrenaline"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "aortic_dissection_pericarditis",
+    "name": "Aortic Dissection · Acute Pericarditis · Tamponade",
+    "category": "ER & Critical Care",
+    "source": "AHA / ESC",
+    "first5Minutes": [
+      "1. Aortic Dissection: Lower HR <60 FIRST with IV Labetalol (never give vasodilator before beta-blockade — increases shear stress!).",
+      "2. Tamponade: Immediate Echo-guided Pericardiocentesis!"
+    ],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• AORTIC DISSECTION (Tearing chest-to-back pain + BP differential): Target HR <60 bpm FIRST (IV Labetalol or Esmolol), THEN SBP 100–120 mmHg + IV Morphine + Urgent CT Angiogram & CTVS Surgery (Type A = immediate OR!).\n• ACUTE PERICARDITIS (Pleuritic pain better leaning forward + diffuse ST elevation + PR depression): High-dose Ibuprofen 600 mg TDS (or Aspirin) × 1–2 wks + Colchicine 0.5 mg BD × 3 months (NO steroids 1st-line — increases relapse!).\n• CARDIAC TAMPONADE (Beck's Triad: Hypotension + Raised JVP + Muffled heart sounds): Urgent Bedside Pericardiocentesis + small NS bolus!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "labetalol",
+      "morphine",
+      "ibuprofen",
+      "colchicine"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "pleural_pneumo_hemoptysis",
+    "name": "Pleural Effusion · Pneumothorax · Massive Hemoptysis",
+    "category": "Pulmonary Medicine",
+    "source": "BTS / ICS India",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• PLEURAL EFFUSION: Diagnostic tap → Light's Criteria (Exudate if Fluid/Serum Protein >0.5 OR LDH >0.6 OR Fluid LDH >2/3 ULN). Check ADA (>40 U/L = TB Pleuritis in India!). Max 1.5 L drained at once!\n• PNEUMOTHORAX: Tension → Immediate Needle Decompression (4th/5th ICS mid-axillary) → ICD tube! Small stable primary → O₂ + observe; Large/Secondary → Needle aspiration or ICD.\n• MASSIVE HEMOPTYSIS (>100–200 mL/24h): Lay patient BLEEDING-SIDE DOWN (protects good lung!) + Airway/O₂ + IV/Nebulized Tranexamic Acid 500–1000 mg + Urgent Bronchoscopy / Bronchial Artery Embolization!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "tranexamic_acid"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "gbs_myasthenia",
+    "name": "Guillain-Barré Syndrome (GBS) & Myasthenic Crisis",
+    "category": "Neurology",
+    "source": "AAN / EAN Guidelines",
+    "first5Minutes": [],
+    "doNotGive": [
+      "NEVER give Steroids for GBS (proven ineffective/harmful!).",
+      "NEVER give Aminoglycosides, Fluoroquinolones, Macrolides, MgSO₄, Beta-blockers, or Succinylcholine in Myasthenia Gravis (causes fatal respiratory paralysis!)."
+    ],
+    "targets": [],
+    "firstLineAdult": "• GBS (Ascending paralysis + areflexia): Monitor Single Breath Count (SBC <20 or FVC <20 mL/kg = ELECTIVE INTUBATION — don't wait for SpO₂ to drop!) + IVIG 0.4 g/kg/day × 5 days OR Plasmapheresis (5 sessions) + DVT prophylaxis (Enoxaparin)!\n• MYASTHENIC CRISIS: Early NIV/Intubation + IVIG or Plasmapheresis (hold Pyridostigmine once intubated to reduce secretions!).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "enoxaparin",
+      "rocuronium"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "sah",
+    "name": "Subarachnoid Hemorrhage (SAH)",
+    "category": "Neurology",
+    "source": "AHA/ASA SAH",
+    "first5Minutes": [],
+    "doNotGive": [
+      "NEVER inject Nimodipine IV (fatal arrest!) and avoid Anticoagulants/Antiplatelets!"
+    ],
+    "targets": [],
+    "firstLineAdult": "1. Urgent Non-Contrast CT Brain (<6h sensitivity >98%; LP for xanthochromia if CT negative & high suspicion) + CT Angiogram.\n2. Smooth BP control: Target SBP <160 mmHg (IV Labetalol) until aneurysm secured.\n3. ORAL/NG Nimodipine 60 mg q4h × 21 days (prevents vasospasm — NEVER IV!).\n4. Urgent Neurosurgery / Interventional Radiology (coiling/clipping within 24h) + euvolemia (0.9% NS).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "nimodipine",
+      "labetalol",
+      "levetiracetam"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "migraine",
+    "name": "Migraine (Acute & Prophylaxis)",
+    "category": "Neurology",
+    "source": "AAN",
+    "first5Minutes": [],
+    "doNotGive": [
+      "Thunderclap 'worst headache of life' = SAH until CT rules it out! Avoid Sumatriptan in CAD/HTN/Stroke!"
+    ],
+    "targets": [],
+    "firstLineAdult": "Acute Mild-Mod: Naproxen/Ibuprofen 400 mg or Paracetamol 1 g at onset.\nAcute Mod-Severe: Sumatriptan 50 mg PO (if no CAD/HTN).\nER Status Migrainosus: IV NS 1 L + IV Metoclopramide 10 mg + IV Dexamethasone 8–10 mg (prevents recurrence!).\nProphylaxis (≥4–6 days/mo): Propranolol 40 mg LA OD–BD OR Amitriptyline 10–25 mg HS.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "sumatriptan",
+      "ibuprofen",
+      "metoclopramide",
+      "dexamethasone",
+      "propranolol",
+      "amitriptyline"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "bells_palsy",
+    "name": "Bell's Palsy (Acute Facial Nerve Palsy)",
+    "category": "Neurology",
+    "source": "AAN",
+    "first5Minutes": [],
+    "doNotGive": [
+      "Check forehead wrinkling! Forehead SPARED = Central Stroke (NOT Bell's Palsy!)."
+    ],
+    "targets": [],
+    "firstLineAdult": "Start within 72 hours of onset: Oral Prednisolone 60 mg PO OD × 5 days, then taper by 10 mg/day over 5 days (total 10 days) + Lubricating eye drops (day) & ointment + tape eye shut at night!\nAdd Acyclovir 800 mg 5×/day × 7d ONLY if severe complete palsy (House-Brackmann IV–VI) or vesicles in ear (Ramsay Hunt).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "prednisolone",
+      "acyclovir"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "nms_serotonin_lithium",
+    "name": "NMS · Serotonin Syndrome · Lithium Toxicity",
+    "category": "Psychiatry",
+    "source": "Toxicology / IPS",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• NMS (Antipsychotics — Lead-pipe rigidity + fever + high CK, days): STOP antipsychotic + cooling + IV Fluids + IV Lorazepam + Bromocriptine 2.5–5 mg q8h (or Dantrolene).\n• SEROTONIN SYNDROME (SSRIs + Linezolid/Tramadol — Clonus + Hyperreflexia + Agitation, hours): STOP offending drugs + IV Lorazepam + Cyproheptadine 12 mg load then 2 mg q2h!\n• LITHIUM TOXICITY (Level >1.5, coarse tremor, ataxia, seizures): STOP Lithium + IV 0.9% NS hydration → URGENT HEMODIALYSIS if level >4.0 (or >2.5 with neuro signs/AKI)!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "lorazepam",
+      "cyproheptadine",
+      "lithium",
+      "haloperidol"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "cholangitis_cholecystitis",
+    "name": "Acute Cholangitis & Acute Cholecystitis",
+    "category": "GI & Hepatology",
+    "source": "Tokyo Guidelines",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• ACUTE CHOLANGITIS (Charcot's Triad: Fever + Jaundice + RUQ Pain; Reynolds' Pentad adds Shock + Confusion): IV Fluids + IV Pip-Tazo 4.5 g q6–8h (or Ceftriaxone + Metronidazole / Meropenem if severe) + URGENT ERCP biliary drainage!\n• ACUTE CHOLECYSTITIS (Murphy's Sign + USG thick wall/stones): NPO + IV Fluids + IV Ceftriaxone + Metronidazole + Analgesia + Early Laparoscopic Cholecystectomy (<72h).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "pip_tazo",
+      "ceftriaxone",
+      "metronidazole",
+      "meropenem",
+      "paracetamol"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "hrs_aki",
+    "name": "Hepatorenal Syndrome (HRS-AKI)",
+    "category": "Nephrology",
+    "source": "AASLD / EASL",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "1. STOP all Diuretics, Beta-blockers, & NSAIDs; rule out SBP (paracentesis) & give 20% Albumin challenge 1 g/kg/day × 2 days.\n2. If Cr fails to improve → IV Terlipressin 1 mg q4–6h (or Noradrenaline infusion in ICU) + 20% Albumin 20–40 g/day! Monitor SpO₂ & ECG strictly.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "terlipressin",
+      "noradrenaline",
+      "cefotaxime"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "nephrotic_rhabdo",
+    "name": "Nephrotic Syndrome · PSGN · Rhabdomyolysis",
+    "category": "Nephrology",
+    "source": "KDIGO / IAP",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• PEDIATRIC NEPHROTIC SYNDROME (1st episode): Oral Prednisolone 2 mg/kg/day (60 mg/m²) × 6 weeks, then 1.5 mg/kg alternate days × 6 weeks + salt restriction + watch SBP/thrombosis!\n• RHABDOMYOLYSIS (Crush/Electrical Burn/Seizure/Statin — CK >5,000 + dark cola urine): Aggressive IV 0.9% NS (target Urine Output 200–300 mL/hr!) + monitor K⁺ q4h (hyperkalemia kills!) + avoid nephrotoxins!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "prednisolone",
+      "calcium_gluconate",
+      "furosemide"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "gdm_antenatal",
+    "name": "Gestational Diabetes (GDM) & Antenatal Essentials",
+    "category": "OBG & Pediatrics",
+    "source": "DIPSI / FOGSI India",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "DIPSI Screen: 75 g oral glucose (any time) → 2h PG ≥140 mg/dL = GDM!\n1. Medical Nutrition Therapy + walking × 2 weeks (Target FBG <95, 2h PP <120).\n2. Pharmacotherapy: Insulin (Gold Standard — Human Regular / NPH / Glargine) OR Metformin 500 mg BD.\n• Routine Antenatal: Folic Acid 400 mcg (1st trim) → Elemental Iron 60 mg + Calcium 1 g/day (2nd/3rd trim) + Td-1/Td-2 + Influenza + Aspirin 75–150 mg HS (12–36w if high preeclampsia risk!).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "insulin_regular",
+      "insulin_glargine",
+      "metformin",
+      "ferrous_sulfate",
+      "vitamin_d3",
+      "vitamin_b12",
+      "aspirin"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "pid_vaginal_discharge",
+    "name": "PID & Vaginal Discharge Syndromes (NACO)",
+    "category": "OBG & Pediatrics",
+    "source": "NACO / CDC",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• Outpatient PID: Inj Ceftriaxone 500 mg IM single dose + Doxycycline 100 mg PO BD × 14d + Metronidazole 400 mg PO BD × 14d (treat partner!).\n• Candidiasis (curdy white itch): Fluconazole 150 mg single dose (Clotrimazole vaginal pessary in pregnancy!).\n• BV / Trichomonas (frothy/fishy): Metronidazole 400 mg PO BD × 7d.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "ceftriaxone",
+      "doxycycline",
+      "metronidazole",
+      "fluconazole"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "hyperemesis_aub_mastitis",
+    "name": "Hyperemesis Gravidarum · Acute AUB · Mastitis",
+    "category": "OBG & Pediatrics",
+    "source": "FOGSI / RCOG",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• HYPEREMESIS GRAVIDARUM (Ketones + Dehydration): IV 0.9% NS/RL + IV Thiamine 100 mg (BEFORE Dextrose!) + Doxylamine-Pyridoxine → Metoclopramide 10 mg IV → Ondansetron 4 mg.\n• ACUTE AUB (Rule out Pregnancy FIRST!): Tranexamic Acid 1 g PO/IV TDS + Norethisterone 5 mg PO TDS until bleeding stops + Iron.\n• LACTATIONAL MASTITIS: Continue breastfeeding/pumping! + Amox-Clav 625 mg TDS (or Clindamycin) × 10d + Paracetamol/Ibuprofen.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "thiamine",
+      "metoclopramide",
+      "ondansetron",
+      "tranexamic_acid",
+      "norethisterone",
+      "amox_clav"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "ectopic_preterm_pprom",
+    "name": "Ectopic Pregnancy · Preterm Labor · PPROM · Shoulder Dystocia",
+    "category": "OBG & Pediatrics",
+    "source": "FOGSI / ACOG",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• RUPTURED ECTOPIC (Amenorrhea + Abdominal pain + Shock): 2 large-bore IVs + Blood + IMMEDIATE Emergency Laparotomy/Laparoscopy! (Unruptured small stable: IM Methotrexate.)\n• PRETERM LABOR (24–34 wks): Antenatal Dexamethasone 6 mg IM q12h × 4 doses + Tocolysis Oral Nifedipine 20 mg load → 10–20 mg q6–8h × 48h + IV MgSO₄ (if <32 wks for fetal neuroprotection!).\n• PPROM (<37 wks): Ampicillin 2 g IV q6h + Erythromycin/Azithromycin × 7d (AVOID Amox-Clav — NEC risk!) + Antenatal Steroids.\n• SHOULDER DYSTOCIA (HELPERR): Call Help → McRoberts Maneuver (hyperflex thighs!) + Suprapubic Pressure (NEVER fundal pressure!).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "dexamethasone",
+      "nifedipine",
+      "mgso4",
+      "ampicillin",
+      "azithromycin"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "neonatal_sepsis_jaundice",
+    "name": "Neonatal Sepsis & Neonatal Jaundice",
+    "category": "OBG & Pediatrics",
+    "source": "NNF India / WHO",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• NEONATAL SEPSIS (Lethargy, poor feeding, hypothermia/fever, grunting): Draw blood culture + glucose → IV Ampicillin 50 mg/kg q8–12h + IV Gentamicin 4–5 mg/kg q24–48h (use Cefotaxime — NEVER Ceftriaxone with IV Calcium — if meningitis!).\n• NEONATAL JAUNDICE DANGER SIGNS: Jaundice within FIRST 24 HOURS of life, palms/soles yellow, dark urine/pale stools, lethargy/opisthotonus → Urgent Total/Direct Bilirubin + Intensive Phototherapy (or Exchange Transfusion if Bhutani high-risk!).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "ampicillin",
+      "gentamicin",
+      "cefotaxime",
+      "phenobarbitone"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "bronchiolitis_imnci_pneumonia",
+    "name": "Pediatric Bronchiolitis & IMNCI Pneumonia",
+    "category": "OBG & Pediatrics",
+    "source": "IAP / WHO IMNCI",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• ACUTE BRONCHIOLITIS (<2 yrs, viral wheeze): Supportive ONLY — gentle nasal saline suction, O₂ if SpO₂ <92%, small frequent feeds/IV fluids! (NO routine Salbutamol, Steroids, or Antibiotics!)\n• IMNCI PNEUMONIA FAST BREATHING CUTOFFS: <2 mo ≥60/min · 2–12 mo ≥50/min · 1–5 yrs ≥40/min.\n  - OPD Pneumonia: High-dose Amoxicillin / Amox-Clav 80–90 mg/kg/day divided BD × 5 days.\n  - Severe (Chest indrawing + Hypoxia SpO₂ <90% / Danger signs): Admit + O₂ + IV Ampicillin + Gentamicin (or IV Ceftriaxone).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "amox_clav",
+      "ampicillin",
+      "gentamicin",
+      "ceftriaxone"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "peds_sam_kawasaki_dka",
+    "name": "Pediatric SAM (WHO 10 Steps) · Kawasaki · Pediatric DKA",
+    "category": "OBG & Pediatrics",
+    "source": "WHO / IAP India",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• SEVERE ACUTE MALNUTRITION (SAM — WHO 10 Steps): 1) Treat Hypoglycemia (10% Dextrose 5 mL/kg) → 2) Keep Warm → 3) ReSoMal ORS (NO IV fluids unless true shock — fatal heart failure!) → 4) Electrolytes (K⁺/Mg²⁺) → 5) Empiric Antibiotics → 6) F-75 starter feeds → NO IRON IN WEEK 1 (fuels sepsis — start Iron ONLY in Week 2 catch-up!).\n• KAWASAKI DISEASE (Fever ≥5d + Conjunctivitis + Strawberry tongue + Rash + Swollen hands/node): IVIG 2 g/kg single infusion + Aspirin + Echo (coronary aneurysms!).\n• PEDIATRIC DKA: Slower fluids (10 mL/kg NS bolus ONLY if shocked; rehydrate smoothly over 48h) + Regular Insulin 0.05–0.1 U/kg/hr AFTER 1st hour — watch closely for Cerebral Edema (headache, bradycardia, dropping GCS → 3% Saline / Mannitol!).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "insulin_regular",
+      "aspirin",
+      "hypertonic_saline",
+      "mannitol"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "croup_aom_febrile",
+    "name": "Croup · Acute Otitis Media (AOM) · Febrile Seizures",
+    "category": "OBG & Pediatrics",
+    "source": "IAP India",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• CROUP (Barking cough + stridor): Single-dose Dexamethasone 0.6 mg/kg PO/IM (max 16 mg) + Nebulized Adrenaline if stridor at rest.\n• ACUTE OTITIS MEDIA: Paracetamol/Ibuprofen + High-dose Amox-Clav 80–90 mg/kg/day divided BD × 5–7d.\n• FEBRILE SEIZURES (6 mo–5 yrs): If active >5 min → IV Lorazepam 0.1 mg/kg or IM/IN Midazolam 0.2 mg/kg. Simple febrile seizure needs NO daily prophylactic AEDs — reassure parents!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "dexamethasone",
+      "adrenaline",
+      "amox_clav",
+      "lorazepam",
+      "midazolam",
+      "paracetamol"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "renal_colic",
+    "name": "Renal / Ureteric Colic",
+    "category": "Surgery & Burns",
+    "source": "EAU / AUA",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "1. Analgesia: IV/IM Diclofenac 75 mg (1st-line if Cr normal!) OR IV Paracetamol + IV Tramadol (if CKD!).\n2. Medical Expulsive Therapy (5–10 mm distal stone, afebrile): Tamsulosin 0.4 mg PO HS × up to 4 weeks + hydration.\n3. Urgent Urology Decompression (DJ Stent/PCN) if FEVER + Obstructed Stone (infected hydronephrosis = lethal urosepsis!), AKI, or single kidney!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "diclofenac",
+      "paracetamol",
+      "tramadol",
+      "tamsulosin",
+      "ceftriaxone"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "diabetic_foot_nec_fasc",
+    "name": "Diabetic Foot Infection & Necrotizing Fasciitis",
+    "category": "Surgery & Burns",
+    "source": "IDSA / ICMR",
+    "first5Minutes": [
+      "1. Necrotizing Fasciitis = SURGICAL EMERGENCY (do NOT delay OR for MRI!).",
+      "2. Start Triple IV: Pip-Tazo/Meropenem + Vancomycin + Clindamycin IMMEDIATELY!"
+    ],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• DIABETIC FOOT: Mild → Amox-Clav 625 mg TDS or Clindamycin; Mod-Severe → IV Pip-Tazo 4.5 g q8h (or Meropenem + Vancomycin/Linezolid) + deep tissue culture + urgent surgical debridement & vascular Doppler!\n• NECROTIZING FASCIITIS (Pain out of proportion, dusky skin/bullae, crepitus, rapid shock): IMMEDIATE Surgical Debridement (<6h!) + IV Pip-Tazo/Meropenem + IV Vancomycin + IV Clindamycin 600–900 mg q8h (shuts down bacterial exotoxins!)!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "pip_tazo",
+      "meropenem",
+      "vancomycin",
+      "clindamycin",
+      "linezolid",
+      "amox_clav"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "acute_abdomen_torsion",
+    "name": "Acute Appendicitis · Obstruction · Testicular Torsion",
+    "category": "Surgery & Burns",
+    "source": "WSES Surgery",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• APPENDICITIS / PERITONITIS (Pre-op): NPO + IV RL/NS + IV Ceftriaxone 2 g + Metronidazole 500 mg q8h (or Pip-Tazo) + Surgical consult.\n• INTESTINAL OBSTRUCTION: 'Drip & Suck' (NPO + NG tube decompression + IV RL/NS + correct K⁺ + Foley) → Urgent Surgery if strangulation/peritonitis/closed-loop!\n• TESTICULAR TORSION (Sudden severe scrotal pain + absent cremasteric reflex): 6-HOUR GOLDEN WINDOW — Immediate Urology Surgical Detorsion (do NOT delay for Doppler if classic!).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "ceftriaxone",
+      "metronidazole",
+      "pip_tazo",
+      "paracetamol"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "acute_gout",
+    "name": "Acute Gout & Chronic Urate Lowering",
+    "category": "Ortho & Rheum",
+    "source": "ACR Guidelines",
+    "first5Minutes": [],
+    "doNotGive": [
+      "NEVER stop Allopurinol during a flare if already taking it, and NEVER start high-dose 300 mg Allopurinol straight away!"
+    ],
+    "targets": [],
+    "firstLineAdult": "Acute Flare (<36h): NSAID (Ibuprofen/Naproxen/Diclofenac) OR Low-dose Colchicine (1 mg → 0.5 mg 1h later) OR Oral Prednisolone 30–40 mg OD × 5 days (SAFEST in CKD!).\nChronic Prevention (≥2 flares/yr, tophi, CKD): Start Allopurinol LOW (100 mg OD; 50 mg in CKD) + Colchicine prophylaxis; titrate to Serum Uric Acid <6 mg/dL.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "colchicine",
+      "prednisolone",
+      "allopurinol",
+      "ibuprofen"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "open_fracture_compartment",
+    "name": "Open Fracture · Septic Arthritis · Compartment Syndrome",
+    "category": "Ortho & Rheum",
+    "source": "Gustilo / BOA",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• OPEN FRACTURE: Saline wash + sterile dressing + splint + Tetanus (Td ± TIG) + IV Cefazolin 2 g q8h WITHIN 1 HOUR (add Gentamicin for Gustilo III + Metronidazole for soil/farm contamination!).\n• SEPTIC ARTHRITIS (Hot swollen immobile joint + fever): URGENT Joint Aspiration (Synovial WBC >50,000, Gram stain/culture) BEFORE IV Vancomycin + Ceftriaxone + Ortho surgical washout!\n• COMPARTMENT SYNDROME (Severe pain on passive stretch, tense limb — don't wait for pulselessness!): Remove cast/bandages immediately + URGENT Fasciotomy!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "cefazolin",
+      "gentamicin",
+      "metronidazole",
+      "vancomycin",
+      "ceftriaxone"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "lbp_ra_osteoporosis",
+    "name": "Low Back Pain · RA Flare · Osteoporosis",
+    "category": "Ortho & Rheum",
+    "source": "NICE / ACR",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• LOW BACK PAIN: Screen Cauda Equina Red Flags (saddle numbness, urinary retention, bilateral leg weakness → URGENT MRI!). Mechanical LBP → Stay active (no bed rest!) + Paracetamol/short NSAID + Physio.\n• RA FLARE: Short bridge Oral Prednisolone 10–20 mg OD + Rheumatology DMARD (Methotrexate + Folic Acid).\n• OSTEOPOROSIS: Calcium 1 g + Vitamin D3 + Oral Alendronate 70 mg ONCE WEEKLY (empty stomach, full glass water, stay upright 30 min!).",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "paracetamol",
+      "ibuprofen",
+      "prednisolone",
+      "vitamin_d3",
+      "vitamin_b12"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "tca_bb_opioid_dhatura",
+    "name": "ER Toxicology: TCA · Beta-Blocker · Opioid · Dhatura · Heat Stroke",
+    "category": "ER & Critical Care",
+    "source": "AHA / Indian Toxicology",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• TCA OVERDOSE (Amitriptyline — Wide QRS >100 ms / Seizures): IV Sodium Bicarbonate 1–2 mEq/kg bolus until QRS narrows + IV Lorazepam for fits!\n• BETA-BLOCKER / CCB OVERDOSE (Shock + Bradycardia): IV Atropine + IV Calcium Gluconate (CCB) + IV Glucagon 3–5 mg (BB) + High-Dose Insulin Euglycemia (1 U/kg/hr + Dextrose) + Noradrenaline!\n• OPIOID OVERDOSE (RR <12 + pinpoint pupils): IV/IM Naloxone 0.4 mg q2–3min (observe ≥2–4h!).\n• DHATURA (Anticholinergic — 'Hot, Red, Dry, Blind, Mad'): Supportive + IV Lorazepam for agitation + cooling.\n• HEAT STROKE (>40°C + CNS dysfunction): RAPID Evaporative/Ice-water Cooling (target <39°C in 30 min — Paracetamol does NOT work!) + IV NS!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "sodium_bicarbonate",
+      "lorazepam",
+      "calcium_gluconate",
+      "glucagon",
+      "naloxone",
+      "atropine"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "proc_rsi",
+    "name": "Procedure: Rapid Sequence Intubation (RSI)",
+    "category": "Procedures",
+    "source": "ATLS / Emergency Medicine",
+    "first5Minutes": [],
+    "doNotGive": [
+      "NEVER paralyze without giving an induction sedative first!",
+      "NEVER use Succinylcholine in Hyperkalemia, Burns >48h, Crush, or GBS (use Rocuronium 1.2 mg/kg!)."
+    ],
+    "targets": [],
+    "firstLineAdult": "7 Ps: Preparation (SOAPME: Suction, O₂, Airway, Pharm, Monitors, Equipment) → Pre-oxygenation (3 min 100% O₂ NRBM) → Pretreatment → Paralysis with Induction → Positioning (sniffing/ramped) → Placement (Adult ETT: Female 7.0–7.5, Male 7.5–8.0; depth 21–23 cm at teeth) → Post-intubation care (Confirm ETCO₂ + bilateral air entry + CXR + start sedation drip!).\n(Enter Weight in Patient Strip above to auto-calculate exact Ketamine, Etomidate, Succinylcholine & Rocuronium mg!)",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "ketamine",
+      "rocuronium",
+      "succinylcholine",
+      "midazolam"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "proc_lp_tap",
+    "name": "Procedures: Lumbar Puncture · Pleural Tap/ICD · Ascitic Tap",
+    "category": "Procedures",
+    "source": "Clinical Procedures Guide",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• LUMBAR PUNCTURE (LP): L3–L4 or L4–L5 (Tuffier's line joining iliac crests), 22G/25G spinal needle, bevel parallel to spine. Opening pressure 10–20 cm H₂O. Collect 4 tubes (Cell count, Protein/Glucose, Gram/Culture, AFB/CBNAAT/ADA). Check CT first if focal deficit, papilledema, seizure, or GCS <10!\n• PLEURAL TAP / ICD: Safe Triangle (Pectoralis major, Latissimus dorsi, 5th ICS). Insert needle STRICTLY OVER UPPER BORDER OF LOWER RIB (avoids neurovascular bundle!). Stop at MAX 1.5 L (prevents re-expansion pulmonary edema!).\n• ASCITIC TAP (Paracentesis): Left Lower Quadrant (2 cm medial & superior to ASIS — avoids inferior epigastric artery & cecum!). Send PMN count (≥250 = SBP!) & Albumin (SAAG ≥1.1 = Portal HTN!). If >5 L drained → give 6–8 g 20% Albumin per liter removed!",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "ceftriaxone",
+      "cefotaxime"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
+  },
+  {
+    "id": "palliative_kit",
+    "name": "Palliative Care: 'Last Days' Symptom Control Kit",
+    "category": "Palliative",
+    "source": "IAPC India / WHO Palliative",
+    "first5Minutes": [],
+    "doNotGive": [],
+    "targets": [],
+    "firstLineAdult": "• Pain & Refractory Dyspnea: Morphine 2.5–5 mg PO/SC q4h PRN (start low, titrate gently + Laxative for oral).\n• Terminal Secretions ('Death Rattle'): Reposition laterally + Hyoscine Butylbromide (Buscopan) 20 mg SC/IV q4–6h OR Glycopyrrolate 0.2 mg SC/IV q6h (avoid deep painful suctioning!).\n• Terminal Agitation / Delirium: Midazolam 2.5–5 mg SC/IV q2–4h PRN ± Haloperidol 1–2.5 mg SC.\n• Nausea / Vomiting: Haloperidol 1.5 mg SC/PO or Metoclopramide 10 mg SC/IV or Ondansetron 4 mg.",
+    "alternativeTreatment": "",
+    "firstLinePediatric": "",
+    "pregnancyRegimen": "",
+    "severeRegimen": "",
+    "supportiveCare": [
+      "Communicate gently & clearly with family; stop unnecessary vitals, blood draws, & futile IV fluids when comfort is the sole goal."
+    ],
+    "dischargeRedFlags": "",
+    "linkedDrugIds": [
+      "morphine",
+      "dicyclomine",
+      "midazolam",
+      "haloperidol",
+      "metoclopramide",
+      "ondansetron"
+    ],
+    "isVerified": true,
+    "isOnlineFetched": false
   }
 ]

@@ -222,5 +222,89 @@
     "severity": "MAJOR",
     "effect": "Additive CNS & respiratory depression (FDA Boxed Warning).",
     "action": "Avoid combination whenever possible; monitor SpO₂ closely."
+  },
+  {
+    "drugA": "Colchicine",
+    "drugB": "Itraconazole / Clarithromycin",
+    "severity": "CONTRAINDICATED",
+    "effect": "Fatal Colchicine toxicity (pancytopenia, multiorgan failure).",
+    "action": "Strictly avoid; use Prednisolone for gout."
+  },
+  {
+    "drugA": "Allopurinol",
+    "drugB": "Azathioprine",
+    "severity": "CONTRAINDICATED",
+    "effect": "Lethal bone marrow suppression.",
+    "action": "Avoid combination."
+  },
+  {
+    "drugA": "Itraconazole",
+    "drugB": "Pantoprazole / Omeprazole",
+    "severity": "MAJOR",
+    "effect": "PPI blocks Itraconazole capsule absorption → fungal failure.",
+    "action": "Stop PPI during Itraconazole; take with full meal."
+  },
+  {
+    "drugA": "Itraconazole",
+    "drugB": "Atorvastatin / Rosuvastatin",
+    "severity": "MAJOR",
+    "effect": "Severe myopathy / rhabdomyolysis.",
+    "action": "Hold statin temporarily during short Itraconazole course."
+  },
+  {
+    "drugA": "Olanzapine (IM)",
+    "drugB": "Lorazepam / Midazolam (IM)",
+    "severity": "CONTRAINDICATED",
+    "effect": "Cardiopulmonary collapse & fatal apnea.",
+    "action": "Wait ≥1 hour between IM Olanzapine and IM Benzodiazepine."
+  },
+  {
+    "drugA": "Diltiazem (IV)",
+    "drugB": "Metoprolol / Bisoprolol (IV)",
+    "severity": "MAJOR",
+    "effect": "Complete AV block & cardiogenic shock.",
+    "action": "Pick ONE nodal blocker."
+  },
+  {
+    "drugA": "Escitalopram",
+    "drugB": "Linezolid / Tramadol",
+    "severity": "CONTRAINDICATED",
+    "effect": "Serotonin Syndrome (hyperthermia, clonus, agitation).",
+    "action": "Avoid combination."
+  },
+  {
+    "drugA": "Sodium Bicarbonate",
+    "drugB": "Calcium Gluconate / Dobutamine / Noradrenaline",
+    "severity": "CONTRAINDICATED",
+    "effect": "Immediate precipitation or catecholamine inactivation.",
+    "action": "Use separate IV lumens."
+  },
+  {
+    "drugA": "Lithium",
+    "drugB": "Ibuprofen / Diclofenac / Telmisartan / Chlorthalidone",
+    "severity": "MAJOR",
+    "effect": "Spikes Lithium levels into severe neurotoxicity & renal failure!",
+    "action": "Avoid NSAIDs (use Paracetamol); monitor Lithium level closely."
+  },
+  {
+    "drugA": "Succinylcholine",
+    "drugB": "Hyperkalemia / Burns >48h / Crush / GBS",
+    "severity": "CONTRAINDICATED",
+    "effect": "Massive K⁺ release → instant fatal hyperkalemic cardiac arrest!",
+    "action": "Use Rocuronium 1.2 mg/kg instead!"
+  },
+  {
+    "drugA": "Carbamazepine",
+    "drugB": "Warfarin / Apixaban / Rivaroxaban / OCPs",
+    "severity": "MAJOR",
+    "effect": "Potent CYP450 induction causes anticoagulants & birth control pills to FAIL!",
+    "action": "Switch AED to Levetiracetam."
+  },
+  {
+    "drugA": "Morphine",
+    "drugB": "Midazolam / Lorazepam / Clonazepam / Pregabalin",
+    "severity": "MAJOR",
+    "effect": "Synergistic CNS & respiratory depression (FDA Boxed Warning).",
+    "action": "Use lowest doses with SpO₂ monitoring; keep Naloxone ready."
   }
 ]
