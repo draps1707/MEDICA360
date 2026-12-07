@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -319,8 +320,11 @@ fun Medica360App(repo: MedicaRepository) {
                         modifier = Modifier.verticalScroll(rememberScrollState()),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            listOf("Drug", "Protocol", "Backup", "AI").forEachIndexed { idx, lbl ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            listOf("Drug", "Protocol", "Backup", "AI Keys").forEachIndexed { idx, lbl ->
                                 FilterChip(
                                     selected = mode == idx,
                                     onClick = { mode = idx; name = ""; field1 = ""; field2 = ""; field3 = ""; statusMsg = "" },
@@ -434,20 +438,24 @@ fun Medica360App(repo: MedicaRepository) {
                             }
 
                             else -> {
-                                var gDraft by remember { mutableStateOf(geminiApiKey) }
-                                var qDraft by remember { mutableStateOf(groqApiKey) }
+                                var gDraft by remember(geminiApiKey) { mutableStateOf(geminiApiKey) }
+                                var qDraft by remember(groqApiKey) { mutableStateOf(groqApiKey) }
                                 var testingKeys by remember { mutableStateOf(false) }
                                 val vaultScope = rememberCoroutineScope()
 
                                 Text(
-                                    "Open-Book Dual-Key AI: Pulls official NIH + PubMed facts first, then formats them with Indian clinical context using Gemini (auto-failover to Groq). Everything saves permanently offline.",
+                                    "Keys auto-save the moment you paste them (safe when switching to browser). Pulls official NIH + PubMed facts first, then formats with Gemini (auto-failover to Groq).",
                                     fontSize = 11.5.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
 
                                 OutlinedTextField(
                                     value = gDraft,
-                                    onValueChange = { gDraft = it },
+                                    onValueChange = {
+                                        gDraft = it
+                                        repo.setGeminiApiKey(it)
+                                        geminiApiKey = repo.getGeminiApiKey()
+                                    },
                                     label = { Text("Gemini API Key (AIza…)") },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth()
@@ -461,7 +469,11 @@ fun Medica360App(repo: MedicaRepository) {
 
                                 OutlinedTextField(
                                     value = qDraft,
-                                    onValueChange = { qDraft = it },
+                                    onValueChange = {
+                                        qDraft = it
+                                        repo.setGroqApiKey(it)
+                                        groqApiKey = repo.getGroqApiKey()
+                                    },
                                     label = { Text("Groq API Key (gsk_…)") },
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth()

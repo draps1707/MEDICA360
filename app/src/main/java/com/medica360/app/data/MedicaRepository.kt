@@ -172,10 +172,10 @@ class MedicaRepository(private val context: Context) {
     }
 
     fun getGeminiApiKey(): String = prefs.getString("gemini_api_key", "") ?: ""
-    fun setGeminiApiKey(key: String) { prefs.edit().putString("gemini_api_key", key.trim()).apply() }
+    fun setGeminiApiKey(key: String) { prefs.edit().putString("gemini_api_key", key.trim()).commit() }
 
     fun getGroqApiKey(): String = prefs.getString("groq_api_key", "") ?: ""
-    fun setGroqApiKey(key: String) { prefs.edit().putString("groq_api_key", key.trim()).apply() }
+    fun setGroqApiKey(key: String) { prefs.edit().putString("groq_api_key", key.trim()).commit() }
 
     fun isDarkTheme(): Boolean = prefs.getBoolean("amoled_dark", false)
 
