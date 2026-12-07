@@ -48,6 +48,8 @@ import androidx.compose.ui.unit.sp
 import com.medica360.app.data.Drug
 import com.medica360.app.data.PatientContext
 import com.medica360.app.data.Protocol
+import androidx.compose.material3.OutlinedButton
+import com.medica360.app.net.DiseaseOnlineClient
 import com.medica360.app.net.OpenFdaClient
 import com.medica360.app.ui.components.PatientContextStrip
 import com.medica360.app.ui.components.StatusPill
@@ -65,7 +67,9 @@ fun DrugsHomeScreen(
     onOpenDrug: (Drug) -> Unit,
     onOpenProtocol: (Protocol) -> Unit,
     onJumpToScores: (String) -> Unit,
-    onOnlineDrugSaved: (Drug) -> Unit
+    onlineApiKey: String,
+    onOnlineDrugSaved: (Drug) -> Unit,
+    onOnlineProtocolSaved: (Protocol) -> Unit
 ) {
     var query by remember { mutableStateOf("") }
     var selectedCategory by remember { mutableStateOf("All") }
@@ -278,12 +282,35 @@ fun DrugsHomeScreen(
                                 if (isFetching) {
                                     CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                                     Spacer(Modifier.width(8.dp))
-                                    Text("Fetching Official Label…")
+                                    Text("Fetching Online…")
                                 } else {
                                     Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.width(8.dp))
-                                    Text("Fetch Official FDA Label & Save Offline")
+                                    Text("Fetch Drug (openFDA) & Save Offline")
                                 }
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            OutlinedButton(
+                                onClick = {
+                                    isFetching = true
+                                    fetchError = null
+                                    scope.launch {
+                                        val res = DiseaseOnlineClient.fetchDiseaseOnline(query.trim(), onlineApiKey)
+                                        isFetching = false
+                                        res.onSuccess { fetched ->
+                                            onOnlineProtocolSaved(fetched)
+                                            onOpenProtocol(fetched)
+                                        }.onFailure { err ->
+                                            fetchError = err.message ?: "Could not fetch disease online."
+                                        }
+                                    }
+                                },
+                                enabled = !isFetching,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(8.dp))
+                                Text("Fetch Disease / Condition & Save Offline")
                             }
                         }
                     }

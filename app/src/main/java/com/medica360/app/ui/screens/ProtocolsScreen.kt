@@ -20,7 +20,14 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.CloudDownload
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.layout.size
+import com.medica360.app.net.DiseaseOnlineClient
+import kotlinx.coroutines.launch
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedButton
@@ -65,12 +72,17 @@ import com.medica360.app.ui.theme.DangerRedBgLight
 fun ProtocolsListScreen(
     protocols: List<Protocol>,
     patient: PatientContext,
+    onlineApiKey: String,
     isDark: Boolean,
     onUpdatePatient: (PatientContext) -> Unit,
-    onOpenProtocol: (Protocol) -> Unit
+    onOpenProtocol: (Protocol) -> Unit,
+    onOnlineProtocolSaved: (Protocol) -> Unit
 ) {
     var query by remember { mutableStateOf("") }
     var selectedCat by remember { mutableStateOf("All") }
+    var isFetching by remember { mutableStateOf(false) }
+    var fetchError by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
     val cats = listOf("All", "Resuscitation", "ER & Critical Care", "Tropical & Infectious", "Daily OPD & Ward", "GI & Hepatology", "Neurology", "Nephrology", "Pulmonary Medicine", "Psychiatry", "Dermatology", "ENT & Eye", "OBG & Pediatrics", "Surgery & Burns", "Ortho & Rheum", "Procedures", "Palliative")
 
     val filtered = remember(protocols, query, selectedCat) {
@@ -141,6 +153,60 @@ fun ProtocolsListScreen(
                     }
                 }
             }
+
+            if (query.trim().length >= 3) {
+                item {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp)) {
+                            Text("Disease not in your offline vault?", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text(
+                                if (onlineApiKey.isNotBlank()) "Fetch structured protocol for "${query.trim()}" online — saves permanently offline."
+                                else "Fetch official NIH MedlinePlus / medical summary for "${query.trim()}" — saves permanently offline.",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            if (fetchError != null) {
+                                Spacer(Modifier.height(6.dp))
+                                Text(fetchError!!, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
+                            }
+                            Spacer(Modifier.height(10.dp))
+                            Button(
+                                onClick = {
+                                    isFetching = true
+                                    fetchError = null
+                                    scope.launch {
+                                        val res = DiseaseOnlineClient.fetchDiseaseOnline(query.trim(), onlineApiKey)
+                                        isFetching = false
+                                        res.onSuccess { fetched ->
+                                            onOnlineProtocolSaved(fetched)
+                                            onOpenProtocol(fetched)
+                                        }.onFailure { err ->
+                                            fetchError = err.message ?: "Could not fetch disease online."
+                                        }
+                                    }
+                                },
+                                enabled = !isFetching,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                if (isFetching) {
+                                    CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                                    Spacer(Modifier.width(8.dp))
+                                    Text("Fetching Disease…")
+                                } else {
+                                    Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text("Fetch Disease Online & Save Offline")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
@@ -153,7 +219,8 @@ fun ProtocolDetailScreen(
     isDark: Boolean,
     onBack: () -> Unit,
     onUpdatePatient: (PatientContext) -> Unit,
-    onOpenDrugById: (String) -> Unit
+    onOpenDrugById: (String) -> Unit,
+    onApproveOnlineProtocol: () -> Unit
 ) {
     val scroll = rememberScrollState()
     val linkedDrugs = remember(protocol.linkedDrugIds, allDrugs) {
@@ -178,6 +245,13 @@ fun ProtocolDetailScreen(
         }
 
         TrustHeaderBadge(isVerified = protocol.isVerified, source = protocol.source, isDark = isDark)
+        if (protocol.isOnlineFetched && !protocol.isVerified) {
+            OutlinedButton(onClick = onApproveOnlineProtocol, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Approve & Lock to Verified Offline Vault", fontSize = 12.sp)
+            }
+        }
         PatientContextStrip(patient = patient, onUpdate = onUpdatePatient)
 
         // LIVE INLINE CODE TIMER (BLS / ACLS / PALS / NRP)

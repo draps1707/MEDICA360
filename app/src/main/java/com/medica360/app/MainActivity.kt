@@ -89,6 +89,7 @@ fun Medica360App(repo: MedicaRepository) {
     var favorites by remember { mutableStateOf(repo.getFavorites()) }
     var personalNotes by remember { mutableStateOf(repo.getPersonalNotes()) }
     var recentKeys by remember { mutableStateOf(repo.getRecentKeys()) }
+    var onlineApiKey by remember { mutableStateOf(repo.getOnlineApiKey()) }
 
     var activeDrug by remember { mutableStateOf<Drug?>(null) }
     var activeProtocol by remember { mutableStateOf<Protocol?>(null) }
@@ -212,6 +213,11 @@ fun Medica360App(repo: MedicaRepository) {
                             onUpdatePatient = { patient = it },
                             onOpenDrugById = { targetId ->
                                 allDrugs.find { it.id == targetId }?.let { activeDrug = it }
+                            },
+                            onApproveOnlineProtocol = {
+                                repo.approveOnlineProtocol(p.id)
+                                allProtocols = repo.getAllProtocols()
+                                activeProtocol = allProtocols.find { it.id == p.id }
                             }
                         )
                     }
@@ -231,9 +237,14 @@ fun Medica360App(repo: MedicaRepository) {
                                 pendingScoreJump = scoreName
                                 currentTab = 2
                             },
+                            onlineApiKey = onlineApiKey,
                             onOnlineDrugSaved = { fetched ->
                                 repo.saveOnlineDrugPermanently(fetched)
                                 allDrugs = repo.getAllDrugs()
+                            },
+                            onOnlineProtocolSaved = { fetched ->
+                                repo.saveCustomProtocol(fetched)
+                                allProtocols = repo.getAllProtocols()
                             }
                         )
                     }
@@ -242,9 +253,14 @@ fun Medica360App(repo: MedicaRepository) {
                         ProtocolsListScreen(
                             protocols = allProtocols,
                             patient = patient,
+                            onlineApiKey = onlineApiKey,
                             isDark = isDark,
                             onUpdatePatient = { patient = it },
-                            onOpenProtocol = { recentKeys = repo.recordRecent("proto:${it.id}"); activeProtocol = it }
+                            onOpenProtocol = { recentKeys = repo.recordRecent("proto:${it.id}"); activeProtocol = it },
+                            onOnlineProtocolSaved = { fetched ->
+                                repo.saveCustomProtocol(fetched)
+                                allProtocols = repo.getAllProtocols()
+                            }
                         )
                     }
 
@@ -292,7 +308,7 @@ fun Medica360App(repo: MedicaRepository) {
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            listOf("Add Drug", "Add Protocol", "Backup").forEachIndexed { idx, lbl ->
+                            listOf("Drug", "Protocol", "Backup", "AI Key").forEachIndexed { idx, lbl ->
                                 FilterChip(
                                     selected = mode == idx,
                                     onClick = { mode = idx; name = ""; field1 = ""; field2 = ""; field3 = ""; statusMsg = "" },
@@ -363,7 +379,7 @@ fun Medica360App(repo: MedicaRepository) {
                                 ) { Text("Save Custom Protocol Offline") }
                             }
 
-                            else -> {
+                            2 -> {
                                 Text(
                                     "Copy your backup JSON to Google Keep / Drive, or paste a previous backup below to restore all saved drugs, custom protocols, favorites, and notes.",
                                     fontSize = 12.sp,
@@ -403,6 +419,29 @@ fun Medica360App(repo: MedicaRepository) {
                                     },
                                     modifier = Modifier.fillMaxWidth()
                                 ) { Text("Restore Backup") }
+                            }
+
+                            else -> {
+                                Text(
+                                    "100% Optional: Paste a free Google AI Studio (Gemini: AIza…) or Groq (gsk_…) API key so rare disease lookups build full structured 1st-line/2nd-line protocol cards. Leave blank to use free NIH MedlinePlus.",
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                OutlinedTextField(
+                                    value = if (field1.isBlank() && onlineApiKey.isNotBlank()) onlineApiKey else field1,
+                                    onValueChange = { field1 = it },
+                                    label = { Text("Optional Gemini / Groq API Key") },
+                                    singleLine = true,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                Button(
+                                    onClick = {
+                                        repo.setOnlineApiKey(field1)
+                                        onlineApiKey = repo.getOnlineApiKey()
+                                        statusMsg = if (onlineApiKey.isBlank()) "Key cleared — using free NIH MedlinePlus." else "Optional API key saved privately on this phone!"
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) { Text("Save Key") }
                             }
                         }
 

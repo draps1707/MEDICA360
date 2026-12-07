@@ -30,9 +30,9 @@ jobs:
       - name: Build Signed Release APK
         run: gradle assembleRelease --stacktrace
 
-      - name: Upload MEDICA360 v2.0.0 Release APK
+      - name: Upload MEDICA360 v2.1.0 Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: MEDICA360-v2.0.0-Release-APK
+          name: MEDICA360-v2.1.0-Release-APK
           path: app/build/outputs/apk/release/app-release.apk
           retention-days: 30

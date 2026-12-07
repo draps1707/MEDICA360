@@ -164,6 +164,19 @@ class MedicaRepository(private val context: Context) {
         return next
     }
 
+    fun approveOnlineProtocol(protocolId: String) {
+        val current = loadCustomProtocols().map {
+            if (it.id == protocolId) it.copy(isVerified = true, source = "Doctor-Approved (Offline Vault)") else it
+        }
+        customProtocolsFile.writeText(json.encodeToString(current))
+    }
+
+    fun getOnlineApiKey(): String = prefs.getString("optional_ai_api_key", "") ?: ""
+
+    fun setOnlineApiKey(key: String) {
+        prefs.edit().putString("optional_ai_api_key", key.trim()).apply()
+    }
+
     fun isDarkTheme(): Boolean = prefs.getBoolean("amoled_dark", false)
 
     fun setDarkTheme(dark: Boolean) {
