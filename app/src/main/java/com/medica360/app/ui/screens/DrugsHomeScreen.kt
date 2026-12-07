@@ -256,7 +256,7 @@ fun DrugsHomeScreen(
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
                             Text("Not in your offline vault?", fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Text("Fetch official openFDA label for \"${query.trim()}\" online — automatically saves permanently offline.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("Fetch \"${query.trim()}\" online (saves permanently offline): pick Drug for medicines, or Disease / Sign for conditions.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             if (fetchError != null) {
                                 Spacer(Modifier.height(6.dp))
                                 Text(fetchError!!, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
@@ -311,7 +311,7 @@ fun DrugsHomeScreen(
                             ) {
                                 Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
-                                Text("Fetch Disease / Condition & Save Offline")
+                                Text("Fetch Disease / Sign (AI + NIH)")
                             }
                         }
                     }

@@ -3,6 +3,7 @@ package com.medica360.app.net
 import com.medica360.app.data.Protocol
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
@@ -19,21 +20,21 @@ import java.net.URLEncoder
 object DiseaseOnlineClient {
 
     private val json = Json { ignoreUnknownKeys = true }
-    private const val USER_AGENT = "MEDICA360/2.2.1"
+    private const val USER_AGENT = "MEDICA360/2.2.3"
 
-    // Future-proof model cascades (automatically tries next model if one is deprecated or rate-limited)
-    private val geminiModels = listOf(
-        "gemini-2.5-flash",
-        "gemini-3.5-flash-lite",
-        "gemini-3.6-flash",
-        "gemini-2.5-flash-lite"
+    // Fast active model cascades
+    private val groqModels = listOf(
+        "llama-3.1-8b-instant",
+        "meta-llama/llama-4-scout-17b-16e-instruct",
+        "openai/gpt-oss-120b",
+        "qwen/qwen3-32b"
     )
 
-    private val groqModels = listOf(
-        "openai/gpt-oss-120b",
-        "meta-llama/llama-4-scout-17b-16e-instruct",
-        "qwen/qwen3-32b",
-        "llama-3.1-8b-instant"
+    private val geminiModels = listOf(
+        "gemini-2.5-flash-lite",
+        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.6-flash"
     )
 
     suspend fun fetchDiseaseOnline(
@@ -42,25 +43,32 @@ object DiseaseOnlineClient {
         groqApiKey: String = ""
     ): Result<Protocol> = withContext(Dispatchers.IO) {
         val clean = query.trim()
-        if (clean.isBlank()) return@withContext Result.failure(IllegalArgumentException("Enter a disease or condition name."))
+        if (clean.isBlank()) return@withContext Result.failure(IllegalArgumentException("Enter a disease or clinical sign."))
 
-        val hasAi = geminiApiKey.trim().isNotBlank() || groqApiKey.trim().isNotBlank()
+        val hasGroq = groqApiKey.trim().isNotBlank()
+        val hasGemini = geminiApiKey.trim().isNotBlank()
 
-        // Open-Book Grounding: fetch real NIH MedlinePlus + Europe PMC / PubMed facts first
-        val evidenceBrief = if (hasAi) ClinicalKnowledgeClient.fetchGroundedEvidenceBrief(clean) else ""
+        // Fast Open-Book Grounding: cap NIH MedlinePlus lookup at 1.8s so slow networks NEVER stall!
+        // (Full Europe PMC / PubMed papers remain 1-tap inside the card whenever you want them.)
+        val evidenceBrief = if (hasGroq || hasGemini) {
+            withTimeoutOrNull(1800L) {
+                ClinicalKnowledgeClient.fetchPatientHandoutViaMedlinePlus(clean)
+                    .getOrNull()?.let { "NIH MedlinePlus (${it.title}): ${it.summary.take(550)}" } ?: ""
+            } ?: ""
+        } else ""
 
-        // 1. Try Gemini cascade first
-        if (geminiApiKey.trim().isNotBlank()) {
-            val gRes = fetchViaGemini(clean, geminiApiKey.trim(), evidenceBrief)
-            if (gRes.isSuccess) return@withContext gRes
-        }
-        // 2. Automatic Failover to Groq cascade
-        if (groqApiKey.trim().isNotBlank()) {
+        // 1. Speed-First: Try Groq first (~0.7-1.5s ultra-fast inference!), auto-failover to Gemini
+        if (hasGroq) {
             val qRes = fetchViaGroq(clean, groqApiKey.trim(), evidenceBrief)
             if (qRes.isSuccess) return@withContext qRes
         }
+        // 2. Gemini with thinking disabled (~1.5-2.5s!)
+        if (hasGemini) {
+            val gRes = fetchViaGemini(clean, geminiApiKey.trim(), evidenceBrief)
+            if (gRes.isSuccess) return@withContext gRes
+        }
 
-        // 3. Zero-Setup Free Fallback: NIH MedlinePlus Health Topics API -> Wikipedia Medical Summary API
+        // 3. Zero-Setup Free Fallback: NIH MedlinePlus -> Wikipedia Medical Summary
         val nihRes = fetchViaMedlinePlus(clean)
         if (nihRes.isSuccess) return@withContext nihRes
 
@@ -85,12 +93,15 @@ object DiseaseOnlineClient {
                             })
                         })
                     })
+                    put("generationConfig", buildJsonObject {
+                        put("maxOutputTokens", 8)
+                    })
                 }.toString()
                 val conn = (URL(url).openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
                     doOutput = true
-                    connectTimeout = 8000
-                    readTimeout = 8000
+                    connectTimeout = 5000
+                    readTimeout = 5000
                     setRequestProperty("Content-Type", "application/json")
                     setRequestProperty("User-Agent", USER_AGENT)
                 }
@@ -129,8 +140,8 @@ object DiseaseOnlineClient {
                 val conn = (URL(url).openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
                     doOutput = true
-                    connectTimeout = 8000
-                    readTimeout = 8000
+                    connectTimeout = 5000
+                    readTimeout = 5000
                     setRequestProperty("Content-Type", "application/json")
                     setRequestProperty("Authorization", "Bearer $k")
                     setRequestProperty("User-Agent", USER_AGENT)
@@ -168,8 +179,8 @@ object DiseaseOnlineClient {
             val url = "https://wsearch.nlm.nih.gov/ws/query?db=healthTopics&term=$encoded&retmax=1"
             val conn = (URL(url).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
-                connectTimeout = 8000
-                readTimeout = 8000
+                connectTimeout = 5000
+                readTimeout = 5000
                 setRequestProperty("User-Agent", USER_AGENT)
             }
             if (conn.responseCode != 200) {
@@ -193,8 +204,8 @@ object DiseaseOnlineClient {
                     name = title,
                     category = "Daily OPD & Ward",
                     source = "NIH MedlinePlus (Saved Offline)",
-                    doNotGive = listOf("Online NIH summary — verify exact drug doses, renal/hepatic limits, and current Indian guidelines before prescribing."),
-                    targets = listOf("Saved permanently offline on your phone. Add a free Gemini or Groq key in (+) AI for Open-Book structured Indian protocols."),
+                    doNotGive = listOf("Online NIH summary — verify exact drug doses and current Indian guidelines before prescribing."),
+                    targets = listOf("Saved permanently offline. Add a free Groq or Gemini key in (+) AI Keys for instant structured Indian protocols."),
                     firstLineAdult = rawSummary.take(1500),
                     isVerified = false,
                     isOnlineFetched = true
@@ -211,8 +222,8 @@ object DiseaseOnlineClient {
             val url = "https://en.wikipedia.org/api/rest_v1/page/summary/$encoded"
             val conn = (URL(url).openConnection() as HttpURLConnection).apply {
                 requestMethod = "GET"
-                connectTimeout = 8000
-                readTimeout = 8000
+                connectTimeout = 5000
+                readTimeout = 5000
                 setRequestProperty("User-Agent", "$USER_AGENT (Personal Medical Reference)")
             }
             if (conn.responseCode != 200) {
@@ -234,7 +245,7 @@ object DiseaseOnlineClient {
                     category = "Daily OPD & Ward",
                     source = "Online Medical Summary (Saved Offline)",
                     doNotGive = listOf("Online summary — verify exact drug doses and current guidelines before prescribing."),
-                    targets = listOf("Saved permanently offline. Add an optional free Gemini/Groq key in (+) AI for full structured treatment regimens."),
+                    targets = listOf("Saved permanently offline. Add an optional free Groq/Gemini key in (+) AI Keys for full structured regimens."),
                     firstLineAdult = extract,
                     isVerified = false,
                     isOnlineFetched = true
@@ -247,21 +258,12 @@ object DiseaseOnlineClient {
 
     private fun buildAiPrompt(query: String, evidenceBrief: String): String {
         val groundingBlock = if (evidenceBrief.isNotBlank()) {
-            "\n\nOFFICIAL NIH / PUBMED EVIDENCE BRIEF (ground your clinical facts in this):\n$evidenceBrief\n"
+            "\nNIH BRIEF: $evidenceBrief\n"
         } else ""
         return """
-            You are a senior Indian clinical professor (DNB Family Medicine / MD Medicine) creating a concise bedside protocol card for "$query".
-            Include practical Indian clinical nuances (ICMR/Indian guidelines and commonly available Indian drug options where relevant).$groundingBlock
-            Return ONLY valid JSON (no markdown fences) with these exact keys:
-            {
-              "name": "Standard clinical name",
-              "doNotGive": ["Critical trap 1", "Critical trap 2"],
-              "targets": ["Key diagnostic/monitoring target 1", "Target 2"],
-              "firstLineAdult": "Gold standard 1st-line adult treatment with exact doses, routes, and durations",
-              "alternativeTreatment": "2nd-line / alternative treatment",
-              "pregnancyRegimen": "Pregnancy-safe adjustments",
-              "supportiveCare": ["Supportive pearl 1", "Follow-up & Indian OPD pearl 2"]
-            }
+            Senior Indian clinician creating a fast bedside card for "$query" (disease, syndrome, or clinical sign).$groundingBlock
+            Return ONLY compact valid JSON (no markdown) with keys:
+            {"name":"Clinical name","doNotGive":["Trap 1","Trap 2"],"targets":["Key DDx / diagnostic target 1","Target 2"],"firstLineAdult":"Concise 1st-line management / key causes with doses & Indian options","alternativeTreatment":"2nd-line / specialist escalation","pregnancyRegimen":"Pregnancy note","supportiveCare":["Bedside pearl 1","Follow-up pearl 2"]}
         """.trimIndent()
     }
 
@@ -279,7 +281,7 @@ object DiseaseOnlineClient {
 
             val title = str("name").ifBlank { query.replaceFirstChar { it.uppercase() } }
             val id = "online_p_" + title.lowercase().replace(Regex("[^a-z0-9]+"), "_")
-            val srcTag = if (wasGrounded) "$provider + NIH/PubMed Grounded (Saved Offline)" else "$provider Structured Draft (Saved Offline)"
+            val srcTag = if (wasGrounded) "$provider + NIH Grounded (Saved Offline)" else "$provider Fast Card (Saved Offline)"
             Result.success(
                 Protocol(
                     id = id,
@@ -312,6 +314,10 @@ object DiseaseOnlineClient {
                     })
                 })
             })
+            put("generationConfig", buildJsonObject {
+                put("maxOutputTokens", 520)
+                put("temperature", 0.2)
+            })
         }.toString()
 
         for (model in geminiModels) {
@@ -320,8 +326,8 @@ object DiseaseOnlineClient {
                 val conn = (URL(url).openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
                     doOutput = true
-                    connectTimeout = 10000
-                    readTimeout = 18000
+                    connectTimeout = 5000
+                    readTimeout = 9000
                     setRequestProperty("Content-Type", "application/json")
                     setRequestProperty("User-Agent", USER_AGENT)
                 }
@@ -359,6 +365,8 @@ object DiseaseOnlineClient {
                 val url = "https://api.groq.com/openai/v1/chat/completions"
                 val reqBody = buildJsonObject {
                     put("model", model)
+                    put("max_tokens", 520)
+                    put("temperature", 0.2)
                     put("messages", buildJsonArray {
                         add(buildJsonObject {
                             put("role", "user")
@@ -369,8 +377,8 @@ object DiseaseOnlineClient {
                 val conn = (URL(url).openConnection() as HttpURLConnection).apply {
                     requestMethod = "POST"
                     doOutput = true
-                    connectTimeout = 10000
-                    readTimeout = 18000
+                    connectTimeout = 5000
+                    readTimeout = 8000
                     setRequestProperty("Content-Type", "application/json")
                     setRequestProperty("Authorization", "Bearer $apiKey")
                     setRequestProperty("User-Agent", USER_AGENT)
