@@ -32,12 +32,23 @@ object OpenFdaClient {
         val cleanQuery = query.trim()
         if (cleanQuery.isBlank()) return@withContext Result.failure(IllegalArgumentException("Enter a drug name."))
 
-        val encoded = URLEncoder.encode(cleanQuery, "UTF-8")
-        val urls = listOf(
-            "https://api.fda.gov/drug/label.json?search=openfda.generic_name:\"$encoded\"&limit=1",
-            "https://api.fda.gov/drug/label.json?search=openfda.brand_name:\"$encoded\"&limit=1",
-            "https://api.fda.gov/drug/label.json?search=openfda.substance_name:\"$encoded\"&limit=1"
-        )
+        // Step 1: Silently fix typos & normalize via NIH RxNorm (zero API key)
+        val rxNorm = ClinicalKnowledgeClient.normalizeDrugViaRxNorm(cleanQuery)
+        val searchTerms = buildList {
+            add(cleanQuery)
+            if (rxNorm != null && !rxNorm.officialName.equals(cleanQuery, ignoreCase = true)) {
+                add(rxNorm.officialName)
+            }
+        }
+
+        val urls = buildList {
+            for (term in searchTerms) {
+                val encoded = URLEncoder.encode(term, "UTF-8")
+                add("https://api.fda.gov/drug/label.json?search=openfda.generic_name:\"$encoded\"&limit=1")
+                add("https://api.fda.gov/drug/label.json?search=openfda.brand_name:\"$encoded\"&limit=1")
+                add("https://api.fda.gov/drug/label.json?search=openfda.substance_name:\"$encoded\"&limit=1")
+            }
+        }
 
         var lastError: Exception? = null
         for (endpoint in urls) {
@@ -59,6 +70,7 @@ object OpenFdaClient {
                     val openfda = item["openfda"]?.jsonObject
                     val genericName = openfda?.get("generic_name")?.jsonArray?.firstOrNull()?.jsonPrimitive?.content
                         ?.lowercase()?.replaceFirstChar { it.uppercase() }
+                        ?: rxNorm?.officialName
                         ?: cleanQuery.replaceFirstChar { it.uppercase() }
                     val brandNames = openfda?.get("brand_name")?.jsonArray
                         ?.mapNotNull { it.jsonPrimitive.content }?.take(4) ?: emptyList()
@@ -80,6 +92,7 @@ object OpenFdaClient {
                         .ifBlank { firstText(item, "warnings", 400) }
 
                     val id = "fda_" + genericName.lowercase().replace(Regex("[^a-z0-9]+"), "_")
+                    val srcLabel = if (rxNorm != null) "openFDA + NIH RxNorm (Saved Offline)" else "openFDA Official Label (Saved Offline)"
 
                     val drug = Drug(
                         id = id,
@@ -119,7 +132,7 @@ object OpenFdaClient {
                         lactationNote = lactText.ifBlank { "Check official lactation section." },
                         geriatricNote = gerText,
                         bedsidePearls = if (warnText.isNotBlank()) listOf(warnText) else emptyList(),
-                        source = "openFDA Official Label (Saved Offline)",
+                        source = srcLabel,
                         isVerified = false,
                         isOnlineFetched = true
                     )

@@ -1,6 +1,16 @@
 package com.medica360.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import kotlinx.coroutines.launch
+import com.medica360.app.net.RxClassPeers
+import com.medica360.app.net.EvidencePaper
+import com.medica360.app.net.ClinicalKnowledgeClient
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.AssistChip
+import android.net.Uri
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -87,6 +97,7 @@ private fun hepaticPlainLabel(cp: String): String = when (cp.uppercase()) {
 @Composable
 fun DrugDetailScreen(
     drug: Drug,
+    allDrugs: List<Drug>,
     patient: PatientContext,
     isFavorite: Boolean,
     personalNote: String,
@@ -575,6 +586,115 @@ fun DrugDetailScreen(
                     Spacer(Modifier.height(5.dp))
                 }
                 drug.bedsidePearls.forEach { p -> Text("• $p", fontSize = 12.5.sp, modifier = Modifier.padding(top = 2.dp)) }
+            }
+        }
+
+        // ==================== LIVE CLINICAL INTELLIGENCE (ZERO KEY: NIH RxClass + Europe PMC) ====================
+        run {
+            val ctx = LocalContext.current
+            val liveScope = rememberCoroutineScope()
+            var loadingRxClass by remember(drug.id) { mutableStateOf(false) }
+            var rxClassResult by remember(drug.id) { mutableStateOf<RxClassPeers?>(null) }
+            var rxClassError by remember(drug.id) { mutableStateOf<String?>(null) }
+
+            var loadingPapers by remember(drug.id) { mutableStateOf(false) }
+            var papers by remember(drug.id) { mutableStateOf<List<EvidencePaper>>(emptyList()) }
+            var papersError by remember(drug.id) { mutableStateOf<String?>(null) }
+
+            SectionCard(title = "LIVE CLINICAL INTELLIGENCE (NIH · PUBMED)") {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = {
+                            loadingRxClass = true
+                            rxClassError = null
+                            liveScope.launch {
+                                val res = ClinicalKnowledgeClient.fetchSameClassDrugsViaRxClass(drug.name)
+                                loadingRxClass = false
+                                res.onSuccess { rxClassResult = it }.onFailure { rxClassError = it.message }
+                            }
+                        },
+                        enabled = !loadingRxClass,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        if (loadingRxClass) CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                        else Text("Same-Class Swaps", fontSize = 11.5.sp)
+                    }
+
+                    OutlinedButton(
+                        onClick = {
+                            loadingPapers = true
+                            papersError = null
+                            liveScope.launch {
+                                val res = ClinicalKnowledgeClient.fetchEvidenceViaEuropePmc(drug.name)
+                                loadingPapers = false
+                                res.onSuccess { papers = it }.onFailure { papersError = it.message }
+                            }
+                        },
+                        enabled = !loadingPapers,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        if (loadingPapers) CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                        else Text("Latest Evidence", fontSize = 11.5.sp)
+                    }
+                }
+
+                rxClassError?.let {
+                    Spacer(Modifier.height(6.dp))
+                    Text(it, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.error)
+                }
+
+                rxClassResult?.let { rx ->
+                    Spacer(Modifier.height(8.dp))
+                    Text("NIH RxClass: ${rx.className}", fontWeight = FontWeight.Bold, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                    Spacer(Modifier.height(4.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        rx.peers.forEach { peerName ->
+                            val localMatch = allDrugs.find { it.name.equals(peerName, ignoreCase = true) || it.name.lowercase().contains(peerName.lowercase()) }
+                            AssistChip(
+                                onClick = { if (localMatch != null) onOpenDrugById(localMatch.id) },
+                                label = {
+                                    Text(
+                                        if (localMatch != null) "$peerName ★" else peerName,
+                                        fontSize = 11.5.sp,
+                                        fontWeight = if (localMatch != null) FontWeight.Bold else FontWeight.Normal
+                                    )
+                                }
+                            )
+                        }
+                    }
+                    Text("★ = In your offline vault (tap to open full dosing).", fontSize = 10.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+
+                papersError?.let {
+                    Spacer(Modifier.height(6.dp))
+                    Text(it, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.error)
+                }
+
+                if (papers.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("TOP PEER-REVIEWED EVIDENCE (EUROPE PMC / PUBMED)", fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    papers.forEach { paper ->
+                        Spacer(Modifier.height(6.dp))
+                        Surface(
+                            modifier = Modifier.fillMaxWidth().clickable {
+                                ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(paper.url)))
+                            },
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                        ) {
+                            Column(modifier = Modifier.padding(9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text("${paper.title} ↗", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                                Text("${paper.journal}${if (paper.year.isNotBlank()) " · ${paper.year}" else ""}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                if (paper.abstractSnippet.isNotBlank()) {
+                                    Text(paper.abstractSnippet, fontSize = 11.5.sp)
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
 

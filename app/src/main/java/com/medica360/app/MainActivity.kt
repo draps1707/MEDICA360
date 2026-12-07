@@ -4,6 +4,14 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.os.Bundle
+import kotlinx.coroutines.launch
+import com.medica360.app.net.DiseaseOnlineClient
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.Surface
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.BorderStroke
+import android.net.Uri
+import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -178,6 +186,7 @@ fun Medica360App(repo: MedicaRepository) {
                         val d = activeDrug!!
                         DrugDetailScreen(
                             drug = d,
+                            allDrugs = allDrugs,
                             patient = patient,
                             isFavorite = favorites.contains(d.id),
                             personalNote = personalNotes[d.id] ?: "",
@@ -311,7 +320,7 @@ fun Medica360App(repo: MedicaRepository) {
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            listOf("Drug", "Protocol", "Backup", "AI Key").forEachIndexed { idx, lbl ->
+                            listOf("Drug", "Protocol", "Backup", "AI").forEachIndexed { idx, lbl ->
                                 FilterChip(
                                     selected = mode == idx,
                                     onClick = { mode = idx; name = ""; field1 = ""; field2 = ""; field3 = ""; statusMsg = "" },
@@ -427,11 +436,15 @@ fun Medica360App(repo: MedicaRepository) {
                             else -> {
                                 var gDraft by remember { mutableStateOf(geminiApiKey) }
                                 var qDraft by remember { mutableStateOf(groqApiKey) }
+                                var testingKeys by remember { mutableStateOf(false) }
+                                val vaultScope = rememberCoroutineScope()
+
                                 Text(
-                                    "Dual-Key Auto-Failover: Paste both free keys. Rare disease lookups try Gemini first, auto-failover to Groq if busy, and fall back to free NIH MedlinePlus. Every result saves permanently offline.",
-                                    fontSize = 12.sp,
+                                    "Open-Book Dual-Key AI: Pulls official NIH + PubMed facts first, then formats them with Indian clinical context using Gemini (auto-failover to Groq). Everything saves permanently offline.",
+                                    fontSize = 11.5.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
+
                                 OutlinedTextField(
                                     value = gDraft,
                                     onValueChange = { gDraft = it },
@@ -439,6 +452,13 @@ fun Medica360App(repo: MedicaRepository) {
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth()
                                 )
+                                OutlinedButton(
+                                    onClick = {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://aistudio.google.com/apikey")))
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) { Text("Get Free Gemini Key (Google AI Studio) ↗", fontSize = 11.5.sp) }
+
                                 OutlinedTextField(
                                     value = qDraft,
                                     onValueChange = { qDraft = it },
@@ -446,16 +466,66 @@ fun Medica360App(repo: MedicaRepository) {
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth()
                                 )
-                                Button(
+                                OutlinedButton(
                                     onClick = {
-                                        repo.setGeminiApiKey(gDraft)
-                                        repo.setGroqApiKey(qDraft)
-                                        geminiApiKey = repo.getGeminiApiKey()
-                                        groqApiKey = repo.getGroqApiKey()
-                                        statusMsg = "Saved! Gemini: ${if (geminiApiKey.isNotBlank()) "Active" else "Off"} · Groq: ${if (groqApiKey.isNotBlank()) "Active" else "Off"}"
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://console.groq.com/keys")))
                                     },
                                     modifier = Modifier.fillMaxWidth()
-                                ) { Text("Save Both Keys") }
+                                ) { Text("Get Free Groq Key (Groq Console) ↗", fontSize = 11.5.sp) }
+
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                    Button(
+                                        onClick = {
+                                            repo.setGeminiApiKey(gDraft)
+                                            repo.setGroqApiKey(qDraft)
+                                            geminiApiKey = repo.getGeminiApiKey()
+                                            groqApiKey = repo.getGroqApiKey()
+                                            statusMsg = "Saved! Gemini: ${if (geminiApiKey.isNotBlank()) "Active" else "Off"} · Groq: ${if (groqApiKey.isNotBlank()) "Active" else "Off"}"
+                                        },
+                                        modifier = Modifier.weight(1f)
+                                    ) { Text("Save Keys", fontSize = 12.sp) }
+
+                                    OutlinedButton(
+                                        onClick = {
+                                            testingKeys = true
+                                            statusMsg = "Testing live keys…"
+                                            vaultScope.launch {
+                                                val gStatus = if (gDraft.isNotBlank()) {
+                                                    DiseaseOnlineClient.testGeminiKey(gDraft).fold({ "Gemini OK" }, { "Gemini Fail" })
+                                                } else "Gemini Off"
+                                                val qStatus = if (qDraft.isNotBlank()) {
+                                                    DiseaseOnlineClient.testGroqKey(qDraft).fold({ "Groq OK" }, { "Groq Fail" })
+                                                } else "Groq Off"
+                                                testingKeys = false
+                                                statusMsg = "$gStatus  ·  $qStatus"
+                                            }
+                                        },
+                                        enabled = !testingKeys,
+                                        modifier = Modifier.weight(1f)
+                                    ) { Text(if (testingKeys) "Testing…" else "Test Keys", fontSize = 12.sp) }
+                                }
+
+                                Surface(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = RoundedCornerShape(9.dp),
+                                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
+                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                                ) {
+                                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                        Text("BUILT-IN FREE OFFICIAL SOURCES (NO KEY NEEDED)", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                                        Text("• openFDA + NIH RxNorm (Typo-Free Drug Labels)", fontSize = 11.5.sp)
+                                        Text("• NIH RxClass (1-Tap Same-Class Alternatives)", fontSize = 11.5.sp)
+                                        Text("• NIH MedlinePlus (Diseases & Patient Handouts)", fontSize = 11.5.sp)
+                                        Text("• Europe PMC / PubMed (49M+ Medical Papers)", fontSize = 11.5.sp)
+                                    }
+                                }
+
+                                OutlinedButton(
+                                    onClick = {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://stw.icmr.org.in/")))
+                                    },
+                                    modifier = Modifier.fillMaxWidth()
+                                ) { Text("Open Official ICMR Indian STWs ↗", fontSize = 11.5.sp) }
                             }
                         }
 

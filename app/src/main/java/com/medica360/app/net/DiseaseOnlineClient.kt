@@ -5,7 +5,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
@@ -29,18 +28,23 @@ object DiseaseOnlineClient {
         val clean = query.trim()
         if (clean.isBlank()) return@withContext Result.failure(IllegalArgumentException("Enter a disease or condition name."))
 
-        // 1. Try Gemini first (strongest structured medical formatting)
+        val hasAi = geminiApiKey.trim().isNotBlank() || groqApiKey.trim().isNotBlank()
+
+        // Open-Book Grounding: fetch real NIH MedlinePlus + Europe PMC / PubMed facts first
+        val evidenceBrief = if (hasAi) ClinicalKnowledgeClient.fetchGroundedEvidenceBrief(clean) else ""
+
+        // 1. Try Gemini first (strongest structured clinical formatting, grounded in NIH/PubMed)
         if (geminiApiKey.trim().isNotBlank()) {
-            val gRes = fetchViaGemini(clean, geminiApiKey.trim())
+            val gRes = fetchViaGemini(clean, geminiApiKey.trim(), evidenceBrief)
             if (gRes.isSuccess) return@withContext gRes
         }
-        // 2. Automatic Failover to Groq (ultra-fast Llama 3.3 70B)
+        // 2. Automatic Failover to Groq (ultra-fast Llama 3.3 70B, grounded in NIH/PubMed)
         if (groqApiKey.trim().isNotBlank()) {
-            val qRes = fetchViaGroq(clean, groqApiKey.trim())
+            val qRes = fetchViaGroq(clean, groqApiKey.trim(), evidenceBrief)
             if (qRes.isSuccess) return@withContext qRes
         }
 
-        // 2. Zero-Setup Free Fallback: NIH MedlinePlus Health Topics API -> Wikipedia Medical Summary API
+        // 3. Zero-Setup Free Fallback: NIH MedlinePlus Health Topics API -> Wikipedia Medical Summary API
         val nihRes = fetchViaMedlinePlus(clean)
         if (nihRes.isSuccess) return@withContext nihRes
 
@@ -48,6 +52,70 @@ object DiseaseOnlineClient {
         if (wikiRes.isSuccess) return@withContext wikiRes
 
         Result.failure(IllegalStateException("Could not find '$clean' online. Check internet connection or spelling."))
+    }
+
+    suspend fun testGeminiKey(apiKey: String): Result<String> = withContext(Dispatchers.IO) {
+        val k = apiKey.trim()
+        if (k.isBlank()) return@withContext Result.failure(IllegalArgumentException("No Gemini key entered."))
+        try {
+            val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${URLEncoder.encode(k, "UTF-8")}"
+            val reqBody = buildJsonObject {
+                put("contents", buildJsonArray {
+                    add(buildJsonObject {
+                        put("parts", buildJsonArray {
+                            add(buildJsonObject { put("text", "Reply with only OK") })
+                        })
+                    })
+                })
+            }.toString()
+            val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                requestMethod = "POST"
+                doOutput = true
+                connectTimeout = 8000
+                readTimeout = 8000
+                setRequestProperty("Content-Type", "application/json")
+            }
+            conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
+            val code = conn.responseCode
+            conn.disconnect()
+            if (code == 200) Result.success("Gemini OK")
+            else Result.failure(IllegalStateException("Gemini HTTP $code"))
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    suspend fun testGroqKey(apiKey: String): Result<String> = withContext(Dispatchers.IO) {
+        val k = apiKey.trim()
+        if (k.isBlank()) return@withContext Result.failure(IllegalArgumentException("No Groq key entered."))
+        try {
+            val url = "https://api.groq.com/openai/v1/chat/completions"
+            val reqBody = buildJsonObject {
+                put("model", "llama-3.3-70b-versatile")
+                put("max_tokens", 5)
+                put("messages", buildJsonArray {
+                    add(buildJsonObject {
+                        put("role", "user")
+                        put("content", "Reply with only OK")
+                    })
+                })
+            }.toString()
+            val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                requestMethod = "POST"
+                doOutput = true
+                connectTimeout = 8000
+                readTimeout = 8000
+                setRequestProperty("Content-Type", "application/json")
+                setRequestProperty("Authorization", "Bearer $k")
+            }
+            conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
+            val code = conn.responseCode
+            conn.disconnect()
+            if (code == 200) Result.success("Groq OK")
+            else Result.failure(IllegalStateException("Groq HTTP $code"))
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
     }
 
     private fun stripHtml(raw: String): String {
@@ -70,7 +138,7 @@ object DiseaseOnlineClient {
                 requestMethod = "GET"
                 connectTimeout = 8000
                 readTimeout = 8000
-                setRequestProperty("User-Agent", "MEDICA360/2.1.0")
+                setRequestProperty("User-Agent", "MEDICA360/2.2.0")
             }
             if (conn.responseCode != 200) {
                 conn.disconnect()
@@ -94,7 +162,7 @@ object DiseaseOnlineClient {
                     category = "Daily OPD & Ward",
                     source = "NIH MedlinePlus (Saved Offline)",
                     doNotGive = listOf("Online NIH summary — verify exact drug doses, renal/hepatic limits, and current Indian guidelines before prescribing."),
-                    targets = listOf("Saved permanently offline on your phone. Add a free Gemini or Groq key in (+) Vault for structured 1st-line/2nd-line protocol formatting."),
+                    targets = listOf("Saved permanently offline on your phone. Add a free Gemini or Groq key in (+) AI & Sources for Open-Book structured Indian protocols."),
                     firstLineAdult = rawSummary.take(1500),
                     isVerified = false,
                     isOnlineFetched = true
@@ -113,7 +181,7 @@ object DiseaseOnlineClient {
                 requestMethod = "GET"
                 connectTimeout = 8000
                 readTimeout = 8000
-                setRequestProperty("User-Agent", "MEDICA360/2.1.0 (Personal Medical Reference)")
+                setRequestProperty("User-Agent", "MEDICA360/2.2.0 (Personal Medical Reference)")
             }
             if (conn.responseCode != 200) {
                 conn.disconnect()
@@ -134,7 +202,7 @@ object DiseaseOnlineClient {
                     category = "Daily OPD & Ward",
                     source = "Online Medical Summary (Saved Offline)",
                     doNotGive = listOf("Online summary — verify exact drug doses and current guidelines before prescribing."),
-                    targets = listOf("Saved permanently offline. Add an optional free Gemini/Groq key in (+) Vault for full structured treatment regimens."),
+                    targets = listOf("Saved permanently offline. Add an optional free Gemini/Groq key in (+) AI & Sources for full structured treatment regimens."),
                     firstLineAdult = extract,
                     isVerified = false,
                     isOnlineFetched = true
@@ -145,21 +213,27 @@ object DiseaseOnlineClient {
         }
     }
 
-    private fun buildAiPrompt(query: String): String = """
-        You are a senior Indian clinical professor creating a concise bedside protocol card for "$query".
-        Return ONLY valid JSON (no markdown fences) with these exact keys:
-        {
-          "name": "Standard clinical name",
-          "doNotGive": ["Critical trap 1", "Critical trap 2"],
-          "targets": ["Key diagnostic/monitoring target 1", "Target 2"],
-          "firstLineAdult": "Gold standard 1st-line adult treatment with exact doses and durations",
-          "alternativeTreatment": "2nd-line / alternative treatment",
-          "pregnancyRegimen": "Pregnancy-safe adjustments",
-          "supportiveCare": ["Supportive pearl 1", "Follow-up pearl 2"]
-        }
-    """.trimIndent()
+    private fun buildAiPrompt(query: String, evidenceBrief: String): String {
+        val groundingBlock = if (evidenceBrief.isNotBlank()) {
+            "\n\nOFFICIAL NIH / PUBMED EVIDENCE BRIEF (ground your clinical facts in this):\n$evidenceBrief\n"
+        } else ""
+        return """
+            You are a senior Indian clinical professor (DNB Family Medicine / MD Medicine) creating a concise bedside protocol card for "$query".
+            Include practical Indian clinical nuances (ICMR/Indian guidelines and commonly available Indian drug options where relevant).$groundingBlock
+            Return ONLY valid JSON (no markdown fences) with these exact keys:
+            {
+              "name": "Standard clinical name",
+              "doNotGive": ["Critical trap 1", "Critical trap 2"],
+              "targets": ["Key diagnostic/monitoring target 1", "Target 2"],
+              "firstLineAdult": "Gold standard 1st-line adult treatment with exact doses, routes, and durations",
+              "alternativeTreatment": "2nd-line / alternative treatment",
+              "pregnancyRegimen": "Pregnancy-safe adjustments",
+              "supportiveCare": ["Supportive pearl 1", "Follow-up & Indian OPD pearl 2"]
+            }
+        """.trimIndent()
+    }
 
-    private fun parseAiProtocolJson(rawText: String, query: String, provider: String): Result<Protocol> {
+    private fun parseAiProtocolJson(rawText: String, query: String, provider: String, wasGrounded: Boolean): Result<Protocol> {
         return try {
             val cleaned = rawText.trim()
                 .removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
@@ -173,12 +247,13 @@ object DiseaseOnlineClient {
 
             val title = str("name").ifBlank { query.replaceFirstChar { it.uppercase() } }
             val id = "online_p_" + title.lowercase().replace(Regex("[^a-z0-9]+"), "_")
+            val srcTag = if (wasGrounded) "$provider + NIH/PubMed Grounded (Saved Offline)" else "$provider Structured Draft (Saved Offline)"
             Result.success(
                 Protocol(
                     id = id,
                     name = title,
                     category = "Daily OPD & Ward",
-                    source = "$provider Structured Draft (Saved Offline)",
+                    source = srcTag,
                     doNotGive = listStr("doNotGive"),
                     targets = listStr("targets"),
                     firstLineAdult = str("firstLineAdult").ifBlank { "Verify treatment protocol." },
@@ -194,14 +269,14 @@ object DiseaseOnlineClient {
         }
     }
 
-    private fun fetchViaGemini(query: String, apiKey: String): Result<Protocol> {
+    private fun fetchViaGemini(query: String, apiKey: String, evidenceBrief: String): Result<Protocol> {
         return try {
             val url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${URLEncoder.encode(apiKey, "UTF-8")}"
             val reqBody = buildJsonObject {
                 put("contents", buildJsonArray {
                     add(buildJsonObject {
                         put("parts", buildJsonArray {
-                            add(buildJsonObject { put("text", buildAiPrompt(query)) })
+                            add(buildJsonObject { put("text", buildAiPrompt(query, evidenceBrief)) })
                         })
                     })
                 })
@@ -225,13 +300,13 @@ object DiseaseOnlineClient {
                 ?.get("content")?.jsonObject
                 ?.get("parts")?.jsonArray?.firstOrNull()?.jsonObject
                 ?.get("text")?.jsonPrimitive?.content ?: ""
-            parseAiProtocolJson(text, query, "Gemini")
+            parseAiProtocolJson(text, query, "Gemini", evidenceBrief.isNotBlank())
         } catch (e: Exception) {
             Result.failure(e)
         }
     }
 
-    private fun fetchViaGroq(query: String, apiKey: String): Result<Protocol> {
+    private fun fetchViaGroq(query: String, apiKey: String, evidenceBrief: String): Result<Protocol> {
         return try {
             val url = "https://api.groq.com/openai/v1/chat/completions"
             val reqBody = buildJsonObject {
@@ -239,7 +314,7 @@ object DiseaseOnlineClient {
                 put("messages", buildJsonArray {
                     add(buildJsonObject {
                         put("role", "user")
-                        put("content", buildAiPrompt(query))
+                        put("content", buildAiPrompt(query, evidenceBrief))
                     })
                 })
             }.toString()
@@ -262,7 +337,7 @@ object DiseaseOnlineClient {
             val text = root["choices"]?.jsonArray?.firstOrNull()?.jsonObject
                 ?.get("message")?.jsonObject
                 ?.get("content")?.jsonPrimitive?.content ?: ""
-            parseAiProtocolJson(text, query, "Groq")
+            parseAiProtocolJson(text, query, "Groq", evidenceBrief.isNotBlank())
         } catch (e: Exception) {
             Result.failure(e)
         }

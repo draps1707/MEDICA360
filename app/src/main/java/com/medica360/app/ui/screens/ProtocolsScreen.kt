@@ -1,6 +1,13 @@
 package com.medica360.app.ui.screens
 
 import androidx.compose.foundation.BorderStroke
+import com.medica360.app.ui.components.CopyBedsideButton
+import com.medica360.app.net.PatientHandout
+import com.medica360.app.net.EvidencePaper
+import com.medica360.app.net.ClinicalKnowledgeClient
+import androidx.compose.ui.platform.LocalContext
+import android.net.Uri
+import android.content.Intent
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -509,6 +516,121 @@ fun ProtocolDetailScreen(
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(protocol.dischargeRedFlags, fontSize = 12.5.sp)
+                }
+            }
+        }
+
+        // ==================== LIVE EVIDENCE, PATIENT HANDOUT & ICMR STWs (ZERO KEY) ====================
+        run {
+            val ctx = LocalContext.current
+            val liveScope = rememberCoroutineScope()
+            var loadingPapers by remember(protocol.id) { mutableStateOf(false) }
+            var papers by remember(protocol.id) { mutableStateOf<List<EvidencePaper>>(emptyList()) }
+            var papersError by remember(protocol.id) { mutableStateOf<String?>(null) }
+
+            var loadingHandout by remember(protocol.id) { mutableStateOf(false) }
+            var handout by remember(protocol.id) { mutableStateOf<PatientHandout?>(null) }
+            var handoutError by remember(protocol.id) { mutableStateOf<String?>(null) }
+
+            SectionCard(title = "LIVE EVIDENCE · PATIENT SHEET · ICMR") {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                    OutlinedButton(
+                        onClick = {
+                            loadingPapers = true
+                            papersError = null
+                            liveScope.launch {
+                                val res = ClinicalKnowledgeClient.fetchEvidenceViaEuropePmc(protocol.name)
+                                loadingPapers = false
+                                res.onSuccess { papers = it }.onFailure { papersError = it.message }
+                            }
+                        },
+                        enabled = !loadingPapers,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        if (loadingPapers) CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                        else Text("Latest Papers", fontSize = 11.5.sp)
+                    }
+
+                    OutlinedButton(
+                        onClick = {
+                            loadingHandout = true
+                            handoutError = null
+                            liveScope.launch {
+                                val res = ClinicalKnowledgeClient.fetchPatientHandoutViaMedlinePlus(protocol.name)
+                                loadingHandout = false
+                                res.onSuccess { handout = it }.onFailure { handoutError = it.message }
+                            }
+                        },
+                        enabled = !loadingHandout,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        if (loadingHandout) CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                        else Text("Patient Sheet", fontSize = 11.5.sp)
+                    }
+                }
+
+                Spacer(Modifier.height(6.dp))
+                OutlinedButton(
+                    onClick = {
+                        ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://stw.icmr.org.in/")))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Open Official ICMR Indian STWs Portal ↗", fontSize = 11.5.sp)
+                }
+
+                handoutError?.let {
+                    Spacer(Modifier.height(6.dp))
+                    Text(it, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.error)
+                }
+
+                handout?.let { h ->
+                    Spacer(Modifier.height(8.dp))
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(9.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                    ) {
+                        Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text("PATIENT COUNSELING (NIH)", fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                                CopyBedsideButton("${h.title}\n\n${h.summary}", "Copy Sheet")
+                            }
+                            Text(h.summary, fontSize = 12.sp, lineHeight = 17.sp)
+                        }
+                    }
+                }
+
+                papersError?.let {
+                    Spacer(Modifier.height(6.dp))
+                    Text(it, fontSize = 11.5.sp, color = MaterialTheme.colorScheme.error)
+                }
+
+                if (papers.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("PEER-REVIEWED EVIDENCE (EUROPE PMC / PUBMED)", fontSize = 10.5.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    papers.forEach { paper ->
+                        Spacer(Modifier.height(6.dp))
+                        Surface(
+                            modifier = Modifier.fillMaxWidth().clickable {
+                                ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(paper.url)))
+                            },
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                        ) {
+                            Column(modifier = Modifier.padding(9.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text("${paper.title} ↗", fontWeight = FontWeight.SemiBold, fontSize = 12.sp, color = MaterialTheme.colorScheme.primary)
+                                Text("${paper.journal}${if (paper.year.isNotBlank()) " · ${paper.year}" else ""}", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                if (paper.abstractSnippet.isNotBlank()) {
+                                    Text(paper.abstractSnippet, fontSize = 11.5.sp)
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
