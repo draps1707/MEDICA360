@@ -122,7 +122,7 @@ fun TrustHeaderBadge(isVerified: Boolean, source: String, isDark: Boolean) {
         )
         Spacer(Modifier.width(5.dp))
         Text(
-            text = if (isVerified) "Verified · $source" else "Online — Verify · $source",
+            text = source.replace(" (Saved Offline)", "").replace("Doctor-Approved (Offline Vault)", "Offline"),
             color = fg,
             fontSize = 11.sp,
             fontWeight = FontWeight.SemiBold
@@ -153,7 +153,8 @@ fun SectionCard(
                     text = title,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.weight(1f)
                 )
                 trailing?.invoke()
             }

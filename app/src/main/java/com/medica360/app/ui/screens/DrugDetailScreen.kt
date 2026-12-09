@@ -109,7 +109,6 @@ fun DrugDetailScreen(
     onOpenDrugById: (String) -> Unit,
     onJumpToScore: (String) -> Unit,
     onSaveNote: (String) -> Unit,
-    onApproveOnlineDrug: () -> Unit,
     onDeleteOnlineDrug: () -> Unit
 ) {
     val scroll = rememberScrollState()
@@ -202,19 +201,10 @@ fun DrugDetailScreen(
         TrustHeaderBadge(isVerified = drug.isVerified, source = drug.source, isDark = isDark)
 
         if (drug.isOnlineFetched) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                if (!drug.isVerified) {
-                    OutlinedButton(onClick = onApproveOnlineDrug, modifier = Modifier.weight(1f)) {
-                        Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(5.dp))
-                        Text("Approve & Lock", fontSize = 11.5.sp)
-                    }
-                }
-                OutlinedButton(onClick = onDeleteOnlineDrug, modifier = Modifier.weight(if (!drug.isVerified) 0.7f else 1f)) {
-                    Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp), tint = DangerRed)
-                    Spacer(Modifier.width(4.dp))
-                    Text("Delete", fontSize = 11.5.sp, color = DangerRed)
-                }
+            OutlinedButton(onClick = onDeleteOnlineDrug, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(16.dp), tint = DangerRed)
+                Spacer(Modifier.width(5.dp))
+                Text("Delete Saved Drug", fontSize = 12.sp, color = DangerRed)
             }
         }
 
@@ -724,7 +714,7 @@ fun DrugDetailScreen(
             )
             Spacer(Modifier.height(6.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Text(if (noteSavedFeedback) "Saved offline." else "Stored privately on this phone.", fontSize = 11.5.sp, color = if (noteSavedFeedback) SafeGreen else MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(if (noteSavedFeedback) "Saved" else "", fontSize = 11.5.sp, color = SafeGreen)
                 Button(onClick = { onSaveNote(noteDraft); noteSavedFeedback = true }) { Text("Save Note", fontSize = 12.sp) }
             }
         }

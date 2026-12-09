@@ -106,6 +106,7 @@ fun Medica360App(repo: MedicaRepository) {
     val appScope = rememberCoroutineScope()
     var activeDrug by remember { mutableStateOf<Drug?>(null) }
     var activeProtocol by remember { mutableStateOf<Protocol?>(null) }
+    var isRefreshingProtocol by remember { mutableStateOf(false) }
     var pendingScoreJump by remember { mutableStateOf<String?>(null) }
     var showVaultDialog by remember { mutableStateOf(false) }
 
@@ -208,11 +209,6 @@ fun Medica360App(repo: MedicaRepository) {
                                 currentTab = 2
                             },
                             onSaveNote = { txt -> personalNotes = repo.savePersonalNote(d.id, txt) },
-                            onApproveOnlineDrug = {
-                                repo.approveOnlineDrug(d.id)
-                                allDrugs = repo.getAllDrugs()
-                                activeDrug = allDrugs.find { it.id == d.id }
-                            },
                             onDeleteOnlineDrug = {
                                 repo.deleteOnlineDrug(d.id)
                                 allDrugs = repo.getAllDrugs()
@@ -233,23 +229,21 @@ fun Medica360App(repo: MedicaRepository) {
                             onOpenDrugById = { targetId ->
                                 allDrugs.find { it.id == targetId }?.let { activeDrug = it }
                             },
-                            onApproveOnlineProtocol = {
-                                repo.approveOnlineProtocol(p.id)
-                                allProtocols = repo.getAllProtocols()
-                                activeProtocol = allProtocols.find { it.id == p.id }
-                            },
+                            isRefreshing = isRefreshingProtocol,
                             onDeleteOnlineProtocol = {
                                 repo.deleteCustomProtocol(p.id)
                                 allProtocols = repo.getAllProtocols()
                                 activeProtocol = null
                             },
                             onRefetchOnlineProtocol = {
+                                isRefreshingProtocol = true
                                 appScope.launch {
                                     DiseaseOnlineClient.fetchDiseaseOnline(p.name, geminiApiKey, groqApiKey).onSuccess { fresh ->
                                         repo.saveCustomProtocol(fresh)
                                         allProtocols = repo.getAllProtocols()
                                         activeProtocol = fresh
                                     }
+                                    isRefreshingProtocol = false
                                 }
                             }
                         )
@@ -347,7 +341,7 @@ fun Medica360App(repo: MedicaRepository) {
                             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            listOf("Drug", "Protocol", "Backup", "AI Keys").forEachIndexed { idx, lbl ->
+                            listOf("Drug", "Proto", "Backup", "Keys").forEachIndexed { idx, lbl ->
                                 FilterChip(
                                     selected = mode == idx,
                                     onClick = { mode = idx; name = ""; field1 = ""; field2 = ""; field3 = ""; statusMsg = "" },
@@ -420,7 +414,7 @@ fun Medica360App(repo: MedicaRepository) {
 
                             2 -> {
                                 Text(
-                                    "Copy your backup JSON to Google Keep / Drive, or paste a previous backup below to restore all saved drugs, custom protocols, favorites, and notes.",
+                                    "Copy JSON to back up, or paste below to restore.",
                                     fontSize = 12.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -465,13 +459,8 @@ fun Medica360App(repo: MedicaRepository) {
                                 var qDraft by remember(groqApiKey) { mutableStateOf(groqApiKey) }
                                 var showKeys by remember { mutableStateOf(false) }
                                 var testingKeys by remember { mutableStateOf(false) }
+                                var keyTestResult by remember { mutableStateOf("") }
                                 val vaultScope = rememberCoroutineScope()
-
-                                Text(
-                                    "Keys auto-save the moment you paste them (safe when switching to browser). Pulls official NIH + PubMed facts first, then formats with Gemini (auto-failover to Groq).",
-                                    fontSize = 11.5.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
 
                                 OutlinedTextField(
                                     value = gDraft,
@@ -480,7 +469,7 @@ fun Medica360App(repo: MedicaRepository) {
                                         repo.setGeminiApiKey(it)
                                         geminiApiKey = repo.getGeminiApiKey()
                                     },
-                                    label = { Text("Gemini API Key (AIza…)") },
+                                    label = { Text("Gemini Key (AIza…)") },
                                     visualTransformation = if (showKeys) VisualTransformation.None else PasswordVisualTransformation(),
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth()
@@ -490,7 +479,7 @@ fun Medica360App(repo: MedicaRepository) {
                                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://aistudio.google.com/apikey"))) }
                                     },
                                     modifier = Modifier.fillMaxWidth()
-                                ) { Text("Get Free Gemini Key (Google AI Studio) ↗", fontSize = 11.5.sp) }
+                                ) { Text("Get Gemini Key ↗", fontSize = 12.sp) }
 
                                 OutlinedTextField(
                                     value = qDraft,
@@ -499,7 +488,7 @@ fun Medica360App(repo: MedicaRepository) {
                                         repo.setGroqApiKey(it)
                                         groqApiKey = repo.getGroqApiKey()
                                     },
-                                    label = { Text("Groq API Key (gsk_…)") },
+                                    label = { Text("Groq Key (gsk_…)") },
                                     visualTransformation = if (showKeys) VisualTransformation.None else PasswordVisualTransformation(),
                                     singleLine = true,
                                     modifier = Modifier.fillMaxWidth()
@@ -509,27 +498,16 @@ fun Medica360App(repo: MedicaRepository) {
                                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://console.groq.com/keys"))) }
                                     },
                                     modifier = Modifier.fillMaxWidth()
-                                ) { Text("Get Free Groq Key (Groq Console) ↗", fontSize = 11.5.sp) }
+                                ) { Text("Get Groq Key ↗", fontSize = 12.sp) }
 
-                                TextButton(onClick = { showKeys = !showKeys }) {
-                                    Text(if (showKeys) "Hide Keys" else "Show Keys (Masked for Screenshots)", fontSize = 11.5.sp)
-                                }
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                                    TextButton(onClick = { showKeys = !showKeys }, modifier = Modifier.weight(1f)) {
+                                        Text(if (showKeys) "Hide Keys" else "Show Keys", fontSize = 12.sp)
+                                    }
                                     Button(
                                         onClick = {
-                                            repo.setGeminiApiKey(gDraft)
-                                            repo.setGroqApiKey(qDraft)
-                                            geminiApiKey = repo.getGeminiApiKey()
-                                            groqApiKey = repo.getGroqApiKey()
-                                            statusMsg = "Saved! Gemini: ${if (geminiApiKey.isNotBlank()) "Active" else "Off"} · Groq: ${if (groqApiKey.isNotBlank()) "Active" else "Off"}"
-                                        },
-                                        modifier = Modifier.weight(1f)
-                                    ) { Text("Save Keys", fontSize = 12.sp) }
-
-                                    OutlinedButton(
-                                        onClick = {
                                             testingKeys = true
-                                            statusMsg = "Testing live keys…"
+                                            keyTestResult = "Testing…"
                                             vaultScope.launch {
                                                 val gStatus = if (gDraft.isNotBlank()) {
                                                     DiseaseOnlineClient.testGeminiKey(gDraft).fold({ "Gemini OK" }, { "Gemini Fail (${it.message ?: "Err"})" })
@@ -538,7 +516,7 @@ fun Medica360App(repo: MedicaRepository) {
                                                     DiseaseOnlineClient.testGroqKey(qDraft).fold({ "Groq OK" }, { "Groq Fail (${it.message ?: "Err"})" })
                                                 } else "Groq Off"
                                                 testingKeys = false
-                                                statusMsg = "$gStatus  ·  $qStatus"
+                                                keyTestResult = "$gStatus  ·  $qStatus"
                                             }
                                         },
                                         enabled = !testingKeys,
@@ -546,18 +524,19 @@ fun Medica360App(repo: MedicaRepository) {
                                     ) { Text(if (testingKeys) "Testing…" else "Test Keys", fontSize = 12.sp) }
                                 }
 
-                                Surface(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    shape = RoundedCornerShape(9.dp),
-                                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f),
-                                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
-                                ) {
-                                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                        Text("BUILT-IN FREE OFFICIAL SOURCES (NO KEY NEEDED)", fontSize = 10.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                                        Text("• openFDA + NIH RxNorm (Typo-Free Drug Labels)", fontSize = 11.5.sp)
-                                        Text("• NIH RxClass (1-Tap Same-Class Alternatives)", fontSize = 11.5.sp)
-                                        Text("• NIH MedlinePlus (Diseases & Patient Handouts)", fontSize = 11.5.sp)
-                                        Text("• Europe PMC / PubMed (49M+ Medical Papers)", fontSize = 11.5.sp)
+                                if (keyTestResult.isNotBlank()) {
+                                    Surface(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+                                    ) {
+                                        Text(
+                                            text = keyTestResult,
+                                            fontSize = 12.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            color = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.padding(10.dp)
+                                        )
                                     }
                                 }
 
@@ -566,7 +545,7 @@ fun Medica360App(repo: MedicaRepository) {
                                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://stw.icmr.org.in/"))) }
                                     },
                                     modifier = Modifier.fillMaxWidth()
-                                ) { Text("Open Official ICMR Indian STWs ↗", fontSize = 11.5.sp) }
+                                ) { Text("ICMR Indian STWs ↗", fontSize = 12.sp) }
                             }
                         }
 

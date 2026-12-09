@@ -20,7 +20,7 @@ import java.net.URLEncoder
 object DiseaseOnlineClient {
 
     private val json = Json { ignoreUnknownKeys = true }
-    private const val USER_AGENT = "MEDICA360/2.2.3"
+    private const val USER_AGENT = "MEDICA360/2.3.2"
 
     // Fast active model cascades
     private val groqModels = listOf(
@@ -74,19 +74,24 @@ object DiseaseOnlineClient {
             } ?: ""
         } else ""
 
+        val aiReasons = mutableListOf<String>()
         // 1. Speed-First: Try Groq first (~0.7-1.5s ultra-fast inference!), auto-failover to Gemini
         if (hasGroq) {
             val qRes = fetchViaGroq(clean, groqApiKey.trim(), evidenceBrief)
             if (qRes.isSuccess) return@withContext qRes
+            qRes.exceptionOrNull()?.message?.let { aiReasons.add(it) }
         }
-        // 2. Gemini with thinking disabled (~1.5-2.5s!)
+        // 2. Gemini with JSON mode (~1.5-2.5s!)
         if (hasGemini) {
             val gRes = fetchViaGemini(clean, geminiApiKey.trim(), evidenceBrief)
             if (gRes.isSuccess) return@withContext gRes
+            gRes.exceptionOrNull()?.message?.let { aiReasons.add(it) }
         }
 
+        val srcSuffix = if (aiReasons.isNotEmpty()) " (${aiReasons.first()})" else ""
+
         // 3. Zero-Setup Free Fallback: NIH MedlinePlus -> Wikipedia Medical Summary
-        val nihRes = fetchViaMedlinePlus(clean)
+        val nihRes = fetchViaMedlinePlus(clean, srcSuffix)
         if (nihRes.isSuccess) return@withContext nihRes
 
         val wikiRes = fetchViaWikipedia(clean)
@@ -179,18 +184,23 @@ object DiseaseOnlineClient {
     }
 
     private fun stripHtml(raw: String): String {
-        return raw
-            .replace(Regex("<[^>]+>"), " ")
+        val decoded = raw
             .replace("&amp;", "&")
             .replace("&lt;", "<")
             .replace("&gt;", ">")
             .replace("&quot;", "\"")
             .replace("&#39;", "'")
-            .replace(Regex("\\s+"), " ")
+            .replace("&nbsp;", " ")
+        return decoded
+            .replace(Regex("</p>|</li>|<br\\s*/?>", RegexOption.IGNORE_CASE), "\n")
+            .replace(Regex("<li[^>]*>", RegexOption.IGNORE_CASE), "• ")
+            .replace(Regex("<[^>]+>"), "")
+            .replace(Regex("[ \\t]+"), " ")
+            .replace(Regex("\\n{3,}"), "\n\n")
             .trim()
     }
 
-    private fun fetchViaMedlinePlus(query: String): Result<Protocol> {
+    private fun fetchViaMedlinePlus(query: String, targetNote: String): Result<Protocol> {
         return try {
             val encoded = URLEncoder.encode(query, "UTF-8")
             val url = "https://wsearch.nlm.nih.gov/ws/query?db=healthTopics&term=$encoded&retmax=1"
@@ -220,9 +230,9 @@ object DiseaseOnlineClient {
                     id = id,
                     name = title,
                     category = "Daily OPD & Ward",
-                    source = "NIH MedlinePlus (Saved Offline)",
-                    doNotGive = listOf("Online NIH summary — verify exact drug doses and current Indian guidelines before prescribing."),
-                    targets = listOf("Saved permanently offline. Add a free Groq or Gemini key in (+) AI Keys for instant structured Indian protocols."),
+                    source = "NIH MedlinePlus$targetNote",
+                    doNotGive = emptyList(),
+                    targets = emptyList(),
                     firstLineAdult = rawSummary.take(1500),
                     isVerified = false,
                     isOnlineFetched = true
@@ -260,9 +270,9 @@ object DiseaseOnlineClient {
                     id = id,
                     name = title,
                     category = "Daily OPD & Ward",
-                    source = "Online Medical Summary (Saved Offline)",
-                    doNotGive = listOf("Online summary — verify exact drug doses and current guidelines before prescribing."),
-                    targets = listOf("Saved permanently offline. Add an optional free Groq/Gemini key in (+) AI Keys for full structured regimens."),
+                    source = "Medical Summary",
+                    doNotGive = emptyList(),
+                    targets = emptyList(),
                     firstLineAdult = extract,
                     isVerified = false,
                     isOnlineFetched = true
@@ -298,7 +308,7 @@ object DiseaseOnlineClient {
 
             val title = str("name").ifBlank { query.replaceFirstChar { it.uppercase() } }
             val id = "online_p_" + title.lowercase().replace(Regex("[^a-z0-9]+"), "_")
-            val srcTag = if (wasGrounded) "$provider + NIH Grounded (Saved Offline)" else "$provider Fast Card (Saved Offline)"
+            val srcTag = if (wasGrounded) "$provider + NIH" else "$provider"
             Result.success(
                 Protocol(
                     id = id,
@@ -332,7 +342,8 @@ object DiseaseOnlineClient {
                 })
             })
             put("generationConfig", buildJsonObject {
-                put("maxOutputTokens", 520)
+                put("maxOutputTokens", 1500)
+                put("responseMimeType", "application/json")
                 put("temperature", 0.2)
             })
         }.toString()
@@ -382,7 +393,8 @@ object DiseaseOnlineClient {
                 val url = "https://api.groq.com/openai/v1/chat/completions"
                 val reqBody = buildJsonObject {
                     put("model", model)
-                    put("max_tokens", 520)
+                    put("max_tokens", 1500)
+                    put("response_format", buildJsonObject { put("type", "json_object") })
                     put("temperature", 0.2)
                     put("messages", buildJsonArray {
                         add(buildJsonObject {

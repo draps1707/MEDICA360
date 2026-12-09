@@ -65,14 +65,19 @@ object ClinicalKnowledgeClient {
     }
 
     private fun stripHtml(raw: String): String {
-        return raw
-            .replace(Regex("<[^>]+>"), " ")
+        val decoded = raw
             .replace("&amp;", "&")
             .replace("&lt;", "<")
             .replace("&gt;", ">")
             .replace("&quot;", "\"")
             .replace("&#39;", "'")
-            .replace(Regex("\\s+"), " ")
+            .replace("&nbsp;", " ")
+        return decoded
+            .replace(Regex("</p>|</li>|<br\\s*/?>", RegexOption.IGNORE_CASE), "\n")
+            .replace(Regex("<li[^>]*>", RegexOption.IGNORE_CASE), "• ")
+            .replace(Regex("<[^>]+>"), "")
+            .replace(Regex("[ \\t]+"), " ")
+            .replace(Regex("\\n{3,}"), "\n\n")
             .trim()
     }
 

@@ -1,5 +1,7 @@
 package com.medica360.app.ui.screens
 
+import androidx.activity.compose.BackHandler
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -112,6 +114,9 @@ fun ScoresScreen(
         onConsumeInitialQuery()
     }
 
+    BackHandler(enabled = activeScoreId != null) {
+        activeScoreId = null
+    }
     val active = ALL_SCORES.find { it.id == activeScoreId }
     if (active != null) {
         ScoreCalculatorDetail(

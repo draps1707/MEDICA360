@@ -259,12 +259,7 @@ fun DrugsHomeScreen(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
-                            Text("Not in your offline vault?", fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Text(
-                                "Smart Universal Fetch auto-detects Drug vs. Disease / Clinical Sign and saves permanently offline.",
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            Text("Search Online", fontWeight = FontWeight.Bold, fontSize = 14.sp)
                             if (fetchError != null) {
                                 Spacer(Modifier.height(6.dp))
                                 Text(fetchError!!, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)

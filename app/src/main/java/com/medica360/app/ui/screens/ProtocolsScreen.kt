@@ -181,13 +181,7 @@ fun ProtocolsListScreen(
                         border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
                     ) {
                         Column(modifier = Modifier.padding(14.dp)) {
-                            Text("Disease not in your offline vault?", fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Text(
-                                if (geminiApiKey.isNotBlank() || groqApiKey.isNotBlank()) "Fetch structured protocol for '${query.trim()}' (Gemini/Groq) — saves permanently offline."
-                                else "Fetch official NIH MedlinePlus / medical summary for '${query.trim()}' — saves permanently offline.",
-                                fontSize = 12.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            Text("Search Online", fontWeight = FontWeight.Bold, fontSize = 14.sp)
                             if (fetchError != null) {
                                 Spacer(Modifier.height(6.dp))
                                 Text(fetchError!!, fontSize = 12.sp, color = MaterialTheme.colorScheme.error)
@@ -238,7 +232,7 @@ fun ProtocolDetailScreen(
     onBack: () -> Unit,
     onUpdatePatient: (PatientContext) -> Unit,
     onOpenDrugById: (String) -> Unit,
-    onApproveOnlineProtocol: () -> Unit,
+    isRefreshing: Boolean,
     onDeleteOnlineProtocol: () -> Unit,
     onRefetchOnlineProtocol: () -> Unit
 ) {
@@ -266,24 +260,23 @@ fun ProtocolDetailScreen(
 
         TrustHeaderBadge(isVerified = protocol.isVerified, source = protocol.source, isDark = isDark)
         if (protocol.isOnlineFetched || protocol.id.startsWith("custom_p_")) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-                if (!protocol.isVerified) {
-                    OutlinedButton(onClick = onApproveOnlineProtocol, modifier = Modifier.weight(1f)) {
-                        Icon(Icons.Default.CheckCircle, contentDescription = null, modifier = Modifier.size(15.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text("Approve", fontSize = 11.5.sp)
-                    }
-                }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                 if (protocol.isOnlineFetched) {
-                    OutlinedButton(onClick = onRefetchOnlineProtocol, modifier = Modifier.weight(0.85f)) {
-                        Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
-                        Spacer(Modifier.width(4.dp))
-                        Text("Refresh", fontSize = 11.5.sp)
+                    OutlinedButton(onClick = onRefetchOnlineProtocol, enabled = !isRefreshing, modifier = Modifier.weight(1f)) {
+                        if (isRefreshing) {
+                            CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
+                            Spacer(Modifier.width(6.dp))
+                            Text("Refreshing…", fontSize = 11.5.sp)
+                        } else {
+                            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(15.dp))
+                            Spacer(Modifier.width(5.dp))
+                            Text("Refresh", fontSize = 11.5.sp)
+                        }
                     }
                 }
-                OutlinedButton(onClick = onDeleteOnlineProtocol, modifier = Modifier.weight(0.75f)) {
+                OutlinedButton(onClick = onDeleteOnlineProtocol, enabled = !isRefreshing, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(15.dp), tint = DangerRed)
-                    Spacer(Modifier.width(3.dp))
+                    Spacer(Modifier.width(4.dp))
                     Text("Delete", fontSize = 11.5.sp, color = DangerRed)
                 }
             }
